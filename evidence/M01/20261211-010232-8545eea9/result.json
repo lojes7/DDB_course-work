@@ -1,0 +1,13 @@
+{
+  "case": "M01",
+  "status": "PASS",
+  "checks": {
+    "sizes": true,
+    "storage_samples": true,
+    "durable": true,
+    "recovery_phases": true,
+    "single_durability": true
+  },
+  "events": 245,
+  "audits": 0
+}

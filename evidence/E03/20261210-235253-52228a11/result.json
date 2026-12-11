@@ -1,0 +1,13 @@
+{
+  "case": "E03",
+  "status": "PASS",
+  "checks": {
+    "broken": true,
+    "cycle": true,
+    "lock_rejected": true,
+    "fixed": true,
+    "repaired_graph": true
+  },
+  "events": 81,
+  "audits": 0
+}

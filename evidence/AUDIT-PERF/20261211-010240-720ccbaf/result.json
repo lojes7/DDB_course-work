@@ -1,0 +1,10 @@
+{
+  "case": "AUDIT-PERF",
+  "status": "PASS",
+  "checks": {
+    "sizes": true,
+    "samples": true
+  },
+  "events": 15,
+  "audits": 0
+}

@@ -1,0 +1,10 @@
+{
+  "case": "T04",
+  "status": "PASS",
+  "checks": {
+    "same_outputs": true,
+    "same_deleted": true
+  },
+  "events": 21,
+  "audits": 0
+}

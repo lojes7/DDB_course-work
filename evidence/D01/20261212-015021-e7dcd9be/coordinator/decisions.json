@@ -1,0 +1,1 @@
+{"web":{"sku":"SKU-01","source":"A","target":"B","quantity":4,"mode":"2pc","reject_credit":false,"transfer_id":"web","token":"4b5e57f6eb2f42b9039b3d1e13929295","before":{"A":12,"B":5},"after":{"A":8,"B":9},"steps":["intent","commit_decision","done"],"stage":"done"}}

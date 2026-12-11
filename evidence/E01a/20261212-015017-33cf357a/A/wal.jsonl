@@ -1,0 +1,11 @@
+{"lsn":1,"kind":"BEGIN","tx":"seed","prev":0,"iso":"SI","snapshot":0}
+{"lsn":2,"kind":"UPDATE","tx":"seed","prev":1,"key":"SKU-01","value":12}
+{"lsn":3,"kind":"COMMIT","tx":"seed","prev":2}
+{"lsn":4,"kind":"BEGIN_CKPT","tx":null,"prev":0}
+{"lsn":5,"kind":"END_CKPT","tx":null,"prev":0,"begin":4}
+{"lsn":6,"kind":"BEGIN","tx":"fault","prev":0,"iso":"SI","snapshot":3}
+{"lsn":7,"kind":"UPDATE","tx":"fault","prev":6,"key":"SKU-01","value":41}
+{"lsn":8,"kind":"UPDATE","tx":"fault","prev":7,"key":"AUX","value":7}
+{"lsn":9,"kind":"CLR","tx":"fault","prev":8,"undo":8,"undoNextLSN":7}
+{"lsn":10,"kind":"CLR","tx":"fault","prev":9,"undo":7,"undoNextLSN":6}
+{"lsn":11,"kind":"ABORT","tx":"fault","prev":10}

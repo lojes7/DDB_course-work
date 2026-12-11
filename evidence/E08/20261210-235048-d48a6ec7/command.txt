@@ -1,0 +1,1 @@
+python3 run.py --case E08 --seed 20261026 --backend src.native --input /Users/lojes/Code/24030516/ddb/final-hw/experiments/specs/E08.json

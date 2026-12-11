@@ -1,0 +1,395 @@
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/T00/20261210-235248-18d7c283
+{
+  "case": "T00",
+  "status": "PASS",
+  "checks": {
+    "three_processes": true,
+    "distinct_storage": true,
+    "page_served": true,
+    "observed_sigkill": true,
+    "supervisor_survived": true,
+    "same_directory": true,
+    "new_process": true,
+    "read_after_restart": true
+  },
+  "events": 16,
+  "audits": 0
+}
+python3 run.py --replay evidence/T00/20261210-235248-18d7c283
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/T01/20261210-235249-4100ffbe
+{
+  "case": "T01",
+  "status": "PASS",
+  "checks": {
+    "own": true,
+    "hidden": true,
+    "committed": true,
+    "tombstone": true,
+    "reborn": true,
+    "aborted": true
+  },
+  "events": 41,
+  "audits": 0
+}
+python3 run.py --replay evidence/T01/20261210-235249-4100ffbe
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/T02/20261210-235250-d48b3c64
+{
+  "case": "T02",
+  "status": "PASS",
+  "checks": {
+    "rc": true,
+    "snapshot": true,
+    "writer_returned": true,
+    "conflict": true
+  },
+  "events": 31,
+  "audits": 0
+}
+python3 run.py --replay evidence/T02/20261210-235250-d48b3c64
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/T03/20261210-235250-bf007725
+{
+  "case": "T03",
+  "status": "PASS",
+  "checks": {
+    "manual_before": true,
+    "manual_after": true
+  },
+  "events": 58,
+  "audits": 0
+}
+python3 run.py --replay evidence/T03/20261210-235250-bf007725
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/T04/20261210-235250-55573689
+{
+  "case": "T04",
+  "status": "PASS",
+  "checks": {
+    "same_outputs": true,
+    "same_deleted": true,
+    "explicit_rollback": true
+  },
+  "events": 30,
+  "audits": 0
+}
+python3 run.py --replay evidence/T04/20261210-235250-55573689
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/E01a/20261210-235250-2b64e005
+{
+  "case": "E01a",
+  "status": "PASS",
+  "checks": {
+    "values": true,
+    "stable": true,
+    "undone": true,
+    "real_sigkill": true
+  },
+  "events": 44,
+  "audits": 0
+}
+python3 run.py --replay evidence/E01a/20261210-235250-2b64e005
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/E01b/20261210-235251-c340a7f5
+{
+  "case": "E01b",
+  "status": "PASS",
+  "checks": {
+    "values": true,
+    "stable": true,
+    "durable_commit": true,
+    "known_ack_and_lost_reply": true,
+    "real_sigkill": true
+  },
+  "events": 49,
+  "audits": 0
+}
+python3 run.py --replay evidence/E01b/20261210-235251-c340a7f5
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/E01c/20261210-235251-1b79e336
+{
+  "case": "E01c",
+  "status": "PASS",
+  "checks": {
+    "values": true,
+    "stable": true,
+    "fallback": true,
+    "real_sigkill": true
+  },
+  "events": 44,
+  "audits": 0
+}
+python3 run.py --replay evidence/E01c/20261210-235251-1b79e336
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/E01d/20261210-235252-c6082b62
+{
+  "case": "E01d",
+  "status": "PASS",
+  "checks": {
+    "values": true,
+    "stable": true,
+    "redo_reentered": true,
+    "uninterrupted_control": true,
+    "real_sigkill": true
+  },
+  "events": 52,
+  "audits": 0
+}
+python3 run.py --replay evidence/E01d/20261210-235252-c6082b62
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/E02/20261210-235252-6c5ea9ed
+{
+  "case": "E02",
+  "status": "PASS",
+  "checks": {
+    "values": true,
+    "stable": true,
+    "unique_clr": true,
+    "resumed": true,
+    "real_sigkill": true
+  },
+  "events": 48,
+  "audits": 0
+}
+python3 run.py --replay evidence/E02/20261210-235252-6c5ea9ed
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/E03/20261210-235253-52228a11
+{
+  "case": "E03",
+  "status": "PASS",
+  "checks": {
+    "broken": true,
+    "cycle": true,
+    "lock_rejected": true,
+    "fixed": true,
+    "repaired_graph": true
+  },
+  "events": 81,
+  "audits": 0
+}
+python3 run.py --replay evidence/E03/20261210-235253-52228a11
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/E04/20261210-235253-bdcbe77a
+{
+  "case": "E04",
+  "status": "PASS",
+  "checks": {
+    "prepared": true,
+    "preserved": true,
+    "aborted": true,
+    "decision": true,
+    "atomic": true,
+    "retry": true,
+    "rejection": true,
+    "pending_inventory": true
+  },
+  "events": 53,
+  "audits": 0
+}
+python3 run.py --replay evidence/E04/20261210-235253-bdcbe77a
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/E05/20261210-235253-f96e0601
+{
+  "case": "E05",
+  "status": "PASS",
+  "checks": {
+    "success": true,
+    "compensation": true,
+    "once": true,
+    "retry_rejected": true,
+    "in_transit": true
+  },
+  "events": 42,
+  "audits": 0
+}
+python3 run.py --replay evidence/E05/20261210-235253-f96e0601
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/E06/20261210-235254-a865232b
+{
+  "case": "E06",
+  "status": "PASS",
+  "checks": {
+    "shared_flush": true,
+    "ack_order": true,
+    "durability": true,
+    "equal_work": true,
+    "single_durability": true
+  },
+  "events": 226,
+  "audits": 0
+}
+python3 run.py --replay evidence/E06/20261210-235254-a865232b
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/E07/20261210-235254-0dcc8149
+{
+  "case": "E07",
+  "status": "PASS",
+  "checks": {
+    "independent_fixture": true
+  },
+  "events": 1,
+  "audits": 0
+}
+python3 run.py --replay evidence/E07/20261210-235254-0dcc8149
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/E08/20261210-235254-81dff01a
+{
+  "case": "E08",
+  "status": "PASS",
+  "checks": {
+    "independent_fixture": true
+  },
+  "events": 1,
+  "audits": 0
+}
+python3 run.py --replay evidence/E08/20261210-235254-81dff01a
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/E09/20261210-235254-451c6d9d
+{
+  "case": "E09",
+  "status": "PASS",
+  "checks": {
+    "independent_fixture": true
+  },
+  "events": 1,
+  "audits": 0
+}
+python3 run.py --replay evidence/E09/20261210-235254-451c6d9d
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/E10/20261210-235254-403d508e
+{
+  "case": "E10",
+  "status": "PASS",
+  "checks": {
+    "register": true,
+    "cycle": true,
+    "violation": true,
+    "repaired": true,
+    "transfer": true,
+    "repaired_graph": true,
+    "business": true,
+    "compensated_transfer": true
+  },
+  "events": 99,
+  "audits": 0
+}
+python3 run.py --replay evidence/E10/20261210-235254-403d508e
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/E11/20261210-235255-11de6863
+{
+  "case": "E11",
+  "status": "PASS",
+  "checks": {
+    "sampling_record": true,
+    "roundtrip": true,
+    "compression": true,
+    "exact": true,
+    "detection": true,
+    "recorded": true
+  },
+  "events": 1,
+  "audits": 0
+}
+python3 run.py --replay evidence/E11/20261210-235255-11de6863
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/M01/20261210-235255-700079f9
+{
+  "case": "M01",
+  "status": "PASS",
+  "checks": {
+    "sizes": true,
+    "storage_samples": true,
+    "durable": true,
+    "recovery_phases": true,
+    "single_durability": true
+  },
+  "events": 245,
+  "audits": 0
+}
+python3 run.py --replay evidence/M01/20261210-235255-700079f9
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/M02/20261210-235255-fced92ad
+{
+  "case": "M02",
+  "status": "PASS",
+  "checks": {
+    "dimensions": true,
+    "source_links": true,
+    "selection": true
+  },
+  "events": 11,
+  "audits": 0
+}
+python3 run.py --replay evidence/M02/20261210-235255-fced92ad
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/D01/20261210-235255-a7f67ede
+{
+  "case": "D01",
+  "status": "PASS",
+  "checks": {
+    "page": true,
+    "transfer": true,
+    "clock": true,
+    "fault": true,
+    "restored": true,
+    "audit": true,
+    "counterexample": true,
+    "browser_controls": true,
+    "audit_replay": true
+  },
+  "events": 181,
+  "audits": 6
+}
+python3 run.py --replay evidence/D01/20261210-235255-a7f67ede
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/D02/20261210-235259-ce461df8
+{
+  "case": "D02",
+  "status": "PASS",
+  "checks": {
+    "clean_start": true,
+    "crash_replay": true,
+    "counterexample_replay": true,
+    "report": true,
+    "evidence_index": true
+  },
+  "events": 15,
+  "audits": 0
+}
+python3 run.py --replay evidence/D02/20261210-235259-ce461df8
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/BASE/20261210-235302-671d254b
+{
+  "case": "BASE",
+  "status": "PASS",
+  "checks": {
+    "initial_and_final": true,
+    "deduplicated": true,
+    "insufficient_rejected": true,
+    "after_restart": true,
+    "register_projections": true
+  },
+  "events": 22,
+  "audits": 0
+}
+python3 run.py --replay evidence/BASE/20261210-235302-671d254b
+证据目录 /Users/lojes/Code/24030516/ddb/final-hw/evidence/AUDIT-PERF/20261210-235302-652e25af
+{
+  "case": "AUDIT-PERF",
+  "status": "PASS",
+  "checks": {
+    "sizes": true,
+    "samples": true
+  },
+  "events": 15,
+  "audits": 0
+}
+python3 run.py --replay evidence/AUDIT-PERF/20261210-235302-652e25af
+{
+  "executed": {
+    "T00": 0,
+    "T01": 0,
+    "T02": 0,
+    "T03": 0,
+    "T04": 0,
+    "E01a": 0,
+    "E01b": 0,
+    "E01c": 0,
+    "E01d": 0,
+    "E02": 0,
+    "E03": 0,
+    "E04": 0,
+    "E05": 0,
+    "E06": 0,
+    "E07": 0,
+    "E08": 0,
+    "E09": 0,
+    "E10": 0,
+    "E11": 0,
+    "M01": 0,
+    "M02": 0,
+    "D01": 0,
+    "D02": 0,
+    "BASE": 0,
+    "AUDIT-PERF": 0
+  },
+  "pending_acceptance": []
+}

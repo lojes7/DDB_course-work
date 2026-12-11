@@ -1,0 +1,242 @@
+{
+  "用途": "课程模板报告归档复算与编制当日硬件补查",
+  "采集时间": "2026-12-11T10:55:13+08:00",
+  "验收批次": "evidence/最终验收.log",
+  "模式": "复算已有运行的原始归档",
+  "硬件补查": {
+    "命令": "/usr/sbin/sysctl hw.model hw.physicalcpu hw.logicalcpu hw.memsize",
+    "输出": [
+      "hw.model: Mac15,12",
+      "hw.physicalcpu: 8",
+      "hw.logicalcpu: 8",
+      "hw.memsize: 25769803776"
+    ]
+  },
+  "复算": [
+    {
+      "case": "T00",
+      "command": "python3 -B run.py --replay evidence/T00/20261210-235248-18d7c283",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 16
+    },
+    {
+      "case": "T01",
+      "command": "python3 -B run.py --replay evidence/T01/20261210-235249-4100ffbe",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 41
+    },
+    {
+      "case": "T02",
+      "command": "python3 -B run.py --replay evidence/T02/20261210-235250-d48b3c64",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 31
+    },
+    {
+      "case": "T03",
+      "command": "python3 -B run.py --replay evidence/T03/20261210-235250-bf007725",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 58
+    },
+    {
+      "case": "T04",
+      "command": "python3 -B run.py --replay evidence/T04/20261210-235250-55573689",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 30
+    },
+    {
+      "case": "E01a",
+      "command": "python3 -B run.py --replay evidence/E01a/20261210-235250-2b64e005",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 44
+    },
+    {
+      "case": "E01b",
+      "command": "python3 -B run.py --replay evidence/E01b/20261210-235251-c340a7f5",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 49
+    },
+    {
+      "case": "E01c",
+      "command": "python3 -B run.py --replay evidence/E01c/20261210-235251-1b79e336",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 44
+    },
+    {
+      "case": "E01d",
+      "command": "python3 -B run.py --replay evidence/E01d/20261210-235252-c6082b62",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 52
+    },
+    {
+      "case": "E02",
+      "command": "python3 -B run.py --replay evidence/E02/20261210-235252-6c5ea9ed",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 48
+    },
+    {
+      "case": "E03",
+      "command": "python3 -B run.py --replay evidence/E03/20261210-235253-52228a11",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 81
+    },
+    {
+      "case": "E04",
+      "command": "python3 -B run.py --replay evidence/E04/20261210-235253-bdcbe77a",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 53
+    },
+    {
+      "case": "E05",
+      "command": "python3 -B run.py --replay evidence/E05/20261210-235253-f96e0601",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 42
+    },
+    {
+      "case": "E06",
+      "command": "python3 -B run.py --replay evidence/E06/20261210-235254-a865232b",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 226
+    },
+    {
+      "case": "E07",
+      "command": "python3 -B run.py --replay evidence/E07/20261210-235254-0dcc8149",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 1
+    },
+    {
+      "case": "E08",
+      "command": "python3 -B run.py --replay evidence/E08/20261210-235254-81dff01a",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 1
+    },
+    {
+      "case": "E09",
+      "command": "python3 -B run.py --replay evidence/E09/20261210-235254-451c6d9d",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 1
+    },
+    {
+      "case": "E10",
+      "command": "python3 -B run.py --replay evidence/E10/20261210-235254-403d508e",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 99
+    },
+    {
+      "case": "E11",
+      "command": "python3 -B run.py --replay evidence/E11/20261210-235255-11de6863",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 1
+    },
+    {
+      "case": "M01",
+      "command": "python3 -B run.py --replay evidence/M01/20261210-235255-700079f9",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 245
+    },
+    {
+      "case": "M02",
+      "command": "python3 -B run.py --replay evidence/M02/20261210-235255-fced92ad",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 11
+    },
+    {
+      "case": "D01",
+      "command": "python3 -B run.py --replay evidence/D01/20261210-235255-a7f67ede",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 181
+    },
+    {
+      "case": "D02",
+      "command": "python3 -B run.py --replay evidence/D02/20261210-235259-ce461df8",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 15
+    },
+    {
+      "case": "BASE",
+      "command": "python3 -B run.py --replay evidence/BASE/20261210-235302-671d254b",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 22
+    },
+    {
+      "case": "AUDIT-PERF",
+      "command": "python3 -B run.py --replay evidence/AUDIT-PERF/20261210-235302-652e25af",
+      "exit_code": 0,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true,
+      "events": 15
+    }
+  ]
+}

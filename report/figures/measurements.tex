@@ -1,0 +1,21 @@
+% Numeric inputs are generated directly from the selected E06 and AUDIT-PERF archives.
+\begin{tikzpicture}
+\begin{axis}[at={(0,0)},anchor=south west,width=7.3cm,height=5.4cm,
+ ymin=0,ymax=19,ytick={0,4,8,12,16},symbolic x coords={逐笔,组提交},xtick=data,
+ ylabel={提交刷盘批次},xlabel={窗口0ms／12ms},
+ tick label style={font=\fontsize{9bp}{11bp}\selectfont},label style={font=\fontsize{10bp}{12bp}\selectfont},
+ ymajorgrids,grid style={black!12},axis line style={black!65},enlarge x limits=.5,
+ nodes near coords,point meta=y,nodes near coords style={font=\fontsize{10bp}{12bp}\selectfont}]
+\addplot[ybar,bar width=14mm,draw=black!70,fill=black!18] coordinates {(逐笔,\SingleFlushes) (组提交,\GroupedFlushes)};
+\end{axis}
+\begin{axis}[at={(7.9cm,0)},anchor=south west,width=7.3cm,height=5.4cm,
+ xmin=3,xmax=13,xtick={4,8,12},ymode=log,log basis y=10,
+ ymin=10,ymax=340,ytick={10,20,50,100,200},yticklabels={10,20,50,100,200},
+ ylabel={检查耗时（µs，对数）},xlabel={历史操作数},
+ tick label style={font=\fontsize{9bp}{11bp}\selectfont},label style={font=\fontsize{10bp}{12bp}\selectfont},
+ ymajorgrids,grid style={black!12},axis line style={black!65}]
+\addplot[black,mark=*,error bars/.cd,y dir=both,y explicit]
+ table[x=n,y=median,y error plus expr=\thisrow{maximum}-\thisrow{median},y error minus expr=\thisrow{median}-\thisrow{minimum}]{generated/checker.dat};
+\node[anchor=west,font=\fontsize{9bp}{11bp}\selectfont] at (axis cs:8.2,\CheckerEightMax) {\CheckerEightMax};
+\end{axis}
+\end{tikzpicture}

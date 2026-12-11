@@ -1,0 +1,1393 @@
+{
+  "suite_log": "report/qa/acceptance.log",
+  "archives": [
+    {
+      "case": "T00",
+      "run_id": "20261211-150132-33b7c769",
+      "relative_path": "evidence/T00/20261211-150132-33b7c769",
+      "recomputed": {
+        "case": "T00",
+        "status": "PASS",
+        "checks": {
+          "three_processes": true,
+          "distinct_storage": true,
+          "page_served": true,
+          "observed_sigkill": true,
+          "supervisor_survived": true,
+          "same_directory": true,
+          "new_process": true,
+          "read_after_restart": true
+        },
+        "events": 16,
+        "audits": 0
+      },
+      "raw_sha256": "0d7887ca649124c2d5f0146f4809aaeb60523c0e538d7e05c1494cad8079ceea"
+    },
+    {
+      "case": "T01",
+      "run_id": "20261211-150133-535c98f7",
+      "relative_path": "evidence/T01/20261211-150133-535c98f7",
+      "recomputed": {
+        "case": "T01",
+        "status": "PASS",
+        "checks": {
+          "own": true,
+          "hidden": true,
+          "committed": true,
+          "tombstone": true,
+          "reborn": true,
+          "aborted": true
+        },
+        "events": 41,
+        "audits": 0
+      },
+      "raw_sha256": "a96213abfd6f9f2d5aa53acf1982f7962b5265adb0c7348c6dfeb18bd73a2be2"
+    },
+    {
+      "case": "T02",
+      "run_id": "20261211-150133-640d3139",
+      "relative_path": "evidence/T02/20261211-150133-640d3139",
+      "recomputed": {
+        "case": "T02",
+        "status": "PASS",
+        "checks": {
+          "rc": true,
+          "snapshot": true,
+          "writer_returned": true,
+          "conflict": true
+        },
+        "events": 31,
+        "audits": 0
+      },
+      "raw_sha256": "edf10e0f9db25e2d6ae1f0cf0e31f3acea0e5661928eb4cbcd27468203f7c635"
+    },
+    {
+      "case": "T03",
+      "run_id": "20261211-150133-bdba6691",
+      "relative_path": "evidence/T03/20261211-150133-bdba6691",
+      "recomputed": {
+        "case": "T03",
+        "status": "PASS",
+        "checks": {
+          "manual_before": true,
+          "manual_after": true
+        },
+        "events": 58,
+        "audits": 0
+      },
+      "raw_sha256": "cde69a5cf94a7dc600582d6d16475573673058d24627e34194a8699b91c69032"
+    },
+    {
+      "case": "T04",
+      "run_id": "20261211-150134-9a482621",
+      "relative_path": "evidence/T04/20261211-150134-9a482621",
+      "recomputed": {
+        "case": "T04",
+        "status": "PASS",
+        "checks": {
+          "same_outputs": true,
+          "same_deleted": true,
+          "explicit_rollback": true
+        },
+        "events": 30,
+        "audits": 0
+      },
+      "raw_sha256": "cabc353f2f57782f4e7f32017548f8a1171534ac0d602f2f914b2c125a19eded"
+    },
+    {
+      "case": "E01a",
+      "run_id": "20261211-150134-2ec8da3e",
+      "relative_path": "evidence/E01a/20261211-150134-2ec8da3e",
+      "recomputed": {
+        "case": "E01a",
+        "status": "PASS",
+        "checks": {
+          "values": true,
+          "stable": true,
+          "undone": true,
+          "real_sigkill": true
+        },
+        "events": 44,
+        "audits": 0
+      },
+      "raw_sha256": "b61573f0e58a6286c5eea367f48055ea91ecc2682594c4446705f11ea7a2b75e"
+    },
+    {
+      "case": "E01b",
+      "run_id": "20261211-150134-f3ca5521",
+      "relative_path": "evidence/E01b/20261211-150134-f3ca5521",
+      "recomputed": {
+        "case": "E01b",
+        "status": "PASS",
+        "checks": {
+          "values": true,
+          "stable": true,
+          "durable_commit": true,
+          "known_ack_and_lost_reply": true,
+          "real_sigkill": true
+        },
+        "events": 49,
+        "audits": 0
+      },
+      "raw_sha256": "922a46b164840e3f043c9dc78519677d529a5347d469606ba877da80bdb94804"
+    },
+    {
+      "case": "E01c",
+      "run_id": "20261211-150135-a8566d4e",
+      "relative_path": "evidence/E01c/20261211-150135-a8566d4e",
+      "recomputed": {
+        "case": "E01c",
+        "status": "PASS",
+        "checks": {
+          "values": true,
+          "stable": true,
+          "fallback": true,
+          "real_sigkill": true
+        },
+        "events": 44,
+        "audits": 0
+      },
+      "raw_sha256": "b60ad9ee479606f42533d37f2e98e76907b2cd410b8d3b8f6cba64e657c29a00"
+    },
+    {
+      "case": "E01d",
+      "run_id": "20261211-150135-14e5d021",
+      "relative_path": "evidence/E01d/20261211-150135-14e5d021",
+      "recomputed": {
+        "case": "E01d",
+        "status": "PASS",
+        "checks": {
+          "values": true,
+          "stable": true,
+          "redo_reentered": true,
+          "uninterrupted_control": true,
+          "real_sigkill": true
+        },
+        "events": 52,
+        "audits": 0
+      },
+      "raw_sha256": "fec033ca3e4abf708ca4dc796dd964536d577c245362bd8b6be87baa698a0a89"
+    },
+    {
+      "case": "E02",
+      "run_id": "20261211-150135-7a4726b7",
+      "relative_path": "evidence/E02/20261211-150135-7a4726b7",
+      "recomputed": {
+        "case": "E02",
+        "status": "PASS",
+        "checks": {
+          "values": true,
+          "stable": true,
+          "unique_clr": true,
+          "resumed": true,
+          "real_sigkill": true
+        },
+        "events": 48,
+        "audits": 0
+      },
+      "raw_sha256": "3a8c8bdb392d07188c9387fdd80ac7b3e133fcd368e54974b95fb88949311c22"
+    },
+    {
+      "case": "E03",
+      "run_id": "20261211-150136-848aa45d",
+      "relative_path": "evidence/E03/20261211-150136-848aa45d",
+      "recomputed": {
+        "case": "E03",
+        "status": "PASS",
+        "checks": {
+          "broken": true,
+          "cycle": true,
+          "lock_rejected": true,
+          "fixed": true,
+          "repaired_graph": true
+        },
+        "events": 81,
+        "audits": 0
+      },
+      "raw_sha256": "e6c6c0cda7577d9f9f2de418d162730a3ff4cc7fe2bba81e5006f172af866f47"
+    },
+    {
+      "case": "E04",
+      "run_id": "20261211-150136-682b33a3",
+      "relative_path": "evidence/E04/20261211-150136-682b33a3",
+      "recomputed": {
+        "case": "E04",
+        "status": "PASS",
+        "checks": {
+          "prepared": true,
+          "preserved": true,
+          "aborted": true,
+          "decision": true,
+          "atomic": true,
+          "retry": true,
+          "rejection": true,
+          "pending_inventory": true
+        },
+        "events": 53,
+        "audits": 0
+      },
+      "raw_sha256": "3c03dd3bc17637bbdff2373c1657b7b4d655e9336bb37337806d2814490ee422"
+    },
+    {
+      "case": "E05",
+      "run_id": "20261211-150136-6f3efa87",
+      "relative_path": "evidence/E05/20261211-150136-6f3efa87",
+      "recomputed": {
+        "case": "E05",
+        "status": "PASS",
+        "checks": {
+          "success": true,
+          "compensation": true,
+          "once": true,
+          "retry_rejected": true,
+          "in_transit": true
+        },
+        "events": 42,
+        "audits": 0
+      },
+      "raw_sha256": "b695eca22f6149493ee0087ea48ded55e9ae0f2db47230b08e1d8e697fcca732"
+    },
+    {
+      "case": "E06",
+      "run_id": "20261211-150136-13201f32",
+      "relative_path": "evidence/E06/20261211-150136-13201f32",
+      "recomputed": {
+        "case": "E06",
+        "status": "PASS",
+        "checks": {
+          "shared_flush": true,
+          "ack_order": true,
+          "durability": true,
+          "equal_work": true,
+          "single_durability": true
+        },
+        "events": 226,
+        "audits": 0
+      },
+      "raw_sha256": "2014f96c32282dd776bdd96625c64064610e6fd1ee8807117d1cbec57616025b"
+    },
+    {
+      "case": "E07",
+      "run_id": "20261211-150137-9d9eb3f1",
+      "relative_path": "evidence/E07/20261211-150137-9d9eb3f1",
+      "recomputed": {
+        "case": "E07",
+        "status": "PASS",
+        "checks": {
+          "independent_fixture": true
+        },
+        "events": 1,
+        "audits": 0
+      },
+      "raw_sha256": "e5e5b74e9b936f33e73a0c958860f051491fe608cd640c32d7cc3d6eb22e7663"
+    },
+    {
+      "case": "E08",
+      "run_id": "20261211-150137-6a2b8993",
+      "relative_path": "evidence/E08/20261211-150137-6a2b8993",
+      "recomputed": {
+        "case": "E08",
+        "status": "PASS",
+        "checks": {
+          "independent_fixture": true
+        },
+        "events": 1,
+        "audits": 0
+      },
+      "raw_sha256": "d28526066860b573b1d064ce2e64666f87aaded69631dd2fe0d8fdc91c58a220"
+    },
+    {
+      "case": "E09",
+      "run_id": "20261211-150137-d0fd9697",
+      "relative_path": "evidence/E09/20261211-150137-d0fd9697",
+      "recomputed": {
+        "case": "E09",
+        "status": "PASS",
+        "checks": {
+          "independent_fixture": true
+        },
+        "events": 1,
+        "audits": 0
+      },
+      "raw_sha256": "2c0b7d3abb48f8d70722e0f41705a5890800dd499c9e81063cd54b4bc7a73cdb"
+    },
+    {
+      "case": "E10",
+      "run_id": "20261211-150137-c8eb727c",
+      "relative_path": "evidence/E10/20261211-150137-c8eb727c",
+      "recomputed": {
+        "case": "E10",
+        "status": "PASS",
+        "checks": {
+          "register": true,
+          "cycle": true,
+          "violation": true,
+          "repaired": true,
+          "transfer": true,
+          "business": true,
+          "repaired_graph": true,
+          "compensated_transfer": true
+        },
+        "events": 99,
+        "audits": 0
+      },
+      "raw_sha256": "359a9d53e04c20fd7ed94c2035007dc1b592937661df17c75bc2d7e2213689d8"
+    },
+    {
+      "case": "E11",
+      "run_id": "20261211-150137-be26883c",
+      "relative_path": "evidence/E11/20261211-150137-be26883c",
+      "recomputed": {
+        "case": "E11",
+        "status": "PASS",
+        "checks": {
+          "sampling_record": true,
+          "roundtrip": true,
+          "compression": true,
+          "exact": true,
+          "detection": true,
+          "recorded": true
+        },
+        "events": 1,
+        "audits": 0
+      },
+      "raw_sha256": "8b6381d34682f77c5956ab8adf822024f5d2bec229e2407c5b67540ac633d137"
+    },
+    {
+      "case": "M01",
+      "run_id": "20261211-150137-f2aaa8ed",
+      "relative_path": "evidence/M01/20261211-150137-f2aaa8ed",
+      "recomputed": {
+        "case": "M01",
+        "status": "PASS",
+        "checks": {
+          "sizes": true,
+          "storage_samples": true,
+          "durable": true,
+          "recovery_phases": true,
+          "single_durability": true
+        },
+        "events": 245,
+        "audits": 0
+      },
+      "raw_sha256": "3c8334b95cb00360c2efcd1daedcbe279d056cf7c122e1738518623332c3f083"
+    },
+    {
+      "case": "M02",
+      "run_id": "20261212-015021-01ec58cc",
+      "relative_path": "evidence/M02/20261212-015021-01ec58cc",
+      "recomputed": {
+        "case": "M02",
+        "status": "PASS",
+        "checks": {
+          "three_systems_six_numeric_dimensions": true,
+          "dated_sources": true,
+          "normalized_weights": true,
+          "sensitivity_recomputed": true
+        },
+        "events": 1,
+        "audits": 0
+      },
+      "raw_sha256": "29c639d33898eec93d614284133fedda98b31b1a16cb720b5f493f530c460872"
+    },
+    {
+      "case": "D01",
+      "run_id": "20261211-150138-3ddfd3e9",
+      "relative_path": "evidence/D01/20261211-150138-3ddfd3e9",
+      "recomputed": {
+        "case": "D01",
+        "status": "PASS",
+        "checks": {
+          "page": true,
+          "transfer": true,
+          "clock": true,
+          "fault": true,
+          "restored": true,
+          "audit": true,
+          "counterexample": true,
+          "browser_controls": true,
+          "audit_replay": true
+        },
+        "events": 181,
+        "audits": 6
+      },
+      "raw_sha256": "498978de780e27fce020c8c0607db2a8cc75da0291a332d7b89c65985e7c4b61"
+    },
+    {
+      "case": "D02",
+      "run_id": "20261211-150146-bf66551d",
+      "relative_path": "evidence/D02/20261211-150146-bf66551d",
+      "recomputed": {
+        "case": "D02",
+        "status": "PASS",
+        "checks": {
+          "clean_start": true,
+          "crash_replay": true,
+          "counterexample_replay": true,
+          "report": true,
+          "evidence_index": true
+        },
+        "events": 15,
+        "audits": 0
+      },
+      "raw_sha256": "d72699af2543b537a77f6edf1462e1f093e12feb4d7d6e804bd3e2a939964c76"
+    },
+    {
+      "case": "BASE",
+      "run_id": "20261211-150148-e6185fa4",
+      "relative_path": "evidence/BASE/20261211-150148-e6185fa4",
+      "recomputed": {
+        "case": "BASE",
+        "status": "PASS",
+        "checks": {
+          "initial_and_final": true,
+          "deduplicated": true,
+          "insufficient_rejected": true,
+          "after_restart": true,
+          "register_projections": true
+        },
+        "events": 22,
+        "audits": 0
+      },
+      "raw_sha256": "d7fbf367c8dcb310e98918cae53c9e5f358730b857b219acd11e4e6460522f05"
+    },
+    {
+      "case": "AUDIT-PERF",
+      "run_id": "20261211-150148-650dd443",
+      "relative_path": "evidence/AUDIT-PERF/20261211-150148-650dd443",
+      "recomputed": {
+        "case": "AUDIT-PERF",
+        "status": "PASS",
+        "checks": {
+          "sizes": true,
+          "samples": true
+        },
+        "events": 15,
+        "audits": 0
+      },
+      "raw_sha256": "3584cd960e56bbbea6e3350b5e5cb3144f2be34acea5ff099cbf2f1b0b4af424"
+    },
+    {
+      "case": "GROUP-PERF",
+      "run_id": "20261212-015025-87338284",
+      "relative_path": "evidence/GROUP-PERF/20261212-015025-87338284",
+      "recomputed": {
+        "case": "GROUP-PERF",
+        "status": "PASS",
+        "checks": {
+          "balanced_randomized_trials": true,
+          "fsync_baseline": true,
+          "commit_ack_after_sync": true,
+          "all_values_after_reopen": true,
+          "zero_window_and_single_client_flush_per_commit": true,
+          "shared_batches_observed": true
+        },
+        "events": 85,
+        "audits": 0
+      },
+      "raw_sha256": "0f6beb3e9fd3dbb5909ac16cf26798d2397d4a950a39e55c56af2e1ec5850fa8"
+    },
+    {
+      "case": "AUDIT-DIFF",
+      "run_id": "20261212-015144-bfe3ec48",
+      "relative_path": "evidence/AUDIT-DIFF/20261212-015144-bfe3ec48",
+      "recomputed": {
+        "case": "AUDIT-DIFF",
+        "status": "PASS",
+        "checks": {
+          "adversarial_inputs": true,
+          "adversarial_verdicts": true,
+          "reproducible_random_inputs": true,
+          "independent_oracle_and_witnesses": true,
+          "both_classes_and_no_disagreements": true
+        },
+        "events": 11,
+        "audits": 0
+      },
+      "raw_sha256": "91d4f2bb9adb71badf05369c9fb7f6e2166003a2cd2a320eddcd45bc70a06645"
+    },
+    {
+      "case": "NET-2PC",
+      "run_id": "20261212-015145-58903193",
+      "relative_path": "evidence/NET-2PC/20261212-015145-58903193",
+      "recomputed": {
+        "case": "NET-2PC",
+        "status": "PASS",
+        "checks": {
+          "two_phases": true,
+          "prepare_delta_wire_timeout": true,
+          "prepare_delta_participant_applied": true,
+          "prepare_delta_decision_reloaded": true,
+          "prepare_delta_once_after_recovery": true,
+          "commit_wire_timeout": true,
+          "commit_participant_applied": true,
+          "commit_decision_reloaded": true,
+          "commit_once_after_recovery": true,
+          "audit_cannot_assume_lost_ack": true
+        },
+        "events": 72,
+        "audits": 0
+      },
+      "raw_sha256": "94e028dfa4785d71c91fffa2c86d077ebb4b55651cf304b961c24d844212ec38"
+    }
+  ],
+  "loads": [
+    {
+      "window": 0,
+      "dataset": 16,
+      "concurrency": 4,
+      "p50_ms": 1.158167,
+      "p99_ms": 2.09025,
+      "throughput": 2380.8195227200863,
+      "flushes": 16
+    },
+    {
+      "window": 12,
+      "dataset": 16,
+      "concurrency": 4,
+      "p50_ms": 15.910541,
+      "p99_ms": 16.100792,
+      "throughput": 247.3992463476758,
+      "flushes": 4
+    }
+  ],
+  "checker": [
+    {
+      "length": 4,
+      "count": 5,
+      "median_us": 14.041,
+      "min_us": 12.417,
+      "max_us": 27.417,
+      "states": 4
+    },
+    {
+      "length": 8,
+      "count": 5,
+      "median_us": 25.875,
+      "min_us": 21.583,
+      "max_us": 233.583,
+      "states": 8
+    },
+    {
+      "length": 12,
+      "count": 5,
+      "median_us": 35.334,
+      "min_us": 34.042,
+      "max_us": 37.666,
+      "states": 12
+    }
+  ],
+  "recovery": {
+    "checkpoint": 0,
+    "page_lsn": 0,
+    "redo_count": 99,
+    "analysis_ns": 25667,
+    "redo_ns": 5629750,
+    "undo_ns": 3000,
+    "total_ns": 5658417
+  },
+  "compression": {
+    "raw_bytes": 4052,
+    "gzip_bytes": 616,
+    "ratio": 0.15202369200394866,
+    "roundtrip": true
+  },
+  "sampling": {
+    "hits": 4,
+    "draws": 32
+  },
+  "group_commit": {
+    "fsync": {
+      "samples": 1280,
+      "p50_ms": {
+        "median": 0.0226455,
+        "ci95": [
+          0.020499999999999997,
+          0.031229
+        ]
+      },
+      "p95_ms": {
+        "median": 0.02868775,
+        "ci95": [
+          0.0245005,
+          0.045385
+        ]
+      }
+    },
+    "trials": [
+      {
+        "concurrency": 1,
+        "window_ms": 0,
+        "fsync_extra_ms": 0,
+        "commits": 1280,
+        "flushes": 256,
+        "latency_p50_ms": {
+          "median": 0.372458,
+          "ci95": [
+            0.3436665,
+            0.4125415
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 0.43599975,
+          "ci95": [
+            0.42924999999999996,
+            0.595375
+          ]
+        },
+        "commits_per_second": {
+          "median": 2635.146716065237,
+          "ci95": [
+            2334.1256778241705,
+            2821.799503429423
+          ]
+        },
+        "sync_p50_ms": 0.0228545,
+        "throughput_ratio": {
+          "median": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "concurrency": 1,
+        "window_ms": 2,
+        "fsync_extra_ms": 0,
+        "commits": 1280,
+        "flushes": 256,
+        "latency_p50_ms": {
+          "median": 3.7681665,
+          "ci95": [
+            3.3288545000000007,
+            4.132187999999999
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 4.6634165,
+          "ci95": [
+            4.182448000000001,
+            8.422281500000002
+          ]
+        },
+        "commits_per_second": {
+          "median": 267.6032781401572,
+          "ci95": [
+            208.3168890476582,
+            289.68269879428243
+          ]
+        },
+        "sync_p50_ms": 0.1095,
+        "throughput_ratio": {
+          "median": 0.10160910868731325,
+          "ci95": [
+            0.07796798673932802,
+            0.12410758407161664
+          ]
+        }
+      },
+      {
+        "concurrency": 1,
+        "window_ms": 5,
+        "fsync_extra_ms": 0,
+        "commits": 1280,
+        "flushes": 256,
+        "latency_p50_ms": {
+          "median": 7.805417,
+          "ci95": [
+            7.6943755,
+            7.889646000000001
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 8.713031,
+          "ci95": [
+            8.382686999999999,
+            8.816146000000002
+          ]
+        },
+        "commits_per_second": {
+          "median": 127.85816802100872,
+          "ci95": [
+            126.91186031138332,
+            131.7797903079825
+          ]
+        },
+        "sync_p50_ms": 0.140792,
+        "throughput_ratio": {
+          "median": 0.04938872505230571,
+          "ci95": [
+            0.04531086204587484,
+            0.054410934925938306
+          ]
+        }
+      },
+      {
+        "concurrency": 1,
+        "window_ms": 12,
+        "fsync_extra_ms": 0,
+        "commits": 1280,
+        "flushes": 256,
+        "latency_p50_ms": {
+          "median": 16.3195625,
+          "ci95": [
+            16.039041500000003,
+            16.863853999999996
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 17.53118775,
+          "ci95": [
+            17.260312749999997,
+            47.27180200000001
+          ]
+        },
+        "commits_per_second": {
+          "median": 61.79680859313591,
+          "ci95": [
+            47.90615783106695,
+            62.85893421329503
+          ]
+        },
+        "sync_p50_ms": 0.156625,
+        "throughput_ratio": {
+          "median": 0.023493136639668163,
+          "ci95": [
+            0.01697716573159966,
+            0.02693039831166717
+          ]
+        }
+      },
+      {
+        "concurrency": 4,
+        "window_ms": 0,
+        "fsync_extra_ms": 0,
+        "commits": 1280,
+        "flushes": 256,
+        "latency_p50_ms": {
+          "median": 1.270729,
+          "ci95": [
+            1.2188539999999999,
+            1.7707079999999997
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 1.9281040000000003,
+          "ci95": [
+            1.54622975,
+            2.308854
+          ]
+        },
+        "commits_per_second": {
+          "median": 2964.414016175603,
+          "ci95": [
+            2227.2159032124355,
+            3217.9079796978162
+          ]
+        },
+        "sync_p50_ms": 0.0506875,
+        "throughput_ratio": {
+          "median": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "concurrency": 4,
+        "window_ms": 0,
+        "fsync_extra_ms": 1,
+        "commits": 1280,
+        "flushes": 256,
+        "latency_p50_ms": {
+          "median": 5.9426665,
+          "ci95": [
+            5.8575415,
+            6.5777920000000005
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 7.312448000000001,
+          "ci95": [
+            6.75539575,
+            16.980531250000002
+          ]
+        },
+        "commits_per_second": {
+          "median": 653.5135025130709,
+          "ci95": [
+            503.9482514753587,
+            661.4096928619043
+          ]
+        },
+        "sync_p50_ms": 1.3106045,
+        "throughput_ratio": {
+          "median": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "concurrency": 4,
+        "window_ms": 0,
+        "fsync_extra_ms": 3,
+        "commits": 1280,
+        "flushes": 256,
+        "latency_p50_ms": {
+          "median": 17.5226455,
+          "ci95": [
+            17.235125000000004,
+            17.711708
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 19.491198,
+          "ci95": [
+            18.1043025,
+            19.82975
+          ]
+        },
+        "commits_per_second": {
+          "median": 226.91382631184663,
+          "ci95": [
+            224.72037523604604,
+            234.1644393047342
+          ]
+        },
+        "sync_p50_ms": 3.8906875,
+        "throughput_ratio": {
+          "median": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "concurrency": 4,
+        "window_ms": 2,
+        "fsync_extra_ms": 0,
+        "commits": 1280,
+        "flushes": 64,
+        "latency_p50_ms": {
+          "median": 3.666271,
+          "ci95": [
+            3.4696255000000003,
+            5.0211665
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 4.46996925,
+          "ci95": [
+            3.8102915000000004,
+            18.950114499999998
+          ]
+        },
+        "commits_per_second": {
+          "median": 1039.9379137566652,
+          "ci95": [
+            460.1421003285028,
+            1147.4094282955432
+          ]
+        },
+        "sync_p50_ms": 0.046104,
+        "throughput_ratio": {
+          "median": 0.3565699937769174,
+          "ci95": [
+            0.15047665284368045,
+            0.4669228125826086
+          ]
+        }
+      },
+      {
+        "concurrency": 4,
+        "window_ms": 2,
+        "fsync_extra_ms": 1,
+        "commits": 1280,
+        "flushes": 64,
+        "latency_p50_ms": {
+          "median": 4.847729,
+          "ci95": [
+            4.7927705,
+            5.3341455
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 5.53304175,
+          "ci95": [
+            5.107229,
+            6.4118025
+          ]
+        },
+        "commits_per_second": {
+          "median": 805.570393399987,
+          "ci95": [
+            706.8670440716332,
+            826.3652477905422
+          ]
+        },
+        "sync_p50_ms": 1.3155415,
+        "throughput_ratio": {
+          "median": 1.2553751484406142,
+          "ci95": [
+            1.0687279785892403,
+            1.5859758703061149
+          ]
+        }
+      },
+      {
+        "concurrency": 4,
+        "window_ms": 2,
+        "fsync_extra_ms": 3,
+        "commits": 1280,
+        "flushes": 64,
+        "latency_p50_ms": {
+          "median": 7.7475215,
+          "ci95": [
+            7.641021,
+            8.9718545
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 9.47729125,
+          "ci95": [
+            9.216833,
+            13.213207750000004
+          ]
+        },
+        "commits_per_second": {
+          "median": 480.282090984553,
+          "ci95": [
+            416.45106376925787,
+            509.02837683474934
+          ]
+        },
+        "sync_p50_ms": 3.8284375,
+        "throughput_ratio": {
+          "median": 2.137243187138973,
+          "ci95": [
+            1.8381783933332276,
+            2.1803157517482497
+          ]
+        }
+      },
+      {
+        "concurrency": 4,
+        "window_ms": 5,
+        "fsync_extra_ms": 0,
+        "commits": 1280,
+        "flushes": 64,
+        "latency_p50_ms": {
+          "median": 7.630188,
+          "ci95": [
+            7.527020499999999,
+            9.077438
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 9.068146,
+          "ci95": [
+            8.351188,
+            15.151697500000001
+          ]
+        },
+        "commits_per_second": {
+          "median": 513.5374458657059,
+          "ci95": [
+            400.85787782335103,
+            530.1721816999474
+          ]
+        },
+        "sync_p50_ms": 0.0941245,
+        "throughput_ratio": {
+          "median": 0.1628537546737031,
+          "ci95": [
+            0.13108939972633588,
+            0.2380425628854621
+          ]
+        }
+      },
+      {
+        "concurrency": 4,
+        "window_ms": 12,
+        "fsync_extra_ms": 0,
+        "commits": 1280,
+        "flushes": 64,
+        "latency_p50_ms": {
+          "median": 16.5266875,
+          "ci95": [
+            16.4571455,
+            17.135312500000005
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 18.573343750000003,
+          "ci95": [
+            18.268468749999997,
+            26.798510750000002
+          ]
+        },
+        "commits_per_second": {
+          "median": 241.026065056733,
+          "ci95": [
+            209.0104457027982,
+            245.383601186468
+          ]
+        },
+        "sync_p50_ms": 0.144521,
+        "throughput_ratio": {
+          "median": 0.077417805968118,
+          "ci95": [
+            0.07050649624590664,
+            0.1086486213339964
+          ]
+        }
+      },
+      {
+        "concurrency": 16,
+        "window_ms": 0,
+        "fsync_extra_ms": 0,
+        "commits": 1280,
+        "flushes": 256,
+        "latency_p50_ms": {
+          "median": 2.709417,
+          "ci95": [
+            1.794125,
+            6.9528125
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 6.20964625,
+          "ci95": [
+            3.060583,
+            17.7676875
+          ]
+        },
+        "commits_per_second": {
+          "median": 2321.150692321729,
+          "ci95": [
+            1396.3246052827608,
+            2761.533244248716
+          ]
+        },
+        "sync_p50_ms": 0.060063,
+        "throughput_ratio": {
+          "median": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "concurrency": 16,
+        "window_ms": 2,
+        "fsync_extra_ms": 0,
+        "commits": 1280,
+        "flushes": 40,
+        "latency_p50_ms": {
+          "median": 4.1007085,
+          "ci95": [
+            3.833146,
+            4.4644379999999995
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 34.499052750000004,
+          "ci95": [
+            5.941760499999999,
+            35.467458750000006
+          ]
+        },
+        "commits_per_second": {
+          "median": 1601.607453320525,
+          "ci95": [
+            1412.6921070883304,
+            1793.877517056289
+          ]
+        },
+        "sync_p50_ms": 0.045042,
+        "throughput_ratio": {
+          "median": 0.690005805576767,
+          "ci95": [
+            0.5720744528450336,
+            1.0227090178257818
+          ]
+        }
+      },
+      {
+        "concurrency": 16,
+        "window_ms": 5,
+        "fsync_extra_ms": 0,
+        "commits": 1280,
+        "flushes": 32,
+        "latency_p50_ms": {
+          "median": 8.212562,
+          "ci95": [
+            7.927396,
+            10.6210415
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 39.757927249999995,
+          "ci95": [
+            35.1594895,
+            42.959968499999995
+          ]
+        },
+        "commits_per_second": {
+          "median": 949.9527663817564,
+          "ci95": [
+            926.4418154261408,
+            1244.4219757143273
+          ]
+        },
+        "sync_p50_ms": 0.0669795,
+        "throughput_ratio": {
+          "median": 0.4506271935367833,
+          "ci95": [
+            0.36699959303132307,
+            0.6634859916677704
+          ]
+        }
+      },
+      {
+        "concurrency": 16,
+        "window_ms": 12,
+        "fsync_extra_ms": 0,
+        "commits": 1280,
+        "flushes": 29,
+        "latency_p50_ms": {
+          "median": 17.133354,
+          "ci95": [
+            16.820354000000002,
+            20.6423335
+          ]
+        },
+        "latency_p95_ms": {
+          "median": 49.45938575,
+          "ci95": [
+            49.05620825,
+            219.62041675
+          ]
+        },
+        "commits_per_second": {
+          "median": 509.7620173035332,
+          "ci95": [
+            350.8068729369969,
+            543.5710605340839
+          ]
+        },
+        "sync_p50_ms": 0.070646,
+        "throughput_ratio": {
+          "median": 0.23290838178326545,
+          "ci95": [
+            0.12780435665137024,
+            0.3892870314521235
+          ]
+        }
+      }
+    ]
+  },
+  "differential": {
+    "oracle_valid": 161,
+    "oracle_invalid": 319,
+    "false_alarms": 0,
+    "misses": 0,
+    "unknown": 0
+  },
+  "adversarial": {
+    "forced-order": {
+      "verdict": "valid",
+      "states": 160,
+      "reason": null,
+      "orders": {
+        "k": [
+          "w1",
+          "r1",
+          "w2",
+          "r2",
+          "w3",
+          "r3",
+          "w4",
+          "r4",
+          "w5",
+          "r5"
+        ]
+      },
+      "witness_valid": true
+    },
+    "fully-overlapping": {
+      "verdict": "valid",
+      "states": 20,
+      "reason": null,
+      "orders": {
+        "k": [
+          "w10",
+          "r10",
+          "w9",
+          "r9",
+          "w8",
+          "r8",
+          "w7",
+          "r7",
+          "w6",
+          "r6",
+          "w5",
+          "r5",
+          "w4",
+          "r4",
+          "w3",
+          "r3",
+          "w2",
+          "r2",
+          "w1",
+          "r1"
+        ]
+      },
+      "witness_valid": true
+    },
+    "fully-overlapping-budget": {
+      "verdict": "unknown",
+      "states": 50000,
+      "reason": "搜索预算耗尽",
+      "orders": null,
+      "witness_valid": true
+    },
+    "no-linearization": {
+      "verdict": "invalid",
+      "states": 160,
+      "reason": "所有符合实时偏序的执行均与读值冲突",
+      "orders": null,
+      "witness_valid": true
+    },
+    "budget-exhausted": {
+      "verdict": "unknown",
+      "states": 1,
+      "reason": "搜索预算耗尽",
+      "orders": null,
+      "witness_valid": true
+    },
+    "overlap-cap": {
+      "verdict": "unknown",
+      "states": 0,
+      "reason": "重叠历史超过 24 项搜索上限",
+      "orders": null,
+      "witness_valid": true
+    },
+    "aborted-no-effect": {
+      "verdict": "valid",
+      "states": 1,
+      "reason": null,
+      "orders": {
+        "k": [
+          "r"
+        ]
+      },
+      "witness_valid": true
+    },
+    "aborted-value-read": {
+      "verdict": "invalid",
+      "states": 1,
+      "reason": null,
+      "orders": null,
+      "witness_valid": true
+    },
+    "known-return-time-unknown-effect": {
+      "verdict": "unknown",
+      "states": 0,
+      "reason": "操作结果未知",
+      "orders": null,
+      "witness_valid": true
+    },
+    "pending": {
+      "verdict": "unknown",
+      "states": 0,
+      "reason": "操作未完成",
+      "orders": null,
+      "witness_valid": true
+    }
+  },
+  "network_timeouts_ms": [
+    82.4205,
+    84.315625
+  ],
+  "selection": {
+    "utilities": {
+      "TiDB": {
+        "consistency": 0,
+        "time": 0.041666666666666664,
+        "replication": 1,
+        "interface": 1.0,
+        "verification": 1.0
+      },
+      "CockroachDB": {
+        "consistency": 1,
+        "time": 1,
+        "replication": 1,
+        "interface": 1.0,
+        "verification": 0.5
+      },
+      "Spanner": {
+        "consistency": 1,
+        "time": 0.25,
+        "replication": 1,
+        "interface": 0.5,
+        "verification": 1.0
+      }
+    },
+    "scenarios": {
+      "日常调拨": {
+        "TiDB": 36.042,
+        "CockroachDB": 90.0,
+        "Spanner": 78.75
+      },
+      "优先默认审计": {
+        "TiDB": 65.417,
+        "CockroachDB": 75.0,
+        "Spanner": 90.0
+      }
+    },
+    "audit_weight_sweep": {
+      "0": {
+        "TiDB": 20.052,
+        "CockroachDB": 100.0,
+        "Spanner": 73.438
+      },
+      "20": {
+        "TiDB": 36.042,
+        "CockroachDB": 90.0,
+        "Spanner": 78.75
+      },
+      "30": {
+        "TiDB": 44.036,
+        "CockroachDB": 85.0,
+        "Spanner": 81.406
+      },
+      "35": {
+        "TiDB": 48.034,
+        "CockroachDB": 82.5,
+        "Spanner": 82.734
+      },
+      "40": {
+        "TiDB": 52.031,
+        "CockroachDB": 80.0,
+        "Spanner": 84.062
+      },
+      "50": {
+        "TiDB": 60.026,
+        "CockroachDB": 75.0,
+        "Spanner": 86.719
+      },
+      "100": {
+        "TiDB": 100.0,
+        "CockroachDB": 50.0,
+        "Spanner": 100.0
+      }
+    }
+  }
+}

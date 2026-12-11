@@ -1,0 +1,136 @@
+% Direction three and direction four share the same implementation and evidence pipeline.
+\chapter{系统实现}
+\section{代码组织与运行方式}
+\pathcode{src/store/engine.py}实现版本与恢复，\pathcode{src/store/wal.py}实现日志与同步；\pathcode{src/transactions/transfer.py}实现协调者。\pathcode{src/native.py}适配独立进程间RPC，\pathcode{src/lab.py}与\pathcode{src/probes.py}负责生命周期和故障屏障。\pathcode{src/audit.py}、\pathcode{src/invariants.py}与\pathcode{src/archives.py}分别负责三类检查与归档复算。实验规格、浏览器检查和报告源码分别位于\code{experiments/}、\code{tests/}、\code{report/}。
+% The tree shows only the files used to run, measure and reproduce the project.
+\begin{lstlisting}
+final-hw/
+|-- run.py               # CLI
+|-- src/
+|   |-- store/            # MVCC, WAL, recovery
+|   |-- transactions/     # 2PC, Saga
+|   |-- audit.py          # register, dependency graph
+|   `-- web/              # interactive demo
+|-- experiments/         # scenarios, specs and measurements
+|-- tests/               # Python and browser checks
+|-- evidence/            # archived runs and raw observations
+`-- report/              # LaTeX, figures, data and PDF
+\end{lstlisting}
+\begin{reporttable}[!htbp]{运行环境与依赖}{tab:runtime}
+\begin{tabularx}{\textwidth}{|L{31mm}|Y|}\hline
+\rowcolor{tablegray}\textbf{项目} & \textbf{说明}\\\hline
+语言与依赖&Python 3.11及以上，系统后端仅用标准库；浏览器是交互入口\\\hline
+一键启动&\cmd{python3 run.py --demo --port 0}，打印本地HTTP地址\\\hline
+局部回归&\cmd{python3 -B -m unittest discover -s tests -v}\\\hline
+自动验收&\cmd{python3 -B run.py --suite acceptance --seed 20261026}\\\hline
+独立复算&\cmd{python3 run.py --replay evidence/E02/<run_id>}\\\hline
+浏览器检查&Chrome与Playwright；\pathcode{--browser-check}可附加到D01／套件\\\hline
+报告构建&XeLaTeX、TikZ、PGFPlots；\cmd{latexmk -xelatex main.tex}\\\hline
+\end{tabularx}
+\end{reporttable}
+启动会创建新的运行编号，默认不覆盖旧实验。每次运行保存命令、环境、代码摘要、原始事件和判定；节点关闭后再归档适用的WAL和恢复记录。相同随机种子固定输入生成，不能使操作系统调度和同步延迟完全一致。报告表格由明确选定的归档生成，不自动改用任意“最新运行”。
+
+\section{关键机制实现}
+\subsection{多版本存储与墓碑}
+\code{Store.pages}以UPDATE的LSN标识逻辑版本。写入立即产生事务内可读版本，其他事务只有在写者提交后才能看到它。删除写入\code{value=null}，仍保留旧版本，因此可区分当前不存在与历史上存在。重新写入同一键会建立新版本，不能物理删除旧链来实现墓碑。图\ref{fig:versions}用T03中的真实日志位置表示版本与提交边界。
+\begin{figure}[!htbp]
+\centering\input{figures/versions}
+\caption{版本内容与提交可见位置的区别}\label{fig:versions}
+\end{figure}
+
+\subsection{快照读与可见性判定}
+\code{begin}记录当前\code{epoch}。SI读使用\code{snapshot}，RC读使用当前\code{epoch}；自身版本优先于外部已提交版本。外部候选必须满足“写者committed且commit≤cut”，再按提交位置和更新位置选择最新值。读不等待一个仍存活的快照事务结束，T02特意在读者持有旧视图时完成写者提交。SI的同键首次提交者胜出检查只覆盖写集合，因此不能阻止跨行写偏差。
+
+共享约束锁使用同一个业务guard保护两类替代商品，并要求拿锁时快照仍为当前版本。冲突事务被拒绝后必须重新开始、重新读取约束。锁只在单仓内生效，不能据此声称实现了分布式谓词锁或自动串行化任意查询。
+
+\subsection{WAL记录格式与LSN分配}
+\code{Journal.add}分配连续LSN并追加JSONL；\code{prev}保存本事务前一记录。BEGIN包含隔离级别与快照，UPDATE包含键和值，COMMIT是提交可见边界，PREPARE保留跨仓未决状态。\code{flush}调用文件同步，保存覆盖位置、同步时刻和该批事务集合。检查点在保存快照前同步日志，并以END\_CKPT标记完成。日志装载只截断最后一个未结束的帧，内部损坏或LSN不连续会报错。
+
+\subsection{三阶段恢复与CLR}
+分析阶段全量扫描事务状态，选择完整检查点；重做阶段从有效快照的page\_lsn之后重放，包括CLR；撤销阶段只处理active事务。CLR记录\code{undo}指向被删除版本，\code{undoNextLSN}指出下一撤销位置。它先同步再应用，重启时只重放其效果并跳过已完成撤销。E02的完整轨迹在4.3节逐项列出。当前没有ARIES原文的完整页式缓冲管理、脏页表和日志回收，称为借鉴ARIES的逻辑恢复原型更准确\cite{aries}。
+
+\subsection{AS OF时间旅行}
+查询接口固定仓库与\code{as_of_lsn}，只计入该位置之前已提交的版本。UPDATE已经出现但COMMIT尚未出现时仍返回旧值。T03包含更新、删除和撤销后的8个边界，重启前后逐项对照。该实现保留全部日志，未实现全局提交时间戳及按墙上时间查询；课程“按LSN或时间点”的要求由本地LSN路径满足。
+
+\subsection{历史记录格式与采集}
+\code{Evidence.event}追加\code{sequence}、\code{run_id}和\code{time_ns}；\code{Lab.action}在调用前后分别记录invoke与return。事件包含操作编号、节点、事务参数、结果和\code{ok/rejected/unknown}。所有调用区间来自监督端同一单调时钟，跨节点墙上时钟不参与先后比较。AS OF和事务内读不混入“当前寄存器”模型，重复成功回执不重复投影为写入。
+
+\subsection{线性一致性检查算法}
+算法先略过已明确撤销的操作，再按键建立\(o_j.end<o_i.start\)的实时前驱位图。无重叠时按时间顺序直接模拟，有重叠时搜索状态\((mask,current)\)，只选前驱已完成的操作，读值还必须等于当前寄存器值。失败状态记忆化，成功保留一条合法顺序。回执缺失、显式unknown、单键重叠历史超过24项，或累计计数用尽50000后仍需搜索时，均返回unknown。
+\begin{figure}[!htbp]
+\centering\input{figures/checker}
+\caption{寄存器精确检查与结论边界}\label{fig:checker}
+\end{figure}
+设单键有\(n\)项操作、\(d\)种可能值，记忆状态至多\(d2^n\)，每状态检查至多\(n\)个候选，搜索上界为\(O(nd2^n)\)，另有\(O(n^2)\)前驱构造与见证复制开销。状态缓存空间为\(O(d2^n)\)，先后关系与输出见证另计。无重叠路径先排序，再线性模拟。该界限说明最坏情形指数增长；4.4节的小型测量只用于观察给定低重叠历史，不能证明一般输入近似线性。
+
+\subsection{依赖图构建与环检测}
+依赖图接收已提交版本链及实际读版本：相邻写者产生ww边，版本写者指向读取者形成wr边，读取者指向该版本的后继写者形成rw边。边保留键、版本和两端事务；迭代DFS遇到栈内顶点时返回闭环。建立版本索引后，构边随版本与读取记录数量增长，DFS耗时为\(O(V+E)\)。未登记的读版本返回unknown。图中没有环只说明输入所表达的依赖无环，仍依赖采集完整性。
+\begin{figure}[!htbp]
+\centering\input{figures/dependency}
+\caption{写偏差的反依赖环与独立的写读依赖}\label{fig:dependency}
+\end{figure}
+
+\subsection{不变量检查}
+\code{inventory_invariants}核对成功业务回执中的非负数量、调拨前后总量和盘点终态。写偏差使用\(q_X+q_Y\ge1\)作为单仓跨行约束。2PC公共盘点先推进未决决议，并用重复读取的epoch检查同一稳定视图；持续变化时要求重试。Saga在借出后、入库前存在在途量，若只看两仓暂存数量，应明确该时刻的协议阶段，不能把中间值当成功终态。
+
+\subsection{六维量化选型}
+表\ref{tab:selection}面向同区域库存调拨与事后审计。TiDB为自建v8.5（含TiKV与PD），CockroachDB为自建v25.4.0，Spanner为Google Cloud基础区域实例（托管服务未公开构建号）。官方参数与接口于2026年12月12日核对。版本、原值和来源链接按单元格保存在\pathcode{evidence/M02/2026-12-12/metrics.json}。
+
+\begin{reporttable}[!htbp]{三个系统的六维量化指标}{tab:selection}
+\begin{tabularx}{\textwidth}{|L{17mm}|L{31mm}|Y|Y|Y|}\hline
+\rowcolor{tablegray}\textbf{维度} & \textbf{指标与量纲} & \textbf{TiDB} & \textbf{CockroachDB} & \textbf{Spanner}\\\hline
+一致性&给定写偏差交错中，2笔首轮事务可成功提交的上界&2笔（SI，分行写入）\cite{tidbiso}&1笔（默认可串行化）\cite{crdbiso}&1笔（默认可串行化）\cite{spannercons}\\\hline
+时间&按原时间点查询的默认MVCC窗口&10分钟，AS OF TIMESTAMP\cite{tidbtime}&240分钟，AS OF SYSTEM TIME\cite{crdbzone}&60分钟，精确读时间戳，可配置至7天\cite{spannertime}\\\hline
+分片&默认大小触发阈值或公开操作限额&384\,MiB/Region，PD默认2048项并行Region调度\cite{tidbkv}&512\,MiB/Range触发按大小拆分\cite{crdbzone}&预拆分100点/请求、50点/节点\cite{spannersplit}\\\hline
+复制&默认用户分片投票副本数及多数派&3副本，法定数2\cite{tidbkv}&3副本，法定数2\cite{crdbzone}&3可用区各1个读写副本，法定数2\cite{spannersplit}\\\hline
+接口&用通用SQL wire驱动接入所需的协议转换层数&0层，MySQL协议\cite{tidbwire}&0层，PostgreSQL协议\cite{crdbiso}&1层，PGAdapter将PG wire转换为gRPC\cite{spannerwire}\\\hline
+验证&创建所列CDC流后，UPDATE事件中一个被修改列可核对的前后值数量&2个，TiCDC Open Protocol\cite{tidbwire}&1个，默认wrapped，启用diff后有2个\cite{crdbcdc}&2个，默认采集修改列的前后值\cite{spannerwire}\\\hline
+\end{tabularx}
+\end{reporttable}
+
+一致性行的上下文与E03相同。两笔事务已读到相同约束前提，各自写入不同记录，无显式共用锁，且首轮遇到冲突先记录结果。可串行化禁止两笔提交同时保留这两次读取，因而给出1笔上界。实际冲突重试率需在目标负载测量。CockroachDB页面中同时存在25小时的示例输出，表中使用v25.4.0源码为未覆盖默认zone设定的4小时。验证行衡量已提交变更的前后值，Spanner使用默认\pathcode{OLD_AND_NEW_VALUES}。线性化检查另采调用时间、读值和未决回执。
+
+TAOBench公开实验在单区域三个可用区测试了三个系统。2022年图15的最大已测试吞吐读数如下，单位为千请求/秒。A的写入占比较高，O以读取为主，全部为读图近似值\cite{taobench}。
+\begin{reporttable}[!htbp]{TAOBench公开负载的最大已测试吞吐}{tab:public-benchmark}
+\begin{tabularx}{\textwidth}{|L{24mm}|C{16mm}|C{16mm}|Y|}\hline
+\rowcolor{tablegray}\textbf{系统} & \textbf{负载A} & \textbf{负载O} & \textbf{论文测试配置}\\\hline
+TiDB&约36&约73&3个TiDB节点、3个TiKV节点，SI\\\hline
+CockroachDB&约16&约38&3节点、48核、18\,TB\\\hline
+Spanner&约39&约107&6节点、12\,TB、相近价位，核心数未公开\\\hline
+\end{tabularx}
+\end{reporttable}
+论文未给出具体数据库构建号，硬件与部署配置也有差异。公开吞吐只用于观察同系统在两种负载下的变化，本项目的评分与容量规划均不使用这些值。
+
+\subsection{选型权重敏感性}
+将可比指标映射到0至1。一致性得分为2减去可提交上界，时间得分为默认窗口除以本项目设定的240分钟、上限为1。复制以失去1个投票副本后仍能获得多数派为满分。接口为\(1/(1+\text{转换层数})\)，验证为可核对值数除以2。分片的大小、任务数与预拆分配额各用于容量核对，权重计算取其余五项。
+\begin{reporttable}[!htbp]{五个可比指标的权重与结论变化}{tab:selection-weights}
+\begin{tabularx}{\textwidth}{|Y|L{49mm}|C{16mm}|C{28mm}|C{18mm}|}\hline
+\rowcolor{tablegray}\textbf{场景} & \textbf{权重（合计100）} & \textbf{TiDB} & \textbf{CockroachDB} & \textbf{Spanner}\\\hline
+\input{generated/selection-rows}
+\\\hline
+\end{tabularx}
+\end{reporttable}
+
+权重依次对应一致性、时间、复制、接口、验证。以日常调拨为起点，只改变验证权重，其余保持比例。验证权重为30时，CockroachDB和Spanner分别为\CockroachSweepLow{}与\SpannerSweepLow{}分。增至35时，两者分别为\CockroachSweepHigh{}与\SpannerSweepHigh{}分，首选发生变化。如果CockroachDB启用\code{diff}补齐前后值，重视默认审计的场景应按新配置重算。若必须自建且沿用MySQL协议，则先筛出TiDB，并在事务内锁定共享保护行后重查谓词。
+
+\subsection{2PC Saga与组提交扩展}
+2PC以稳定事务编号重试参与者，协调者持久化intent、commit\_decision或abort\_decision后推进终态。Saga的扣出、入库、补偿各用独立稳定编号，补偿回执丢失后重复执行不会重复加回。相同调拨编号若参数改变则拒绝，避免幂等键误用。
+
+组提交使用条件变量。等待会释放互斥锁，让其他提交进入pending。一个唤醒者为整批追加COMMIT并同步一次，随后更新状态并唤醒其他等待者。第4章用256笔独立键、三个并发度和四种窗口测量刷盘批次、吞吐与回执延迟，并用可控的同步耗时变化估计吞吐交叉区间。
+
+\section{关键代码说明}
+以下片段直接引自源码。个人分工见附录B、C。
+
+\noindent\textbf{片段一\quad 可见性选择。}外部读先判断提交，再选择提交位置不超过cut的最新版本。
+\lstinputlisting[language=Python,firstline=157,lastline=164]{../src/store/engine.py}
+
+\noindent\textbf{片段二\quad CLR续接撤销。}先推进下一位置，再把被撤销更新与续接位置同步写入日志。
+\lstinputlisting[language=Python,firstline=120,lastline=127]{../src/store/engine.py}
+
+% Allow the listing to continue across a page rather than reserving an entire block.
+\noindent\textbf{片段三\quad 持久决议驱动提交。}提交决议的保存先于向任一参与者发送commit。
+\lstinputlisting[language=Python,firstline=54,lastline=63]{../src/transactions/transfer.py}
+重试按原stage推进，双方执行后保存done或aborted。
+
+\section{与设计的偏差}
+三个独立被测进程允许对真实PID注入SIGKILL，端到端测量包含进程调度和回环RPC。恢复分析扫描全日志，检查点缩短需要重做的范围。公共盘点借助协调者锁和epoch复读给出稳定观察，历史查询固定仓内LSN。Web回放读取已采集步骤，运行场景才注入新故障。

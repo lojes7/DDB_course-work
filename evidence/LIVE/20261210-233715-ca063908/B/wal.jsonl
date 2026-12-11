@@ -1,0 +1,10 @@
+{"lsn":1,"kind":"BEGIN","tx":"seed","prev":0,"iso":"SI","snapshot":0}
+{"lsn":2,"kind":"UPDATE","tx":"seed","prev":1,"key":"SKU-01","value":5}
+{"lsn":3,"kind":"COMMIT","tx":"seed","prev":2}
+{"lsn":4,"kind":"BEGIN","tx":"x178630bbb220758f68ca85e99202f994","prev":0,"iso":"SI","snapshot":3}
+{"lsn":5,"kind":"UPDATE","tx":"x178630bbb220758f68ca85e99202f994","prev":4,"key":"SKU-01","value":9}
+{"lsn":6,"kind":"PREPARE","tx":"x178630bbb220758f68ca85e99202f994","prev":5}
+{"lsn":7,"kind":"COMMIT","tx":"x178630bbb220758f68ca85e99202f994","prev":6}
+{"lsn":8,"kind":"BEGIN","tx":"xa9ba7b9a0c4f33e458dd1b91fa6bf4a9d","prev":0,"iso":"SI","snapshot":7}
+{"lsn":9,"kind":"UPDATE","tx":"xa9ba7b9a0c4f33e458dd1b91fa6bf4a9d","prev":8,"key":"SKU-01","value":8}
+{"lsn":10,"kind":"COMMIT","tx":"xa9ba7b9a0c4f33e458dd1b91fa6bf4a9d","prev":9}

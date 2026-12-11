@@ -1,0 +1,30 @@
+% Preserve the declaration and the unsigned signature slot from the supplied template.
+\thispagestyle{empty}
+\fronttitle{原创性声明与 AI 使用声明}
+本人及本组成员郑重声明：所提交的大作业报告与全部代码，除文中已经注明引用的内容外，均是在指导教师指导下独立完成的。报告中引用的他人成果、开源项目与公开数据均已标注来源；未抄袭、剽窃他人作品，未将他人代码作为本人成果提交，未在未经说明的情况下复用往届作业。
+
+关于AI工具的使用，本组按《分布式数据库开发课程大作业说明》第七条执行：
+\begin{itemize}
+\item 允许：查询语法与报错含义、生成工程脚手架与测试数据、辅助代码审查与文字润色。
+\item 必须由本人完成：核心协议与状态机的设计、破坏实验的设计与判读、实验结论的归纳。
+\item 留痕要求：仓库根目录提交\code{AI_USAGE.md}，逐条记录工具、用途、AI输出是否采纳及验证方式；报告附录C给出与本报告直接相关的使用明细。
+\item 答辩时教师可随机指定一段代码要求当场解释与修改；无法解释的段落不计入本人完成部分。
+\end{itemize}
+如有违反，本人及本组接受按学校与课程相关规定处理。
+
+\vspace{18bp}
+% A fixed form grid preserves Word's 2058/2784/2784/2058 column proportions.
+\begin{center}
+\begin{tikzpicture}[x=.998mm,y=-1mm]
+\fill[tablegray] (0,0) rectangle (168,14);
+\draw[bordergray,line width=.4bp] (0,0) rectangle (168,28);
+\draw[bordergray,line width=.4bp] (0,14)--(168,14);
+\foreach \x in {35.7,84,132.3}{\draw[bordergray,line width=.4bp] (\x,0)--(\x,28);}
+\foreach \lab/\xx in {姓名/17.85,学号/59.85,本人签名/108.15,日期/150.15}
+  {\node[font=\bfseries\fontsize{10.5bp}{13bp}\selectfont] at (\xx,7) {\lab};}
+\node[font=\fontsize{12bp}{14bp}\selectfont] at (17.85,21) {刘浩文};
+\node[font=\fontsize{12bp}{14bp}\selectfont] at (59.85,21) {24030516};
+\node[font=\fontsize{12bp}{14bp}\selectfont] at (150.15,21) {2026.12.11};
+\end{tikzpicture}
+\end{center}
+\clearpage

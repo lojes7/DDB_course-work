@@ -1,0 +1,86 @@
+% Keep the original acknowledgment, references, and appendices A-D in their original order.
+\backchapter{致\quad 谢}
+感谢刘文杰老师在《分布式数据库开发》课程中提供事务、恢复与一致性验证的知识框架，并通过课程说明和报告模板明确可运行、可证伪、可追溯的实验要求。
+
+\clearpage
+\renewcommand\bibname{参考文献}
+\addcontentsline{toc}{chapter}{参考文献}
+\begin{thebibliography}{99}
+% Linked document titles avoid justifying long URLs across the entire bibliography width.
+\fontsize{10.5bp}{16bp}\selectfont\raggedright
+\bibitem{aries} MOHAN C, HADERLE D, LINDSAY B, et al. ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging[J]. ACM Transactions on Database Systems, 1992, 17(1), 94--162. \href{https://doi.org/10.1145/128765.128770}{DOI 10.1145/128765.128770}.
+\bibitem{tidbiso} PingCAP. TiDB自建版v8.5文档[EB/OL]. \href{https://docs.pingcap.com/tidb/v8.5/transaction-isolation-levels/}{Transaction Isolation Levels}. 查阅2026-12-12.
+\bibitem{tidbtime} PingCAP. TiDB自建版v8.5文档[EB/OL]. \href{https://docs.pingcap.com/tidb/v8.5/as-of-timestamp/}{Read Historical Data Using AS OF TIMESTAMP}，\href{https://docs.pingcap.com/tidb/v8.5/system-variables/#tidb_gc_life_time-new-in-v50}{System Variables（GC保留窗口）}. 查阅2026-12-12.
+\bibitem{tidbkv} PingCAP. TiDB自建版v8.5文档[EB/OL]. \href{https://docs.pingcap.com/tidb/v8.5/tikv-configuration-file/#region-max-size}{TiKV Configuration File}，\href{https://docs.pingcap.com/tidb/v8.5/pd-configuration-file/}{PD Configuration File}. 查阅2026-12-12.
+\bibitem{tidbwire} PingCAP. TiDB自建版v8.5文档[EB/OL]. \href{https://docs.pingcap.com/tidb/v8.5/mysql-compatibility/}{MySQL Compatibility}，\href{https://docs.pingcap.com/tidb/v8.5/ticdc-open-protocol/}{TiCDC Open Protocol}. 查阅2026-12-12.
+\bibitem{crdbiso} Cockroach Labs. CockroachDB v25.4文档[EB/OL]. \href{https://docs.cockroachlabs.com/docs/v25.4/read-committed}{Read Committed Transactions}，\href{https://docs.cockroachlabs.com/docs/v25.4/developer-basics}{Developer Basics}. 查阅2026-12-12.
+\bibitem{crdbzone} Cockroach Labs. \href{https://github.com/cockroachdb/cockroach/blob/v25.4.0/pkg/config/zonepb/zone.go#L233-L246}{v25.4.0 DefaultZoneConfig}及v25.4文档[EB/OL]. \href{https://docs.cockroachlabs.com/docs/v25.4/as-of-system-time}{AS OF SYSTEM TIME}，\href{https://docs.cockroachlabs.com/docs/v25.4/configure-replication-zones}{Replication Controls}. 查阅2026-12-12.
+\bibitem{crdbcdc} Cockroach Labs. \href{https://docs.cockroachlabs.com/docs/v25.4/changefeed-message-envelopes}{Changefeed Message Envelope}[EB/OL]. v25.4，查阅2026-12-12.
+\bibitem{spannercons} Google Cloud. \href{https://docs.cloud.google.com/spanner/docs/isolation-levels}{Isolation Levels Overview}[EB/OL]. 查阅2026-12-12.
+\bibitem{spannertime} Google Cloud. \href{https://docs.cloud.google.com/spanner/docs/timestamp-bounds}{Timestamp Bounds}[EB/OL]. 查阅2026-12-12.
+\bibitem{spannersplit} Google Cloud. Spanner文档[EB/OL]. \href{https://docs.cloud.google.com/spanner/quotas#pre-splitting-api-limits}{Quotas and Limits（预拆分API）}，\href{https://docs.cloud.google.com/spanner/docs/instance-configurations#regional-configurations}{Regional Instance Configurations}. 查阅2026-12-12.
+\bibitem{spannerwire} Google Cloud. Spanner文档[EB/OL]. \href{https://docs.cloud.google.com/spanner/docs/pgadapter}{PGAdapter Overview}，\href{https://docs.cloud.google.com/spanner/docs/change-streams#value-capture-type}{Change Streams Overview}. 查阅2026-12-12.
+\bibitem{taobench} CHENG A, SHI X, KABCENELL A, et al. \href{https://www.vldb.org/pvldb/vol15/p1965-cheng.pdf#page=11}{TAOBench: An End-to-End Benchmark for Social Network Workloads}[J]. PVLDB, 2022, 15(9), 1965--1977. 第7节及图15.
+\bibitem{course} 常州工学院. 分布式数据库开发课程大作业说明2026修订版[S]. 2026.
+\end{thebibliography}
+
+\backchapter{附录 A\quad 证据索引}
+\setcounter{table}{0}\renewcommand\thetable{A-\arabic{table}}
+路径相对\code{final-hw/}，每行对应\pathcode{evidence/<case>/<run_id>/}，case与run\_id取下表。目录保存命令、环境、原始事件与判定，A、B子目录保存适用的仓级日志。以下命令分别复算归档与更新报告数据。
+\begin{lstlisting}
+python3 run.py --replay evidence/E02/<run_id>
+python3 report/scripts/collect_evidence.py --suite-log report/qa/acceptance.log
+\end{lstlisting}
+\begin{tablebody}
+\input{generated/evidence-table}
+\end{tablebody}
+原始事件的SHA-256与聚合数据见\pathcode{report/generated/evidence.json}。每次执行所对应的源码摘要、解释器版本和随机种子见其\pathcode{meta.txt}。本轮独立复验日志见\pathcode{report/qa/acceptance.log}。
+截图来自现场运行\pathcode{20261211-143620-879519e8}；回执、时间与PNG摘要见\pathcode{figures/screenshots/capture.json}。图\ref{fig:real-recovery}与表\ref{tab:clr}来自不同运行，各自解释其仓内LSN。
+
+\backchapter{附录 B\quad 团队分工与答辩记录}
+\setcounter{table}{0}\renewcommand\thetable{B-\arabic{table}}
+团队组长为刘浩文，学号24030516，班级24软三，无其他组员。
+
+\begin{reporttable}{实际分工记录与独立复演入口}{tab:contributions}
+\begin{tabularx}{\textwidth}{|L{21mm}|Y|Y|}\hline
+\rowcolor{tablegray}\textbf{人员／工具} & \textbf{记录的职责} & \textbf{可独立复现或核对的入口}\\\hline
+刘浩文&需求、核心语义设计、破坏实验时序与结果审定，依既有AI使用明细记录;按设计编码；CLI、Web、归档与回归&解释SI写偏差、prepared与active、CLR续接；复演E02、E03、E04\\\hline
+指导教师&课程指导与最终个人评价&按课堂安排进行抽问与评分\\\hline
+\end{tabularx}
+\end{reporttable}
+\noindent\textbf{答辩记录:}
+
+\textbf{问：}你的实验是如何实现快照的？
+
+\textbf{答：}我用MVCC把快照表示为仓内的一个提交位置。开启SI事务时，\code{Store.begin}把当时最新已提交的COMMIT LSN（\code{epoch}）记为\code{snapshot}。写入或删除追加UPDATE版本，删除的版本值为墓碑。读取时，先看本事务的最新写入，其他事务的版本只有在写者已提交、提交LSN不超过快照时才可见，再按提交LSN与UPDATE LSN选最新版本。RC在每次读时重新取当前\code{epoch}。因此T02中另一事务把库存从12提交到18后，SI仍读到12，RC读到18，写者在读事务结束前已经返回。传入仓内\code{as_of_lsn}时则用给定LSN作为可见边界。
+
+
+\backchapter{附录 C\quad AI 使用明细}
+\setcounter{table}{0}\renewcommand\thetable{C-\arabic{table}}
+以下表格取自项目根目录的\pathcode{AI_USAGE.md}。
+\begin{reporttable}{AI使用明细}{tab:ai}
+\begin{tabularx}{\textwidth}{|L{29mm}|Y|L{37mm}|}\hline
+\rowcolor{tablegray}\textbf{环节} & \textbf{实际工作与采纳范围} & \textbf{验证入口}\\\hline
+\input{generated/ai-rows}
+\\\hline
+\end{tabularx}
+\end{reporttable}
+
+\backchapter{附录 D\quad 提交前自检清单}
+\setcounter{table}{0}\renewcommand\thetable{D-\arabic{table}}
+\begin{reporttable}{报告与交付自检}{tab:checklist}
+\begin{tabularx}{\textwidth}{|Y|L{48mm}|C{17mm}|}\hline
+\rowcolor{tablegray}\textbf{检查项目} & \textbf{核对位置／证据} & \textbf{状态}\\\hline
+五章、声明、双语摘要与附录A--D齐全&目录与最终PDF&已核对\\\hline
+删除写作提示、示例数据和未选方向的空壳&正文仅保留方向三、四&已核对\\\hline
+架构、正常时序、故障路径及失效边界完整&第2章及3.2节&已核对\\\hline
+非截图图由TikZ或PGFPlots源码绘制&figures/下的.tex&已核对\\\hline
+截图来自真实系统并有回执与运行编号&screenshots/capture.json&已核对\\\hline
+功能覆盖、主动破坏、基线与性能口径齐全&第4章与原始归档&已核对\\\hline
+关键数字可追溯，未知与适用范围明确&generated/evidence.json、附录A&已核对\\\hline
+目录页码、交叉引用与参考文献有效&编译日志与逐页PDF&已核对\\\hline
+一键启动、回归测试与独立复算可执行&README、run.py、tests/&已核对\\\hline
+AI明细与个人责任如实列出&根目录AI\_USAGE.md及附录B、C&已核对\\\hline
+本人签名、教师成绩及实际答辩记录&声明页与附录B&已核对\\\hline
+\end{tabularx}
+\end{reporttable}

@@ -1,0 +1,23 @@
+{
+  "case": "AUDIT-PERF",
+  "run_id": "20261210-224904-37275713",
+  "backend": "reference",
+  "seed": 20261026,
+  "started_at": "2026-12-10T14:49:04.482335+00:00",
+  "cwd": "/Users/lojes/Code/24030516/ddb/final-hw",
+  "source_sha256": "7c75549fbfced3f70f4b21c2356f8c55dcd646cc7c971ec882dea8716ef2ad77",
+  "python": "3.12.12",
+  "sqlite": "3.51.0",
+  "os": "macOS-26.4.1-arm64-arm-64bit",
+  "node_ids": [
+    "A",
+    "B",
+    "coordinator"
+  ],
+  "fixture": {
+    "SKU-01": {
+      "A": 12,
+      "B": 5
+    }
+  }
+}

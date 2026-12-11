@@ -1,0 +1,496 @@
+% Generated from the retained DOCX; all body content remains editable LaTeX.
+\documentclass[UTF8,fontset=none,zihao=-4,openany]{ctexrep}
+\usepackage{ddb2026}
+\usepackage[most]{tcolorbox}
+\newenvironment{templatehint}{\par\vspace{4bp}\begin{tcolorbox}[colback=black!4,colframe=black!30,boxrule=.4bp,leftrule=2bp,arc=0pt,left=6bp,right=6bp,top=4bp,bottom=4bp,boxsep=0pt,breakable]\kaishu\color{headergray}\fontsize{10.5bp}{16bp}\selectfont\setlength\parindent{0pt}}{\end{tcolorbox}\vspace{6bp}}
+\renewcommand\coverrepository{}
+\begin{document}
+\reportcover{}{\(\square\) 方向三 事务与恢复\quad\(\square\) 方向四 验证与选型}
+\input{chapters/declaration}
+\pagenumbering{Roman}
+\fronttitle{摘　要}
+\begin{templatehint}
+300–500 字，四段推进，每段只做一件事：①这个系统解决什么问题、面向什么故障模型；②用什么机制解决（复制/分片/事务/恢复/验证中你实际用到的）；③实验得到的关键数字（选举耗时、迁移比例、恢复时间、误报率等，至少给两个）；④结论与明确的边界。摘要里出现的每个数字，正文第 4 章都必须能查到对应的表和证据文件。
+\end{templatehint}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+关键词：分布式一致性；日志复制；故障注入；（替换为你的 2–4 个真实关键词）\par
+\fronttitle{Abstract}
+\begin{templatehint}
+与中文摘要一一对应，不超过 250 words。术语首次出现给出英文全称，例如 linearizability、write skew、predicate pushdown。不要用翻译软件直译中文长句。
+\end{templatehint}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+Key words: distributed consistency; log replication; fault injection\par
+\clearpage
+\fronttitle{目　录}
+{\fontsize{10.5bp}{14bp}\selectfont \bfseries \noindent 第 1 章　绪论\dotfill 1\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}1.1　选题背景与要解决的问题\dotfill 1\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}1.2　系统目标与非目标\dotfill 1\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}1.3　相关概念与技术选型\dotfill 1\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}1.4　报告组织结构\dotfill 2\par}
+{\fontsize{10.5bp}{14bp}\selectfont \bfseries \noindent 第 2 章　系统设计\dotfill 3\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}2.1　需求分析\dotfill 3\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}2.1.1　功能需求\dotfill 3\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}2.1.2　非功能需求与 CAP 取舍\dotfill 3\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}2.2　总体架构\dotfill 4\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}2.3　节点角色与模块划分\dotfill 4\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}2.4　数据结构设计\dotfill 5\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}2.5　核心流程设计\dotfill 5\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}2.6　已知失效边界\dotfill 6\par}
+{\fontsize{10.5bp}{14bp}\selectfont \bfseries \noindent 第 3 章　系统实现\dotfill 7\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}3.1　代码组织与运行方式\dotfill 7\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}3.2　关键机制实现\dotfill 7\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}3.3　关键代码说明\dotfill 8\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}3.4　与设计的偏差\dotfill 8\par}
+{\fontsize{10.5bp}{14bp}\selectfont \bfseries \noindent 第 4 章　测试与实验\dotfill 9\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}4.1　实验环境与可复现性\dotfill 9\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}4.2　功能测试\dotfill 9\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}4.3　破坏实验\dotfill 10\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}4.4　性能与规模测量\dotfill 11\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}4.5　结果分析与失效边界\dotfill 11\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}4.6　与基线对拍\dotfill 11\par}
+{\fontsize{10.5bp}{14bp}\selectfont \bfseries \noindent 第 5 章　总结\dotfill 12\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}5.1　完成情况对照\dotfill 12\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}5.2　不足与教训\dotfill 12\par}
+{\fontsize{10.5bp}{14bp}\selectfont \noindent \hspace*{21bp}5.3　可扩展方向\dotfill 12\par}
+{\fontsize{10.5bp}{14bp}\selectfont \bfseries \noindent 致　谢\dotfill 13\par}
+{\fontsize{10.5bp}{14bp}\selectfont \bfseries \noindent 参考文献\dotfill 14\par}
+{\fontsize{10.5bp}{14bp}\selectfont \bfseries \noindent 附录 A　证据索引\dotfill 15\par}
+{\fontsize{10.5bp}{14bp}\selectfont \bfseries \noindent 附录 B　团队分工与答辩记录\dotfill 16\par}
+{\fontsize{10.5bp}{14bp}\selectfont \bfseries \noindent 附录 C　AI 使用明细\dotfill 16\par}
+{\fontsize{10.5bp}{14bp}\selectfont \bfseries \noindent 附录 D　提交前自检清单\dotfill 17\par}
+\clearpage
+\fronttitle{模板使用说明}
+\begin{templatehint}
+这一页在提交前删除。它只讲四件事：样式怎么用、目录怎么更新、哪些段落要删、提交前查什么。
+\end{templatehint}
+\noindent\hangindent=30bp\hangafter=1 · 本模板的正文样式（宋体小四、固定行距 20 磅、首行缩进 2 字符）与各级标题样式已经设好。写作时只替换文字，不要手工调字号和行距；需要强调用加粗，不要用彩色字。\par
+\noindent\hangindent=30bp\hangafter=1 · 标题必须使用「标题 1 / 标题 2 / 标题 3」样式，目录才能自动生成。章节号（第 1 章、1.1）是手写的，增删章节后要自己顺一遍编号。目录更新：Ctrl+A 全选后按 F9，选择“只更新页码”或“更新整个目录”。\par
+\noindent\hangindent=30bp\hangafter=1 · 第 3 章 3.2 节与附录 B 给出四个方向的对照表。按你选的方向保留对应内容，其余方向整段删除，不要留下“方向二（本组未选）”这类空壳标题。\par
+\noindent\hangindent=30bp\hangafter=1 · 灰底楷体段落是写作提示，提交前全部删除。浅色占位文字（如“（在此撰写）”）同样要替换成真实内容。\par
+\noindent\hangindent=30bp\hangafter=1 · 正文建议 6000–9000 字；图不少于 6 幅、表不少于 4 张；代码片段合计不超过全文篇幅的 20\%。页数不是评分项，能不能把实验说清楚才是。\par
+\noindent\hangindent=30bp\hangafter=1 · 提交前按附录 D 的清单逐项打勾。清单里任何一项为“否”，报告质量分会被直接扣减。\par
+\clearpage
+\pagenumbering{arabic}
+\chapter{绪论}
+\section{选题背景与要解决的问题}
+\begin{templatehint}
+200–300 字。写清三件事：真实场景是什么（例如“三人小组要维护一个跨机房可用的配置中心”）；现有做法为什么不够（例如“单机 SQLite 扛不住机房级故障，云托管又看不到内部机制”）；你要验证的分布式问题是什么——用一句话说成可以被实验反驳的命题。不要写成“分布式数据库在互联网时代非常重要”这类行业综述。
+\end{templatehint}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+\section{系统目标与非目标}
+\begin{templatehint}
+分两类写。“做”的每一条都要带可测判据，例如“5 节点中任意 1 节点崩溃后，已向客户端确认的写入不得丢失”，而不是“实现高可用”。“不做”要明确划掉范围，例如“不做 SQL 解析器”“不做跨数据中心事务”。非目标写得越清楚，答辩时越不会被追问到失控。
+\end{templatehint}
+{\color{black!35}（在此撰写）\par}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 表 1-1　目标与可测判据对照\par}\vspace{3bp}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{35.90bp}|L{112.99bp}|L{118.11bp}|L{112.99bp}|L{51.30bp}|}\hline
+\rowcolor{tablegray}\textbf{编号} & \textbf{目标} & \textbf{可测判据} & \textbf{验证方式 / 实验编号} & \textbf{对应章节} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{编号} & \textbf{目标} & \textbf{可测判据} & \textbf{验证方式 / 实验编号} & \textbf{对应章节} \\ \hline\endhead
+G1 &  &  &  &  \\[10.4bp] \hline
+G2 &  &  &  &  \\[10.4bp] \hline
+G3 &  &  &  &  \\[10.4bp] \hline
+N1 & （非目标） &  & —— & —— \\[10.4bp] \hline
+\end{longtable}\endgroup
+\section{相关概念与技术选型}
+\begin{templatehint}
+只写你真正用到的 3–6 个概念：一致性模型、复制方式、分片、隔离级别、恢复协议、验证方法。每个概念给出本课程语境下的定义，再补一句“在本系统中它落在哪个模块/哪一行判断上”。技术选型必须给出“为什么不用另一个”的理由，例如“用单进程多线程模拟多节点，而不是真起 5 台机器——因为要观察的是协议行为，不是网络栈性能”。
+\end{templatehint}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+\section{报告组织结构}
+本文共五章。第 1 章说明问题与目标；第 2 章给出架构、模块与核心流程设计；第 3 章说明实现方式与关键机制；第 4 章给出实验矩阵、破坏实验记录与结果分析；第 5 章总结完成情况、不足与可扩展方向。附录给出证据索引、分工、AI 使用明细与提交清单。\par
+{\centering\fontsize{10.5bp}{13bp}\selectfont 表 1-2　章节分工：每章要回答的问题与必须留下的证据\par}\vspace{3bp}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{92.00bp}|L{173.11bp}|L{183.96bp}|}\hline
+\rowcolor{tablegray}\textbf{章节} & \textbf{要回答的问题} & \textbf{必须留下的证据} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{章节} & \textbf{要回答的问题} & \textbf{必须留下的证据} \\ \hline\endhead
+第 1 章　绪论 & 要解决什么问题，边界在哪 & 表 1-1 目标与判据；非目标清单 \\ \hline
+第 2 章　系统设计 & 怎么分模块，故障时谁负责 & 图 2-1～2-3；表 2-2、2-3、2-4 \\ \hline
+第 3 章　系统实现 & 关键机制怎么落地，与设计差在哪 & 3.3 的关键代码；3.4 的偏差记录 \\ \hline
+第 4 章　测试与实验 & 怎么证明它确实按说的那样工作 & 表 4-2～4-5；evidence/ 目录原始输出 \\ \hline
+第 5 章　总结 & 做到了什么，没做到什么 & 表 5-1 目标完成情况 \\ \hline
+\end{longtable}\endgroup
+\begin{templatehint}
+建议的写作顺序：先画第 2 章的架构图与时序图，再写第 3 章代码说明，最后回填第 1 章和摘要。先有图、有实验数据再写字，比先写文字再补图省一半时间；反过来做，几乎一定要重写。
+\end{templatehint}
+\clearpage
+\chapter{系统设计}
+\section{需求分析}
+\subsection{功能需求}
+\begin{templatehint}
+用表格列，一条一行，编号 F1、F2……每行都要有可验收的输出。功能条目建议 5–9 条，多了说明没想清楚主线，少了说明功能单薄。
+\end{templatehint}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 表 2-1　功能需求清单\par}\vspace{3bp}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{32.67bp}|L{95.56bp}|L{70.40bp}|L{98.05bp}|L{82.96bp}|L{42.74bp}|}\hline
+\rowcolor{tablegray}\textbf{编号} & \textbf{功能} & \textbf{输入} & \textbf{输出 / 状态变化} & \textbf{验收判据} & \textbf{对应实验} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{编号} & \textbf{功能} & \textbf{输入} & \textbf{输出 / 状态变化} & \textbf{验收判据} & \textbf{对应实验} \\ \hline\endhead
+F1 &  &  &  &  &  \\[8.9bp] \hline
+F2 &  &  &  &  &  \\[8.9bp] \hline
+F3 &  &  &  &  &  \\[8.9bp] \hline
+F4 &  &  &  &  &  \\[8.9bp] \hline
+F5 &  &  &  &  &  \\[8.9bp] \hline
+\end{longtable}\endgroup
+\subsection{非功能需求与 CAP 取舍}
+\begin{templatehint}
+必须明确回答：网络分区发生时，你的系统选 C 还是选 A；这个选择在代码里落在哪一处判断。例如“少数派收到写请求直接返回 Unavailable，而不是本地先写后合并”。写“我们兼顾了一致性与可用性”会被直接判为没有理解 CAP。此外给出规模假设与故障模型：节点数、数据量、消息是否可能丢失/延迟/重排、故障是崩溃-恢复还是拜占庭。
+\end{templatehint}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+\clearpage
+\section{总体架构}
+\noindent\begin{minipage}{\linewidth}
+\begin{center}\begin{tikzpicture}
+\node[draw=black!50,dashed,fill=black!2,text width=145mm,minimum height=70.01mm,align=center,font=\kaishu\fontsize{10.5bp}{16bp}\selectfont]{［ 此处插入 图 2-1 系统总体架构 ］高度约 7.0 cm，宽度不超过 15.0 cm；建议导出 PNG（300 dpi）或直接用 Visio / draw.io 源文件};
+\end{tikzpicture}\end{center}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 图 2-1　系统总体架构\par}\vspace{3bp}
+\end{minipage}\par
+\begin{templatehint}
+图里必须能看见：进程/节点边界、消息通道、持久化位置（日志、快照、数据文件）、以及哪个模块是单点、哪个属于复制组。只画三个方框加箭头不算架构图。图下用 80–150 字说明数据流向与一次请求经过的模块顺序。
+\end{templatehint}
+{\color{black!35}（在此撰写）\par}
+\section{节点角色与模块划分}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 表 2-2　模块划分与职责\par}\vspace{3bp}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{74.51bp}|L{118.06bp}|L{87.29bp}|L{64.13bp}|L{87.29bp}|}\hline
+\rowcolor{tablegray}\textbf{模块} & \textbf{职责} & \textbf{对外接口} & \textbf{所在进程} & \textbf{失败时的行为} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{模块} & \textbf{职责} & \textbf{对外接口} & \textbf{所在进程} & \textbf{失败时的行为} \\ \hline\endhead
+ &  &  &  &  \\[8.9bp] \hline
+ &  &  &  &  \\[8.9bp] \hline
+ &  &  &  &  \\[8.9bp] \hline
+ &  &  &  &  \\[8.9bp] \hline
+\end{longtable}\endgroup
+\begin{templatehint}
+“失败时的行为”一列是重点：模块崩溃、超时、返回错误时，上层是重试、降级还是中止。这一列写不出来，第 4 章的破坏实验就没有判据。
+\end{templatehint}
+\clearpage
+\section{数据结构设计}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 表 2-3　核心数据结构\par}\vspace{3bp}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{65.38bp}|L{103.11bp}|L{47.76bp}|L{88.02bp}|L{52.78bp}|L{65.34bp}|}\hline
+\rowcolor{tablegray}\textbf{结构名} & \textbf{字段} & \textbf{类型} & \textbf{含义} & \textbf{是否持久化} & \textbf{备注} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{结构名} & \textbf{字段} & \textbf{类型} & \textbf{含义} & \textbf{是否持久化} & \textbf{备注} \\ \hline\endhead
+ &  &  &  &  &  \\[10.4bp] \hline
+ &  &  &  &  &  \\[10.4bp] \hline
+ &  &  &  &  &  \\[10.4bp] \hline
+\end{longtable}\endgroup
+\begin{templatehint}
+至少覆盖一类：日志条目（term / index / command / committed）、状态机状态、分片元数据、多版本链（version / value / tombstone）。给字段名和语义，不要贴代码。
+\end{templatehint}
+\section{核心流程设计}
+\begin{templatehint}
+至少画两条：一条正常写入路径，一条故障路径（选主 / 崩溃恢复 / 迁移任选）。时序图要标出时刻（t0、t1……）、消息名与发起方，并且消息名与你第 3 章代码里的函数名对得上。阅卷时会拿图去对代码，对不上就是“设计与实现脱节”，这一项直接扣分。
+\end{templatehint}
+\noindent\begin{minipage}{\linewidth}
+\begin{center}\begin{tikzpicture}
+\node[draw=black!50,dashed,fill=black!2,text width=145mm,minimum height=66.00mm,align=center,font=\kaishu\fontsize{10.5bp}{16bp}\selectfont]{［ 此处插入 图 2-2 写入路径时序图 ］高度约 6.6 cm，宽度不超过 15.0 cm；建议导出 PNG（300 dpi）或直接用 Visio / draw.io 源文件};
+\end{tikzpicture}\end{center}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 图 2-2　写入路径时序图\par}\vspace{3bp}
+\end{minipage}\par
+\noindent\begin{minipage}{\linewidth}
+\begin{center}\begin{tikzpicture}
+\node[draw=black!50,dashed,fill=black!2,text width=145mm,minimum height=68.00mm,align=center,font=\kaishu\fontsize{10.5bp}{16bp}\selectfont]{［ 此处插入 图 2-3 故障切换 / 崩溃恢复流程 ］高度约 6.8 cm，宽度不超过 15.0 cm；建议导出 PNG（300 dpi）或直接用 Visio / draw.io 源文件};
+\end{tikzpicture}\end{center}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 图 2-3　故障切换 / 崩溃恢复流程\par}\vspace{3bp}
+\end{minipage}\par
+\section{已知失效边界}
+\begin{templatehint}
+列 3–5 条“这个设计挡不住什么”。例如：单点协调者崩溃时集群不可写；时钟偏移超过选举超时会导致反复选举；检查器只覆盖寄存器模型，不覆盖多键事务。评分表明确要求“须含已知失效边界”，这一节空着，系统设计分不可能拿满。
+\end{templatehint}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 表 2-4　已知失效边界\par}\vspace{3bp}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{36.39bp}|L{93.52bp}|L{109.11bp}|L{109.11bp}|L{83.15bp}|}\hline
+\rowcolor{tablegray}\textbf{编号} & \textbf{失效场景} & \textbf{触发条件} & \textbf{对系统的影响} & \textbf{当前的缓解手段 / 未解决原因} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{编号} & \textbf{失效场景} & \textbf{触发条件} & \textbf{对系统的影响} & \textbf{当前的缓解手段 / 未解决原因} \\ \hline\endhead
+L1 &  &  &  &  \\[13.2bp] \hline
+L2 &  &  &  &  \\[13.2bp] \hline
+L3 &  &  &  &  \\[13.2bp] \hline
+\end{longtable}\endgroup
+\clearpage
+\chapter{系统实现}
+\section{代码组织与运行方式}
+\begin{lstlisting}
+ddb-project/
+├── run.py                 # 唯一入口：python run.py --demo
+├── README.md              # 启动方式、依赖、测试命令
+├── AI_USAGE.md            # AI 使用明细（指导书要求）
+├── src/
+│   ├── transport.py       # 消息通道（可注入丢包/延迟/分区）
+│   ├── consensus.py       # 你的核心协议 / 状态机
+│   └── store.py           # 存储与持久化
+├── tests/                 # 功能用例与破坏实验脚本
+└── evidence/              # 按实验编号存放命令、输出、时间戳
+    ├── E1_leader_crash/
+    └── E2_partition/
+\end{lstlisting}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 表 3-1　运行环境与依赖\par}\vspace{3bp}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{110.38bp}|L{347.60bp}|}\hline
+\rowcolor{tablegray}\textbf{项目} & \textbf{说明} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{项目} & \textbf{说明} \\ \hline\endhead
+语言 / 版本 & Python 3.11（示例，按实际填写） \\ \hline
+第三方依赖 & 无 / 列出 requirements.txt 中的全部包及版本 \\ \hline
+一键启动 & python run.py --demo \\ \hline
+测试命令 & python -m pytest tests/ -q \\ \hline
+随机种子 & 固定为 20261026（不固定则结果不可复现） \\ \hline
+\end{longtable}\endgroup
+\begin{templatehint}
+“一条命令跑通”是功能实现分的得分前提。若依赖 Docker 或外部数据库，README 里必须有一键启动脚本，不得要求评审者手工配环境。
+\end{templatehint}
+\section{关键机制实现}
+\begin{templatehint}
+按你选的方向写对应小节，编号 3.2.1、3.2.2……只保留本节表格中你那一行要求的条目，其余方向整段删除。每个小节的结构固定为：机制要解决什么问题 → 你的做法 → 关键判断条件 → 边界。
+\end{templatehint}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 表 3-2　方向与必写小节对照\par}\vspace{3bp}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{68.91bp}|L{185.64bp}|L{90.18bp}|L{95.45bp}|}\hline
+\rowcolor{tablegray}\textbf{方向} & \textbf{必写小节} & \textbf{必须给出的图} & \textbf{必须给出的数} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{方向} & \textbf{必写小节} & \textbf{必须给出的图} & \textbf{必须给出的数} \\ \hline\endhead
+方向一复制与共识 & 3.2.1 角色状态机与选举超时随机化3.2.2 日志复制与 nextIndex / matchIndex 回退3.2.3 提交索引推进与跨任期提交规则3.2.4 线性一致读（ReadIndex 或租约）3.2.5 持久化与重启恢复 & 角色状态转换图；一次选举的时序图 & 平均/最坏选举耗时；提交延迟 p50/p99；恢复耗时 \\ \hline
+方向二分片与查询 & 3.2.1 分片函数与路由表3.2.2 三种 JOIN 的执行流程3.2.3 谓词下推与部分聚合3.2.4 代价模型与策略选择3.2.5 再分片迁移 & JOIN 执行流程图（三种策略各一幅） & 各策略传输行数；临界点行数；迁移比例实测 vs 理论 \\ \hline
+方向三事务与恢复 & 3.2.1 多版本存储与墓碑3.2.2 快照读与可见性判定3.2.3 WAL 记录格式与 LSN 分配3.2.4 ARIES 三阶段与 CLR3.2.5 AS OF 时间旅行 & 版本链结构图；一条完整恢复轨迹 & 崩溃恢复耗时；各崩溃点的提交/回滚结果；写偏差复现条件 \\ \hline
+方向四验证与选型 & 3.2.1 历史记录格式与采集3.2.2 线性一致性检查算法3.2.3 依赖图构建与环检测3.2.4 不变量检查3.2.5 六维选型打分模型 & 依赖图示例（含一个环）；检查器流程图 & 正例/反例判定正确率；检查耗时与历史长度的关系；各系统得分 \\ \hline
+\end{longtable}\endgroup
+\section{关键代码说明}
+\begin{templatehint}
+3–5 段，每段不超过 25 行，只放你自己写的协议或状态机核心。每段前一句话说“这段解决什么问题”，后一句话说“边界在哪、什么情况下会失效”。不要贴 import、不要贴完整文件、不要贴框架样板代码。代码字号统一用“代码”样式（Consolas 9 pt、浅灰底）。
+\end{templatehint}
+\begin{lstlisting}
+# 示例：提交索引推进（方向一）——只提交当前任期的条目
+def advance_commit_index(self):
+    for n in range(self.commit_index + 1, len(self.log)):
+        if self.log[n].term != self.current_term:
+            continue          # 旧任期条目只能随当前任期条目间接提交
+        matched = sum(1 for p in self.peers if p.match_index >= n)
+        if matched + 1 >= self.majority:
+            self.commit_index = n
+\end{lstlisting}
+\begin{templatehint}
+上面只是格式示例，不是参考答案。你自己的代码必须与第 2 章时序图、第 4 章实验对得上。
+\end{templatehint}
+\section{与设计的偏差}
+\begin{templatehint}
+诚实列 2–4 处“设计时想这么做，实现时改成那样，原因是……”。这一节是答辩加分项，也是 AI 代写最容易露馅的地方——AI 不知道你在实现过程中放弃了什么。
+\end{templatehint}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+\clearpage
+\chapter{测试与实验}
+\begin{templatehint}
+本章是评分重心（实验验证 25 分）。写作顺序固定：先给实验矩阵，再逐条给记录，最后做分析。每个实验必须回答四件事：注入了什么（可执行动作）、观测什么（指标与采样方式）、判定标准（写死的阈值或不变式）、证据在哪（evidence/ 文件）。判定标准必须在做实验之前写下。
+\end{templatehint}
+\section{实验环境与可复现性}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 表 4-1　实验环境\par}\vspace{3bp}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{110.38bp}|L{347.60bp}|}\hline
+\rowcolor{tablegray}\textbf{项目} & \textbf{配置} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{项目} & \textbf{配置} \\ \hline\endhead
+机器 / 容器 & CPU 核数、内存、操作系统版本 \\ \hline
+节点部署 & 单进程多线程 / 多进程 / 多容器，各节点监听端口 \\ \hline
+网络模拟 & 丢包率、延迟分布、是否重排（写具体参数） \\ \hline
+时钟 & 是否注入偏移，偏移量与注入方式 \\ \hline
+随机种子 & 固定值；改变种子后结果是否稳定 \\ \hline
+单次实验时长 & 秒；每项实验重复次数 \\ \hline
+\end{longtable}\endgroup
+\begin{templatehint}
+随机种子不固定，第 4 章的所有数字都不可复现，实验验证分会按比例扣减。
+\end{templatehint}
+\section{功能测试}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 表 4-2　功能测试用例\par}\vspace{3bp}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{35.20bp}|L{52.78bp}|L{145.85bp}|L{80.47bp}|L{62.85bp}|L{45.23bp}|}\hline
+\rowcolor{tablegray}\textbf{用例} & \textbf{对应功能} & \textbf{操作序列} & \textbf{预期结果} & \textbf{实际结果} & \textbf{结论} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{用例} & \textbf{对应功能} & \textbf{操作序列} & \textbf{预期结果} & \textbf{实际结果} & \textbf{结论} \\ \hline\endhead
+T1 & F1 &  &  &  & 通过 / 失败 \\[7.5bp] \hline
+T2 & F2 &  &  &  &  \\[7.5bp] \hline
+T3 & F3 &  &  &  &  \\[7.5bp] \hline
+T4 &  &  &  &  &  \\[7.5bp] \hline
+T5 &  &  &  &  &  \\[7.5bp] \hline
+\end{longtable}\endgroup
+\begin{templatehint}
+表 2-1 的每条功能至少被覆盖一次。失败的用例不要删掉，保留并写清原因——“全部通过”但没有失败记录的测试，通常意味着测试太弱。
+\end{templatehint}
+\section{破坏实验}
+\noindent\begin{minipage}{\linewidth}
+\begin{center}\begin{tikzpicture}
+\node[draw=black!50,dashed,fill=black!2,text width=145mm,minimum height=60.01mm,align=center,font=\kaishu\fontsize{10.5bp}{16bp}\selectfont]{［ 此处插入 图 4-1 破坏实验拓扑与注入点 ］高度约 6.0 cm，宽度不超过 13.0 cm；建议导出 PNG（300 dpi）或直接用 Visio / draw.io 源文件};
+\end{tikzpicture}\end{center}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 图 4-1　破坏实验拓扑与注入点\par}\vspace{3bp}
+\end{minipage}\par
+{\centering\fontsize{10.5bp}{13bp}\selectfont 表 4-3　破坏实验记录\par}\vspace{3bp}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{24.59bp}|L{51.66bp}|L{81.25bp}|L{78.78bp}|L{73.87bp}|L{54.14bp}|L{49.19bp}|}\hline
+\rowcolor{tablegray}\textbf{编号} & \textbf{实验名称} & \textbf{注入方式} & \textbf{观测项} & \textbf{判定标准} & \textbf{实际结果} & \textbf{证据文件} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{编号} & \textbf{实验名称} & \textbf{注入方式} & \textbf{观测项} & \textbf{判定标准} & \textbf{实际结果} & \textbf{证据文件} \\ \hline\endhead
+E1 & （示例）Leader 崩溃 & t=3 s 时 kill -9 leader 进程 & 重新选举耗时；崩溃前已确认的 200 次写入是否仍可读 & 选举 < 3 s 且 200 条全部可读 & 1.8 s；200/200 可读 & \nolinkurl{evidence/E1/} \\[13.2bp] \hline
+E2 &  &  &  &  &  &  \\[13.2bp] \hline
+E3 &  &  &  &  &  &  \\[13.2bp] \hline
+E4 &  &  &  &  &  &  \\[13.2bp] \hline
+E5 &  &  &  &  &  &  \\[13.2bp] \hline
+\end{longtable}\endgroup
+\begin{templatehint}
+表内第一行是格式示例，替换成你自己的实验；示例行可以直接删掉。“注入方式”必须写成别人能照做的动作（kill -9、tc netem loss 20\%、在 commit 前断电），不能写“模拟网络故障”。判定标准要能在事前写死，事后不许改。
+\end{templatehint}
+\begin{templatehint}
+每个实验另配一小段文字（150–250 字）：为什么要做这个实验、观察到什么、与预期差在哪里、差异的原因是什么。只有表格没有分析，实验验证分只能拿到一半。
+\end{templatehint}
+\clearpage
+\section{性能与规模测量}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 表 4-4　性能指标\par}\vspace{3bp}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{95.52bp}|L{98.05bp}|L{90.55bp}|L{47.76bp}|L{47.76bp}|L{42.74bp}|}\hline
+\rowcolor{tablegray}\textbf{指标} & \textbf{定义} & \textbf{采集方式} & \textbf{N = 3} & \textbf{N = 5} & \textbf{备注} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{指标} & \textbf{定义} & \textbf{采集方式} & \textbf{N = 3} & \textbf{N = 5} & \textbf{备注} \\ \hline\endhead
+写入延迟 p50 / p99 & 客户端发出到收到确认 & 脚本内打点，取分位数 &  &  &  \\ \hline
+吞吐 & 每秒成功提交的操作数 & 固定并发度下的计数 &  &  &  \\ \hline
+选举耗时 & Leader 失联到新 Leader 就绪 & 日志时间戳之差 &  &  &  \\ \hline
+迁移行数 / 比例 & 再分片实际搬迁的记录数 & 迁移模块计数器 &  &  &  \\ \hline
+\end{longtable}\endgroup
+\begin{templatehint}
+只报你能解释的数。报延迟必须给分位数（不要只报平均值），报吞吐必须同时给并发度与数据集规模，否则数字没有意义。没有条件做性能测量时，这一节可以只保留“结构性测量”（如传输行数、迁移比例）。
+\end{templatehint}
+\section{结果分析与失效边界}
+\begin{templatehint}
+分三段：①实验结果是否支持第 2 章的设计判断（支持/不支持，给依据）；②哪些数字超出预期，你排查出的原因是什么；③你的系统与检查器覆盖不到哪类错误。第三段是“能力边界”，与 2.6 节呼应，但要更具体——用实验中真实遇到的情况来说。
+\end{templatehint}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+\section{与基线对拍}
+\begin{templatehint}
+与单机 SQLite、或与课程实践包的参考实现对拍。不一致的记录要逐条解释，不能只写“结果基本一致”。对拍是证明“实现正确”最省力的方式，也是最容易被追问的地方。
+\end{templatehint}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 表 4-5　对拍结果\par}\vspace{3bp}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{72.97bp}|L{110.65bp}|L{65.34bp}|L{65.34bp}|L{42.74bp}|L{65.34bp}|}\hline
+\rowcolor{tablegray}\textbf{数据集} & \textbf{查询 / 操作} & \textbf{基线结果} & \textbf{本系统结果} & \textbf{是否一致} & \textbf{差异原因} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{数据集} & \textbf{查询 / 操作} & \textbf{基线结果} & \textbf{本系统结果} & \textbf{是否一致} & \textbf{差异原因} \\ \hline\endhead
+ &  &  &  &  &  \\[7.5bp] \hline
+ &  &  &  &  &  \\[7.5bp] \hline
+\end{longtable}\endgroup
+\clearpage
+\chapter{总结}
+\section{完成情况对照}
+{\centering\fontsize{10.5bp}{13bp}\selectfont 表 5-1　目标完成情况\par}\vspace{3bp}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{107.78bp}|L{74.46bp}|L{87.29bp}|L{79.58bp}|L{82.17bp}|}\hline
+\rowcolor{tablegray}\textbf{目标 / 要求} & \textbf{计划} & \textbf{实际完成} & \textbf{证据} & \textbf{未完成原因} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{目标 / 要求} & \textbf{计划} & \textbf{实际完成} & \textbf{证据} & \textbf{未完成原因} \\ \hline\endhead
+G1 &  &  &  &  \\[8.9bp] \hline
+G2 &  &  &  &  \\[8.9bp] \hline
+G3 &  &  &  &  \\[8.9bp] \hline
+必做破坏实验（≥2 项） &  &  &  &  \\[8.9bp] \hline
+\end{longtable}\endgroup
+\section{不足与教训}
+\begin{templatehint}
+写 3 条具体的。不要写“时间安排不合理”“文档写得不够好”这类放到哪门课都成立的总结。好的例子：“分区恢复后我们用的是全量日志比对，N=5 时收敛耗时 4.2 s，超过判定标准 3 s；根因是没有维护 matchIndex 的持久化快照。”
+\end{templatehint}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+\section{可扩展方向}
+\begin{templatehint}
+2–3 条，每条说清：下一步改哪个模块、预期解决什么问题、大概需要多少工作量。不要写“未来可以上云”“可以引入机器学习”。
+\end{templatehint}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+\clearpage
+\noindent{\heiti\bfseries\fontsize{22bp}{26.4bp}\selectfont 致　谢\par}\vspace{16bp}
+\begin{templatehint}
+150–300 字。写具体的帮助：谁在哪次讨论里指出了你的设计漏洞、哪位同学帮你复现了故障、实验室提供了什么条件。不要写套话式的长名单。
+\end{templatehint}
+{\color{black!35}（在此撰写）\par}
+{\color{black!35}（在此撰写）\par}
+\clearpage
+\noindent{\heiti\bfseries\fontsize{22bp}{26.4bp}\selectfont 参考文献\par}\vspace{16bp}
+\begin{templatehint}
+按 GB/T 7714 顺序编码制，正文中用上标 [1]、[2] 标注。至少 8 篇，其中外文文献不少于 3 篇。允许引用课程讲义，但不能只引讲义。以下五条是格式示例（可按你的方向替换）。
+\end{templatehint}
+[1] Kleppmann M. Designing Data-Intensive \nolinkurl{Applications[M]}. 2nd ed. Sebastopol: O'Reilly Media, 2025.\par
+[2] Ongaro D, Ousterhout J. In Search of an Understandable Consensus Algorithm[C]//\allowbreak{}Proceedings of the 2014 USENIX Annual Technical Conference. Philadelphia: USENIX Association, 2014: 305-319.\par
+[3] Corbett J C, Dean J, Epstein M, et al. Spanner: Google's Globally Distributed Database[J]. ACM Transactions on Computer Systems, 2013, 31(3): 1-22.\par
+[4] Huang D, Liu Q, Cui Q, et al. TiDB: A Raft-based HTAP Database[J]. Proceedings of the VLDB Endowment, 2020, 13(12): 3072-3084.\par
+[5] Zhou J, Xu M, Shraer A, et al. FoundationDB: A Distributed Unbundled Transactional Key Value Store[C]//\allowbreak{}Proceedings of the 2021 International Conference on Management of Data. New York: ACM, 2021: 2653-2666.\par
+\clearpage
+\noindent{\heiti\bfseries\fontsize{22bp}{26.4bp}\selectfont 附录 A　证据索引\par}\vspace{16bp}
+\begin{templatehint}
+指导书硬要求三（可追溯）：报告中引用的每个数字，都要能在本表里找到对应文件。evidence/ 目录按实验编号建子目录，每个子目录内放 command.txt（执行的命令）、output.log（原始输出）、meta.txt（时间戳、机器、随机种子）。
+\end{templatehint}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{30.18bp}|L{62.85bp}|L{113.14bp}|L{93.03bp}|L{55.31bp}|L{67.87bp}|}\hline
+\rowcolor{tablegray}\textbf{编号} & \textbf{对应实验} & \textbf{执行的命令} & \textbf{输出文件} & \textbf{采集时间} & \textbf{报告中位置} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{编号} & \textbf{对应实验} & \textbf{执行的命令} & \textbf{输出文件} & \textbf{采集时间} & \textbf{报告中位置} \\ \hline\endhead
+E1 & Leader 崩溃后读 & ./run.sh --exp E1 & \nolinkurl{evidence/E1/output.log} & 2026-11-20 14:32 & 表 4-3 / 图 4-2 \\[8.9bp] \hline
+E2 &  &  &  &  &  \\[8.9bp] \hline
+E3 &  &  &  &  &  \\[8.9bp] \hline
+E4 &  &  &  &  &  \\[8.9bp] \hline
+E5 &  &  &  &  &  \\[8.9bp] \hline
+\end{longtable}\endgroup
+\clearpage
+\noindent{\heiti\bfseries\fontsize{22bp}{26.4bp}\selectfont 附录 B　团队分工\par}\vspace{16bp}
+\begin{templatehint}
+指导书要求写明每人负责的模块与“可独立复现的实验编号”，答辩按人抽问。1 人组队也要填，把全部模块与实验写在自己名下。
+\end{templatehint}
+表 B-1　分工表\par
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{86.23bp}|L{86.23bp}|L{86.27bp}|L{86.27bp}|L{86.27bp}|}\hline
+\rowcolor{tablegray}\textbf{姓名} & \textbf{学号} & \textbf{负责模块} & \textbf{可独立复现的实验编号} & \textbf{代码量（行）} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{姓名} & \textbf{学号} & \textbf{负责模块} & \textbf{可独立复现的实验编号} & \textbf{代码量（行）} \\ \hline\endhead
+ &  &  &  &  \\[18.9bp] \hline
+ &  &  &  &  \\[18.9bp] \hline
+ &  &  &  &  \\[18.9bp] \hline
+\end{longtable}\endgroup
+\begin{templatehint}
+分工表与代码提交记录（git log）不一致时，以提交记录为准。
+\end{templatehint}
+\par\vspace{12bp}
+\noindent{\heiti\bfseries\fontsize{22bp}{26.4bp}\selectfont 附录 C　AI 使用明细\par}\vspace{16bp}
+\begin{templatehint}
+与仓库根目录 AI\_USAGE.md 保持一致。只记与本报告结论相关的使用；查语法、改报错这类一次性使用可合并成一行。凡是 AI 给出且被采纳的内容，必须写清验证方式。
+\end{templatehint}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{24.59bp}|L{61.53bp}|L{63.96bp}|L{81.25bp}|L{51.66bp}|L{73.87bp}|L{56.62bp}|}\hline
+\rowcolor{tablegray}\textbf{序号} & \textbf{工具与版本} & \textbf{使用环节} & \textbf{输入摘要} & \textbf{是否采纳} & \textbf{本人如何验证} & \textbf{对应提交内容} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{序号} & \textbf{工具与版本} & \textbf{使用环节} & \textbf{输入摘要} & \textbf{是否采纳} & \textbf{本人如何验证} & \textbf{对应提交内容} \\ \hline\endhead
+1 &  &  &  & 采纳 / 部分采纳 / 未采纳 &  &  \\[16.0bp] \hline
+2 &  &  &  &  &  &  \\[16.0bp] \hline
+3 &  &  &  &  &  &  \\[16.0bp] \hline
+\end{longtable}\endgroup
+\clearpage
+\noindent{\heiti\bfseries\fontsize{22bp}{26.4bp}\selectfont 附录 D　提交前自检清单\par}\vspace{16bp}
+\begin{templatehint}
+逐项打勾。任何一项为“否”，先修好再提交——这些是评分表上直接扣分的点。
+\end{templatehint}
+\begingroup\tablefont\setlength\tabcolsep{4.25bp}
+\begin{longtable}{|L{30.73bp}|L{51.18bp}|L{291.73bp}|L{66.55bp}|}\hline
+\rowcolor{tablegray}\textbf{\(\checkmark\)} & \textbf{类别} & \textbf{检查项} & \textbf{自查结果} \\ \hline
+\endfirsthead\hline\rowcolor{tablegray}\textbf{\(\checkmark\)} & \textbf{类别} & \textbf{检查项} & \textbf{自查结果} \\ \hline\endhead
+ & 可运行 & 在干净环境中按 README 执行一条命令即可启动，无需手工配置 & 是 / 否 \\ \hline
+ & 可运行 & 依赖版本已固定（requirements.txt / lock 文件），无隐式依赖 & 是 / 否 \\ \hline
+ & 可证伪 & 至少两项破坏实验，注入方式是可执行的具体动作 & 是 / 否 \\ \hline
+ & 可证伪 & 每项实验的判定标准在实验前写定，且能从事后数据判断通过与否 & 是 / 否 \\ \hline
+ & 可追溯 & evidence/ 下每个实验都有命令、原始输出、时间戳 & 是 / 否 \\ \hline
+ & 可追溯 & 报告中的每个数字都能在本报告附录 A 中找到对应文件 & 是 / 否 \\ \hline
+ & 设计 & 第 2 章含总体架构图、核心流程时序图、已知失效边界 & 是 / 否 \\ \hline
+ & 设计 & 2.1.2 明确写出分区时的 C/A 选择及其代码位置 & 是 / 否 \\ \hline
+ & 实现 & 代码片段与第 2 章图、第 3 章函数名一一对应 & 是 / 否 \\ \hline
+ & 实验 & 功能测试覆盖表 2-1 的全部条目，保留失败记录 & 是 / 否 \\ \hline
+ & 实验 & 随机种子固定，实验可重复 & 是 / 否 \\ \hline
+ & 规范 & 目录已更新（F9），页码连续，图表编号与正文引用一致 & 是 / 否 \\ \hline
+ & 规范 & 参考文献 ≥ 8 篇且格式统一，正文有对应标注 & 是 / 否 \\ \hline
+ & 规范 & 灰底提示段落、占位文字、模板使用说明页已全部删除 & 是 / 否 \\ \hline
+ & 诚信 & AI\_USAGE.md 已提交，附录 C 与之一致 & 是 / 否 \\ \hline
+ & 诚信 & 分工表与 git 提交记录一致，每人都能解释自己那部分代码 & 是 / 否 \\ \hline
+\end{longtable}\endgroup
+\par\vspace{12bp}
+\end{document}

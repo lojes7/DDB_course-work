@@ -1,0 +1,12 @@
+% Warehouse states after durable log transitions; wire outcomes are recorded separately.
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[box,minimum width=20mm] (active) at (12,0) {active\\活动};
+\node[box,minimum width=24mm] (prepared) at (67,0) {prepared\\已准备};
+\node[box,minimum width=25mm] (committed) at (135,16) {committed\\已提交};
+\node[box,minimum width=25mm] (aborted) at (135,-16) {aborted\\已撤销};
+\draw[arr] (active.east) -- node[flowlabel,above]{同步PREPARE} (prepared.west);
+\draw[arr] (active.north) |- node[flowlabel,above,pos=.65]{本地提交， 同步COMMIT} (committed.west);
+\draw[arr] (active.south) |- node[flowlabel,below,pos=.65]{显式回滚或本地恢复} (aborted.west);
+\draw[arr] (prepared.east) -- node[flowlabel,sloped,above]{提交决议， 同步COMMIT} (committed.south west);
+\draw[arr] (prepared.east) -- node[flowlabel,sloped,below]{撤销决议， CLR与ABORT} (aborted.north west);
+\end{tikzpicture}

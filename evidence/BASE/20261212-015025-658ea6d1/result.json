@@ -1,0 +1,13 @@
+{
+  "case": "BASE",
+  "status": "PASS",
+  "checks": {
+    "initial_and_final": true,
+    "deduplicated": true,
+    "insufficient_rejected": true,
+    "after_restart": true,
+    "register_projections": true
+  },
+  "events": 22,
+  "audits": 0
+}

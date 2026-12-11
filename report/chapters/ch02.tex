@@ -1,0 +1,81 @@
+% Each requirement below maps to an executable case in PLAN.md.
+\chapter{系统设计}
+\section{需求分析}
+\subsection{功能需求}
+系统以一次可审计的调拨为主线：先建立可重复的库存初态，再执行本地事务和跨仓协议，随后通过故障与历史验证核对结果。表\ref{tab:functions}将实现输入、可观察输出和验收判据放在同一行，避免把界面按钮数量当成功能覆盖。
+\begin{reporttable}{功能需求清单}{tab:functions}
+\begin{tabularx}{\textwidth}{|C{8mm}|L{23mm}|L{23mm}|Y|Y|L{22mm}|}\hline
+\rowcolor{tablegray}\textbf{编号} & \textbf{功能} & \textbf{输入} & \textbf{输出／状态变化} & \textbf{验收判据} & \textbf{对应实验}\\\hline
+F1&版本与墓碑&事务、键、值&版本LSN及可见值&自身可读，外部隐藏未提交&T01\\\hline
+F2&RC、SI与约束锁&隔离级别、交错&快照、冲突拒绝&RC见新值，SI保留旧视图&T02、E03\\\hline
+F3&WAL与恢复&日志、故障屏障&三阶段轨迹、CLR&崩溃后原子且恢复可重入&E01a--d、E02\\\hline
+F4&AS OF历史读&仓库与本地LSN&截至该处已提交值&重启前后均等于手算&T03\\\hline
+F5&2PC与Saga&调拨编号、数量&持久决议或补偿&重试无重复扣减，终态守恒&E04、E05、NET-2PC\\\hline
+F6&组提交&并发度、窗口&刷盘批次与确认&确认不早于覆盖其COMMIT的同步&E06、GROUP-PERF\\\hline
+F7&联合验证&历史、版本、约束&合法顺序、反例或环&固定标注和差分判据一致&E07--E11、AUDIT-DIFF\\\hline
+F8&界面与归档&表单、运行编号&真实状态及离线复算&同一运行的事件与结果对应&D01、D02\\\hline
+\end{tabularx}
+\end{reporttable}
+
+\subsection{非功能需求与 CAP 取舍}
+部署包含监督端、协调者和两个仓储进程；仓储节点之间没有副本组。跨仓调拨优先保持决议一致：参与者进入prepared后不能因本地重启自行撤销，协调者失联时允许等待、返回未知或由调用方重试。\pathcode{Coordinator.execute}在公共盘点、调拨前先推进未决事务；\pathcode{Store.validate}拒绝与prepared版本冲突的写入。跨仓服务因此让出故障期间的可用性。
+
+故障实验以同机多进程为限，使用SIGKILL和实际回环TCP回执延迟。RPC默认超时4秒。NET-2PC在独立运行目录把B仓回执期限设为80毫秒，再由回环代理将指定回执延后100毫秒，观察协调者超时、重启和决议恢复。单仓仍可从已提交版本提供局部读。跨仓事务结果从协调者决议及双方日志核对。
+
+\section{总体架构}
+\begin{figure}[!htbp]
+\centering
+\input{figures/architecture}
+\caption{系统总体架构}\label{fig:architecture}
+\end{figure}
+浏览器经HTTP进入监督端；监督端保存同一单调时钟下的调用与返回，并通过进程命令与回环TCP调用后端。协调者先持久化调拨意图，再联系两仓。A、B分别维护WAL、版本快照和读取证据；协调者独立保存决议。归档时复制适用的节点日志并生成结果文件。监督端与协调者均为单点，图中没有任何共识复制组。
+
+\section{节点角色与模块划分}
+\begin{reporttable}{模块划分与职责}{tab:modules}
+\begin{tabularx}{\textwidth}{|L{23mm}|Y|L{36mm}|L{18mm}|Y|}\hline
+\rowcolor{tablegray}\textbf{模块} & \textbf{职责} & \textbf{对外接口} & \textbf{所在进程} & \textbf{失败时的行为}\\\hline
+监督与Web&启动、SIGKILL、事件采集、HTTP&\code{Lab.action}、本地API&监督端&已归档数据可读；本轮交互停止\\\hline
+仓储引擎&MVCC、日志、三阶段恢复&\code{Store.execute}&A／B仓&原目录重启；active撤销，prepared保留\\\hline
+调拨协调&持久2PC决议、Saga补偿&\code{Coordinator.execute}&协调者&未决操作在下次入口尝试完成\\\hline
+检查与归档&寄存器搜索、依赖图、不变量&\code{register}、\code{dependencies}&监督端／CLI&证据或预算不足时返回unknown\\\hline
+实验驱动&屏障、夹具、独立判据&\code{run.py --case}&监督端&失败记录保留，返回非零退出码\\\hline
+\end{tabularx}
+\end{reporttable}
+各仓的LSN只在自身日志内有序，不用A仓的LSN直接解释B仓的历史。跨仓由调拨编号与稳定事务编号关联。监督端在被测子进程之外记录退出码、进程代次和数据目录，使“节点崩溃”有可复核的外部观测。
+
+\section{数据结构设计}
+\begin{reporttable}{核心数据结构}{tab:structures}
+\begin{tabularx}{\textwidth}{|L{20mm}|L{38mm}|L{15mm}|Y|C{13mm}|L{27mm}|}\hline
+\rowcolor{tablegray}\textbf{结构名} & \textbf{字段} & \textbf{类型} & \textbf{含义} & \textbf{持久化} & \textbf{备注}\\\hline
+WAL条目&lsn、kind、tx、prev&整数／串&节点内连续位置及事务前链&是&UPDATE另含key、value\\\hline
+补偿记录&undo、undoNextLSN&整数&已撤销更新与下一撤销位置&是&CLR不再生成反向补偿\\\hline
+事务状态&status、snapshot、iso、commit&对象&可见性、隔离与prepared状态&日志重建&内存状态由日志恢复\\\hline
+版本页&LSN→UPDATE&映射&保留键、写者、值；null为墓碑&快照／WAL&按提交位置选最新版本\\\hline
+检查点&page\_lsn、versions&对象&已同步位置与版本集合&是&仅END\_CKPT确认完成\\\hline
+调拨决议&transfer\_id、stage、steps&对象&意图、决议、补偿进度&是&原子替换decisions.json\\\hline
+调用历史&op\_id、time\_ns、tx\_id、state&JSONL&操作区间、事务边界和回执&是&未知操作保留为unknown\\\hline
+\end{tabularx}
+\end{reporttable}
+日志位置从1开始，\code{prev}连接同一事务；版本标识取UPDATE的LSN，提交可见位置取COMMIT的LSN，二者不能混用。\code{durable_json}按“临时文件写入、文件同步、原子替换、目录同步”保存快照与决议。读取审计单独写入\code{reads.jsonl}，用于恢复后重建真实读版本依赖。
+
+\section{核心流程设计}
+图\ref{fig:txn-states}描述仓级事务的四个状态。BEGIN创建active。本地事务可以直接提交或回滚。2PC参与者先同步PREPARE，在prepared中保留待决更新，等待协调者决议；本地恢复只自动撤销active。客户端收到unknown表示回执不足，仓内事务可处于图中任一有证据支持的状态。
+\begin{figure}[!htbp]
+\centering\input{figures/txn-states}
+\caption{本地与2PC参与者的事务状态机}\label{fig:txn-states}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\input{figures/twopc}
+\caption{2PC正常调拨的写入路径时序}\label{fig:twopc}
+\end{figure}
+图\ref{fig:twopc}的消息名对应\pathcode{two_phase}和\pathcode{Store.execute}的实际入口。准备阶段分别同步PREPARE；协调者只有在双方准备成功后保存\code{commit_decision}。两个参与者收到commit后同步COMMIT，协调者再保存done并返回。若进程在持久决议后退出，重试按已有决议继续；若只有intent而没有提交决议，恢复路径可以保存abort\_decision并驱动撤销。
+
+\begin{figure}[!htb]
+\centering\input{figures/recovery}
+\caption{原目录重启后的分析 重做与撤销流程}\label{fig:recovery}
+\end{figure}
+恢复先扫描WAL建立事务状态，识别最近完整检查点，再从有效持久快照的page\_lsn后重做。UPDATE按原LSN覆盖，CLR删除其指向的UPDATE，保证重复应用不会重复改变数量。仅active事务进入撤销；prepared事务等待协调决议。撤销先写CLR并同步，再应用补偿，之后沿undoNextLSN或prev继续。此顺序使CLR之后再次退出仍可从日志续接。
+
+\section{已知失效边界}
+协调者失联时，prepared事务继续等待，跨仓请求可能超时。协调者重启依赖可读的决议文件，仓储恢复依赖可读的日志和快照，永久数据丢失需要备份或复制。历史查询以单仓LSN为边界。跨键关系要结合版本图和业务不变量核查，历史不足或超出搜索预算时返回unknown。

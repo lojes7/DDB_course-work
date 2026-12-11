@@ -1,0 +1,12 @@
+{
+  "case": "T02",
+  "status": "PASS",
+  "checks": {
+    "rc": true,
+    "snapshot": true,
+    "writer_returned": true,
+    "conflict": true
+  },
+  "events": 31,
+  "audits": 0
+}

@@ -1,0 +1,2 @@
+{"phase": "analysis", "ns": 921143777620083, "checkpoint": 0, "transactions": {}}
+{"phase": "ready", "ns": 921143778153208, "checkpoint": 0, "page_lsn": 0, "redo_count": 0, "analysis_ns": 667, "redo_ns": 579416, "undo_ns": 500, "total_ns": 580583}

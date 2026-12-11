@@ -1,0 +1,44 @@
+{
+  "run_id": "20261211-010232-5321dba5",
+  "initial": [
+    12,
+    5
+  ],
+  "quantity": 4,
+  "after": [
+    8,
+    9
+  ],
+  "after_restart": [
+    8,
+    9
+  ],
+  "register": "valid",
+  "inventory": "satisfied",
+  "archive_run": "20261211-010229-66a93407",
+  "archive_matches": true,
+  "mobile_width": 390,
+  "horizontal_overflow": false,
+  "page_errors": [],
+  "as_of": 12,
+  "saga": [
+    "9",
+    "8"
+  ],
+  "counter": "invalid",
+  "undo": [
+    null,
+    null
+  ],
+  "skew": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "graph": "cycle"
+}

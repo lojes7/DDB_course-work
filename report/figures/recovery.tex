@@ -1,0 +1,17 @@
+% Recovery replays the WAL before treating only active transactions as losers.
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[box,text width=38mm] (start) at (21,0) {读取原目录与WAL\\丢弃不完整尾帧};
+\node[box,text width=43mm] (analysis) at (74,0) {分析\\识别事务与完整检查点};
+\node[box,text width=46mm] (redo) at (132,0) {重做\\应用快照之后的UPDATE与CLR};
+\node[box,text width=62mm] (active) at (37,-23) {active：按撤销链同步并应用CLR\\全部撤销后同步ABORT};
+\node[box,text width=51mm] (prepared) at (114,-23) {prepared：保留待决版本\\等待协调者决议};
+\node[box,text width=45mm] (ready) at (76,-43) {仓储就绪并报告阶段耗时};
+\draw[arr] (start) -- (analysis);
+\draw[arr] (analysis) -- (redo);
+\coordinate (split) at ($(redo.south) + (0,-4mm)$);
+\draw (redo.south) -- (split);
+\draw[arr] (split) -| (active.north);
+\draw[arr] (split) -| (prepared.north);
+\draw[arr] (active.south) |- (ready.west);
+\draw[arr] (prepared.south) |- (ready.east);
+\end{tikzpicture}

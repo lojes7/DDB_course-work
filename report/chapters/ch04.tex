@@ -1,0 +1,198 @@
+% All metrics are expanded from generated/metrics.tex, with archive IDs in appendix A.
+\chapter{测试与实验}
+本章先固定环境、判据和用例矩阵，再核对原始日志与界面。\code{PLAN.md}与\code{CHECKS}中的判据先于本轮执行存在。实验“通过”表示观测符合预先规定的正例或反例；写偏差被成功复现时，用例通过而业务约束确实被破坏。报告引用的运行编号统一列在附录A，不把旧运行和现场截图误当同一次实验。
+
+\section{实验环境与可复现性}
+\begin{reporttable}{实验环境}{tab:environment}
+\begin{tabularx}{\textwidth}{|L{33mm}|Y|}\hline
+\rowcolor{tablegray}\textbf{项目} & \textbf{配置与采集口径}\\\hline
+机器与操作系统&Apple M3，8逻辑核，24\,GB内存，macOS 26.4.1\\\hline
+本轮解释器&Python 3.12.12，参考后端使用标准库SQLite 3.51.0。各档环境见meta.txt\\\hline
+部署&监督端＋A仓＋B仓＋协调者，回环TCP随机端口，各仓独立目录\\\hline
+网络与时钟&正常路径走回环TCP，NET-2PC延迟指定回执。调用区间用同一单调时钟\\\hline
+故障注入&在before\_commit、after\_commit、checkpoint、redo、undo\_clr屏障命中后SIGKILL；从原目录重启\\\hline
+输入与重复&随机种子20261026。组提交每配置256笔、重复5次，差分生成480份小历史\\\hline
+统计方式&延迟从客户端调用计到回执，吞吐按成功数除以计时区间。恢复按引擎内部阶段计时\\\hline
+原始文件&每次归档含command.txt、meta.txt、output.log、result.json及适用的仓级日志\\\hline
+\end{tabularx}
+\end{reporttable}
+14项单元测试均通过。完整验收执行23项计划用例和5项辅助检查。附录A列出报告引用的\SelectedArchives{}项固定归档。早期功能证据保留其原始运行，新增实验及新版选型取自本轮归档。复算从原始事件重建判据，并核对保存结果和适用的压缩投影。
+
+\section{功能测试}
+% Let the functional matrix continue across pages when the environment table fills the opening page.
+\begin{tablebody}
+\begin{longtable}{|L{16mm}|L{18mm}|L{33mm}|L{34mm}|L{28mm}|C{11mm}|}
+\caption{功能测试与需求覆盖}\label{tab:functional-tests}\\\hline
+\rowcolor{tablegray}\textbf{用例} & \textbf{对应功能} & \textbf{操作序列} & \textbf{预期结果} & \textbf{实际结果} & \textbf{结论}\\\hline\endfirsthead
+\multicolumn{6}{c}{表\thetable\quad 功能测试与需求覆盖（续）}\\\hline
+\rowcolor{tablegray}\textbf{用例} & \textbf{对应功能} & \textbf{操作序列} & \textbf{预期结果} & \textbf{实际结果} & \textbf{结论}\\\hline
+\endhead
+T00&F8&启动三节点，读取页面，杀死并重启A仓&独立PID与目录；监督端存活&原目录新代次，仍可读&通过\\\hline
+T01&F1&自身读、外部读、提交、删除、重写、撤销&未提交隔离，墓碑与重写正确&6项可见性比较一致&通过\\\hline
+T02&F2&RC与SI持有视图，另一事务提交，同键竞争&RC见新值，SI保留旧值；冲突被拒&读者未结束而写者已返回&通过\\\hline
+T03&F4&8个AS OF位置，在重启前后查询&两轮均等于手工边界表&16次值比较一致&通过\\\hline
+T04&F1、F5&原生与SQLite对照写删及显式回滚&业务接口同终态&写读、删除和回滚一致&通过\\\hline
+D01&F7、F8&浏览器调拨、重启、反例、故障与归档复算&可见操作与后端状态一致&控制项与回放检查通过&通过\\\hline
+E04--E11&F3、F5--F7&提交、补偿、同步、模型与联合实验&分别满足预设判据&见表\ref{tab:destruction}&通过\\\hline
+\end{longtable}
+\end{tablebody}
+T03手算表固定A仓的提交边界。LSN 5只有更新记录、没有其COMMIT，因此仍读12；LSN 8的墓碑同样尚未提交，应读16。重启后的撤销记录不能让历史读出现尚未提交的值。
+\begin{reporttable}{AS OF查询的独立手算与重启对照}{tab:asof}
+\begin{tabularx}{\textwidth}{|C{21mm}|*{8}{>{\centering\arraybackslash}X|}}\hline
+\rowcolor{tablegray}\textbf{仓内LSN} & \textbf{2} & \textbf{3} & \textbf{5} & \textbf{6} & \textbf{8} & \textbf{9} & \textbf{11} & \textbf{13}\\\hline
+手算预期&空&12&12&16&16&空&空&空\\\hline
+重启前实读&空&12&12&16&16&空&空&空\\\hline
+重启后实读&空&12&12&16&16&空&空&空\\\hline
+\end{tabularx}
+\source{T03／output.log的manual\_lsn、manual\_before与manual\_after。空表示键不存在。}
+\end{reporttable}
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=135mm,trim=0 160 0 0,clip]{figures/screenshots/01-transfer.png}
+\caption{真实系统中A向B调拨4件后的库存与进程状态}\label{fig:real-transfer}
+\source{现场运行\pathcode{20261211-143620-879519e8}，Chrome操作后直接截图；操作回执见capture.json。}
+\end{figure}
+图\ref{fig:real-transfer}显示A仓从12降至8、B仓从5升至9，总量保持17。采集脚本随后实际终止并重启A仓，再断言库存仍为8与9。截图中的PID、运行编号和调拨编号来自实际页面；示意图与统计图另用TikZ绘制。
+
+\section{破坏实验}
+\begin{figure}[!htb]
+\centering\input{figures/faultpoints}
+\caption{破坏实验的故障屏障与外部观测}\label{fig:faultpoints}
+\end{figure}
+故障驱动先写入目标阶段的屏障，等待节点报告命中位置与PID，再向该被测进程发送SIGKILL，监督端记录退出码−9。只看到进程退出而没有命中目标阶段，不足以证明测试了checkpoint中或redo中的崩溃。图\ref{fig:faultpoints}将各用例映射到日志生命周期；E01a与E02还通过steal保存包含未提交更新的持久版本页，保证恢复确实有撤销工作。
+
+\begin{tablebody}
+\begin{longtable}{|L{12mm}|L{24mm}|L{32mm}|L{24mm}|L{31mm}|L{22mm}|}
+\caption{破坏实验与验证矩阵}\label{tab:destruction}\\\hline
+\rowcolor{tablegray}\textbf{编号} & \textbf{实验名称} & \textbf{注入方式} & \textbf{观测项} & \textbf{事前判据} & \textbf{实际结果}\\\hline\endfirsthead
+\multicolumn{6}{c}{表\thetable\quad 破坏实验与验证矩阵（续）}\\\hline
+\rowcolor{tablegray}\textbf{编号} & \textbf{实验名称} & \textbf{注入方式} & \textbf{观测项} & \textbf{事前判据} & \textbf{实际结果}\\\hline\endhead
+E01a&提交前崩溃&before\_commit命中后SIGKILL&两键、CLR、退出码&未提交两更新均撤销&12、空；2条CLR\\\hline
+E01b&提交后失回执&after\_commit命中后SIGKILL&已确认值、未知请求&已持久提交保留&41、7；已确认23仍在\\\hline
+E01c&检查点中断&快照保存后、END前SIGKILL&恢复起点与终态&回退上个完整检查点&回退成功；41、7\\\hline
+E01d&重做中再崩溃&redo屏障命中后SIGKILL&重复重做与对照&与无中断恢复同终态&41、7；对照一致\\\hline
+E02&撤销中再崩溃&首条CLR同步后SIGKILL&undo链接与重复启动&每个UPDATE仅被补偿一次&两条CLR分别撤销8与7\\\hline
+E03&SI写偏差&两事务读同快照、各写一行&数量、约束锁、图&SI破坏，保护路径修复&0、0→0、1；环消失\\\hline
+E04&2PC未决与决议&准备后、决议后分别杀协调者&prepared、公共盘点&准备态保留；无决议撤销，有决议完成&12／5或9／8；重试去重\\\hline
+E05&Saga补偿重入&扣出及补偿后中断协调者&在途量、补偿COMMIT&终态总量17；补偿只一次&9／6＋在途2；终态9／8\\\hline
+E06&组提交&0与12ms窗口，4并发16提交&同步批次与确认&每个确认有此前覆盖同步&\SingleFlushes{}→\GroupedFlushes{}次；持久性通过\\\hline
+E07&正确历史&加载独立标注的重叠读写&合法顺序&接受正例&valid\\\hline
+E08&陈旧读反例&写1期间先读1，再读0&反例区间&拒绝全部合法排序&invalid\\\hline
+E09&依赖图环&对无环历史增加一条读依赖&边类型、键与版本&定位两条rw边&acyclic→cycle\\\hline
+E10&联合验证&输入真实调拨及写偏差历史&寄存器、图、不变量&区分不同模型结果&逐键通过仍检出写偏差\\\hline
+E11&压缩与抽样&8键含1异常，每次抽2键&往返一致、命中次数&精确检查检出，抽样记录范围&\SampleHits{}／\SampleDraws{}命中；压缩可逆\\\hline
+\end{longtable}
+\end{tablebody}
+\source{各用例output.log、result.json与适用的A/wal.jsonl；完整运行编号见附录A。}
+
+E01a、E01b刻意区分“尚未提交”和“已提交但未收到回执”。E01a恢复后原商品仍为12、辅助键不存在；E01b则保留41和7，并额外证明此前已确认的独立键23没有丢失。提交后丢回执时客户端结果是unknown，恢复后数据库仍可能committed，二者属于不同层的状态。未决请求不能仅因断开连接就当作已撤销。
+
+E01c检验没有END\_CKPT的快照不能成为新的完整检查点；E01d在重做尚有剩余记录时杀死进程，再与无中断对照比较最终两键。它们共同检验恢复路径的中间状态，避免只测试“正常启动时能读到文件”。本模型只证明进程级崩溃与原目录重启，文件系统和硬件在整机断电后的行为仍需要独立实验。
+
+E02以两次UPDATE建立真正的撤销任务。表\ref{tab:clr}使用归档A仓的实际LSN，读者可沿prev与undoNextLSN逐步手推。首次恢复在CLR 9已同步后退出；第二次重做CLR 9，再从7续接，生成CLR 10；最后一次启动只重放已有补偿，无新增CLR。现场截图的同类实验使用独立商品，受此前调拨影响LSN不同，不能将其LSN与该表互换。
+\begin{reporttable}[!htbp]{E02撤销中再崩溃的完整日志轨迹}{tab:clr}
+\begin{tabularx}{\textwidth}{|C{10mm}|L{23mm}|C{12mm}|Y|L{40mm}|}\hline
+\rowcolor{tablegray}\textbf{LSN} & \textbf{类型} & \textbf{prev} & \textbf{记录内容} & \textbf{恢复解释}\\\hline
+1--3&BEGIN／UPDATE／COMMIT&0／1／2&seed写入SKU-01=12&提交初态保留\\\hline
+4--5&BEGIN／END\_CKPT&0&完整检查点begin=4&完整起点为4\\\hline
+6&BEGIN&0&fault，snapshot=3&分析为active\\\hline
+7&UPDATE&6&SKU-01=41&未提交，必须撤销\\\hline
+8&UPDATE&7&AUX=7&steal页已含两次暂写\\\hline
+9&CLR&8&undo=8，undoNextLSN=7&先同步再补偿，随后SIGKILL\\\hline
+10&CLR&9&undo=7，undoNextLSN=6&重启跳过8，只补偿7\\\hline
+11&ABORT&10&fault撤销完成&再次启动不新增CLR\\\hline
+\end{tabularx}
+\source{E02／A/wal.jsonl与A/recovery.jsonl；最终SKU-01=12、AUX不存在。}
+\end{reporttable}
+
+E03的约束是两类替代品至少一类仍有库存。两个SI事务均读到1和1，再各自将不同商品改为0，同键写冲突检查不会拦住它们，最终0和0违反约束。共用guard使第二事务被拒绝，重开后复查保留一类为1；相应版本图由cycle变为acyclic。修复依赖业务主动使用同一约束标识，不能自动保护未登记的其他谓词。
+
+E04在只有部分准备时终止协调者，仓储重启仍保留prepared，公共盘点不可用；协调者重启后无提交决议则回滚到12和5。持久提交决议后终止则继续到9和8，重试返回duplicate。E05先成功调拨到9和8，再让B仓扣出2件而目标拒收，中间是9和6，加在途2件仍为17。补偿中再次崩溃后只存在一次补偿COMMIT，终态回到9和8；这验证幂等补偿，不是证明Saga过程对外不可见。
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=145mm,trim=0 530 0 340,clip]{figures/screenshots/03-recovery.png}
+\caption{真实系统中撤销再崩溃后的恢复与WAL回放}\label{fig:real-recovery}
+\source{现场运行\pathcode{20261211-143620-879519e8}。裁取故障结果、恢复轨迹和仓内WAL回放。}
+\end{figure}
+
+\subsection{TCP回执超时与协调者重启}
+NET-2PC把B仓的RPC流量经本机TCP转发。对照盘点经过相同路径。故障分两轮，每轮只把表\ref{tab:net}所列响应延迟100毫秒，B仓的RPC读取期限为80毫秒。代理保存参与者真实回执与转发时刻，两次调用均在转发前以超时返回unknown。测试随后终止协调进程，在同一目录启动新代次，先读取持久条目，再由盘点驱动决议处理。
+\begin{reporttable}[!htbp]{回执超时前后的仓级状态与决议恢复}{tab:net}
+\begin{tabularx}{\textwidth}{|L{24mm}|L{23mm}|Y|Y|}\hline
+\rowcolor{tablegray}\textbf{延迟的回执} & \textbf{调用耗时（ms）} & \textbf{超时后的观测} & \textbf{重启、决议与重试}\\\hline
+B仓PREPARE&\NetPrepareRTT&两仓prepared。协调者磁盘阶段为intent&重读intent并写入撤销决议。双方各一条ABORT，库存12／5。同编号重试被明确拒绝\\\hline
+B仓COMMIT&\NetCommitRTT&两仓已提交。协调者磁盘阶段为commit\_decision&重读提交决议并幂等补发。每仓只有一条COMMIT，库存9／8。同编号重试返回duplicate\\\hline
+\end{tabularx}
+\source{NET-2PC的TCP转发时间戳、仓内状态、决议文件和WAL。}
+\end{reporttable}
+第一次超时留下了真实的prepared状态，第二次超时发生在参与者已完成提交之后。对完整历史做实时寄存器投影仍返回unknown。因此恢复时使用持久化决议推进，客户端用原调拨编号重试。恢复由本机原目录的新进程执行，协调者复制与跨机接管属于后续范围。
+
+\subsection{检查器的固定反例与随机差分}
+E07能为x键找到“读0、写1、读1”，为y键找到“写8、读8”。E08的写1区间为[0,10]，读1为[2,4]，其后读0为[5,8]。第一次读要求先出现写1，第二次读之前没有写0，因此所有合法排序都无法解释。E09增加\(B\to A\)的rw边，与已有\(A\to B\)组成环。4项固定模型判断均符合标注。
+
+AUDIT-DIFF另构造\AuditAdversaries{}个边界用例。10项交错历史的读顺序约束迫使检查器跳过输入中的逆序写法，搜索\AuditForcedStates{}个状态才找到交替的写读见证。20项完全重叠时，交替排列找到合法见证，同一批操作按写在前、读在后的输入顺序耗尽默认50000状态并返回unknown。另验收预算1、单键长度上限、明确撤销的无效写、未知结果和未结束操作。
+
+随机测试生成2至7项操作的小历史，覆盖单键与双键、相交与相接区间、NULL和明确撤销。独立oracle对每份历史最多枚举\(7!=5040\)个排列，逐个核对实时先后和寄存器状态，并独立核验检查器输出的见证。共\AuditRandom{}份，oracle判定\AuditValid{}份有效、\AuditInvalid{}份无效。误报\AuditFalse{}／\AuditValid{}，漏报\AuditMiss{}／\AuditInvalid{}，随机集合中unknown为\AuditUnknown{}。该结论限定在测试种子、输入生成规则和寄存器模型内。
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=150mm]{figures/screenshots/02-counterexample.png}
+\caption{真实检查器拒绝先读新值后读旧值的历史}\label{fig:real-counter}
+\source{现场运行的“已标注的反例／寄存器·精确检查”，原始区间与判定见capture.json。}
+\end{figure}
+
+\section{性能与规模测量}
+E06核对同步顺序和进程重启后的持久性。GROUP-PERF对并发1、4、16和窗口0、2、5、12毫秒做全因子测量，每组合5轮，每轮提交256个独立键，共\GroupNativeCommits{}笔。同一进程内的闭环客户端线程通过回环TCP访问仓储服务线程。每轮预先在同卷新WAL准备相同写集，从第一笔请求计到最后一笔回执。每个重复轮次内以固定种子打乱配置顺序，并逐轮核对确认前的同步和重开WAL后的读回值。
+
+表\ref{tab:performance}先取每轮p50、p95及吞吐，再报告5轮的中位数。括号给出按整轮有放回抽样的4000次百分位bootstrap 95\%区间，批内提交同进同出。只有5个重复时，区间用于描述本次试验的跨轮波动。基准文件在同一文件系统追加日志并单独计量真实fsync，共\FsyncSamples{}次，p50为\FsyncPmed{}毫秒，p95为\FsyncPtail{}毫秒。
+\begin{reporttable}[!htbp]{真实fsync条件下的组提交矩阵}{tab:performance}
+\begin{tabularx}{\textwidth}{|C{10mm}|C{13mm}|C{13mm}|Y|Y|Y|}\hline
+\rowcolor{tablegray}\textbf{并发} & \textbf{窗口 ms} & \textbf{同步批次} & \textbf{p50 ms［95\% CI］} & \textbf{p95 ms［95\% CI］} & \textbf{吞吐 笔/s［95\% CI］}\\\hline
+\input{generated/group-rows}
+\\\hline
+\end{tabularx}
+\end{reporttable}
+
+为定位交叉点，在并发4时固定窗口0或2毫秒，每次真实COMMIT同步前分别附加1和3毫秒等待，每个额外配置重复5次，共\GroupExtraCommits{}笔。表\ref{tab:crossover}按同一重复轮次配对计算2毫秒与0毫秒窗口的吞吐比。吞吐比区间整体大于1时，判为该设置有可辨识的吞吐收益。
+\begin{reporttable}[!htbp]{并发4时改变同步耗时的交叉实验}{tab:crossover}
+\begin{tabularx}{\textwidth}{|C{17mm}|L{29mm}|Y|Y|Y|}\hline
+\rowcolor{tablegray}\textbf{附加 ms} & \textbf{0ms窗同步中位数 ms} & \textbf{0ms窗 p95 ms} & \textbf{2ms窗 p95 ms} & \textbf{配对吞吐比［95\% CI］}\\\hline
+\input{generated/crossover-rows}
+\\\hline
+\end{tabularx}
+\end{reporttable}
+
+\GroupConclusion{} 人为等待延长了同步服务时间，用于观察队列对同步成本的敏感性。收益与尾延迟应按并发量和业务时限一起判断。
+
+\begin{figure}[!htbp]
+\centering\input{figures/measurements}
+\caption{实测提交同步批次与有界检查耗时}\label{fig:measurements}
+\source{左图E06；右图AUDIT-PERF，长度4／8／12各5次，纵轴为对数刻度。误差线保留最小和最大值，8操作最大值为\CheckerEightMax{}微秒。}
+\end{figure}
+\begin{reporttable}{寄存器检查耗时与历史长度}{tab:checker-times}
+\input{generated/checker-table}
+\source{AUDIT-PERF／output.log的15条timing；最大重叠度2，全部为给定的合法历史。}
+\end{reporttable}
+这些历史可很快找到见证，状态数恰等于操作数；它们没有覆盖使搜索爆炸的困难输入。M01另记录版本图对照的顶点、边数与耗时。其一次\RedoCount{}条日志重做的内部恢复耗时为\RecoveryMs{}毫秒，其中分析\AnalysisMs{}、重做\RedoMs{}、撤销\UndoMs{}毫秒。这是引擎内部一次采样，不含Python进程启动、RPC就绪和完整服务恢复时间，也没有产生需要大量撤销的该轮负载。
+
+E11把含8个键、一个已知异常键的规范JSON从\RawBytes{}字节压缩到\GzipBytes{}字节，保留\CompressionPercent\%，解压后对象相等。每次均匀抽2个完整键，32个固定种子仅\SampleHits{}次命中异常；一次理论命中率为2／8，即25\%，32次实测12.5\%。样本小且种子固定，差异不能用于校准一般漏检率；更重要的事实是28次未命中都不能给完整历史颁发正确结论。精确检查同一历史返回invalid。
+
+\section{结果分析与失效边界}
+崩溃枚举与重复恢复支持本地提交、撤销和检查点边界的设计：已持久化的COMMIT保留，active更新被撤销，prepared保留待决，已有CLR可重复重做。E10又表明寄存器、版本依赖图和业务约束各自不可替代：逐键有合法顺序，仍可能发生跨行写偏差。成功路径与主动反例共同解释系统能够保证什么。
+
+组提交的实用条件是并发足以形成批次，且节约的同步服务时间能够抵消等待窗口。本机快速fsync的矩阵与附加等待实验给出了不同的同步成本区间。现场截图与固定E02的LSN分别从各自的初态开始，核对时使用各自的日志。
+
+实测范围为两仓、同机多进程与可读的原数据目录。跨机分区、整机断电、介质永久损坏与副本接管需要独立实验。单键精确检查的模型是寄存器，跨键谓词和事务原子性另由版本图、协议证据及业务不变量检验。版本图本身依赖输入包含实际读取版本及完整提交顺序。
+
+\section{与基线对拍}
+\begin{reporttable}[!htbp]{与SQLite参考后端的业务对拍}{tab:baseline}
+\begin{tabularx}{\textwidth}{|L{30mm}|Y|Y|C{18mm}|}\hline
+\rowcolor{tablegray}\textbf{对拍项目} & \textbf{原生实现预期} & \textbf{参考后端实际比较} & \textbf{结论}\\\hline
+初始库存与调拨&12／5，调3后9／8&相同请求得到相同终态&一致\\\hline
+重复调拨&同编号同参数只生效一次&重复返回去重，不重复扣减&一致\\\hline
+库存不足&拒绝，库存不改变&过量调拨被拒绝&一致\\\hline
+写删与显式回滚&相同读值、墓碑和回滚终态&T04分别核对输出与删除&一致\\\hline
+重启与逐键历史&已提交值保留，投影可检查&BASE重启后读回并检查投影&一致\\\hline
+\end{tabularx}
+\source{T04与BASE／output.log。BASE明确使用reference后端；不比较内部CLR、2PC或SI实现。}
+\end{reporttable}
+SQLite是业务结果基线，其事务、持久化和调度实现与原生节点不同。对拍只证明所列输入得到相同业务输出，不能证明两者隔离模型等价，亦不能替代针对WAL、prepared和CLR的破坏实验。数据、接口投影与内部恢复机制三个层次分别核对，才不会把一个通过的终态扩展成没有证据的协议结论。

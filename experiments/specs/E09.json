@@ -1,0 +1,115 @@
+{
+  "control": {
+    "versions": {
+      "x": [
+        {
+          "id": "0",
+          "tx": "@initial"
+        },
+        {
+          "id": "1",
+          "tx": "B"
+        }
+      ],
+      "y": [
+        {
+          "id": "0",
+          "tx": "@initial"
+        },
+        {
+          "id": "1",
+          "tx": "A"
+        }
+      ],
+      "z": [
+        {
+          "id": "1",
+          "tx": "P"
+        },
+        {
+          "id": "2",
+          "tx": "Q"
+        }
+      ]
+    },
+    "reads": [
+      {
+        "key": "x",
+        "version": "0",
+        "tx": "A"
+      },
+      {
+        "key": "z",
+        "version": "2",
+        "tx": "R"
+      }
+    ]
+  },
+  "cycle": {
+    "versions": {
+      "x": [
+        {
+          "id": "0",
+          "tx": "@initial"
+        },
+        {
+          "id": "1",
+          "tx": "B"
+        }
+      ],
+      "y": [
+        {
+          "id": "0",
+          "tx": "@initial"
+        },
+        {
+          "id": "1",
+          "tx": "A"
+        }
+      ],
+      "z": [
+        {
+          "id": "1",
+          "tx": "P"
+        },
+        {
+          "id": "2",
+          "tx": "Q"
+        }
+      ]
+    },
+    "reads": [
+      {
+        "key": "x",
+        "version": "0",
+        "tx": "A"
+      },
+      {
+        "key": "z",
+        "version": "2",
+        "tx": "R"
+      },
+      {
+        "key": "y",
+        "version": "0",
+        "tx": "B"
+      }
+    ]
+  },
+  "expected_edges": [
+    {
+      "from": "A",
+      "to": "B",
+      "type": "rw",
+      "key": "x",
+      "version": "0"
+    },
+    {
+      "from": "B",
+      "to": "A",
+      "type": "rw",
+      "key": "y",
+      "version": "0"
+    }
+  ]
+}

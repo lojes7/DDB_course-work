@@ -1,0 +1,23 @@
+{
+  "case": "D01",
+  "run_id": "20261211-005144-b211bc85",
+  "backend": "src.native",
+  "seed": 20261026,
+  "started_at": "2026-12-10T16:51:44.034596+00:00",
+  "cwd": "/Users/lojes/Code/24030516/ddb/final-hw",
+  "source_sha256": "4c4fffd49d360b6a6de15a26a4270718ae348f4027e38e752fa79f5cfd719b41",
+  "python": "3.12.12",
+  "sqlite": "3.51.0",
+  "os": "macOS-26.4.1-arm64-arm-64bit",
+  "node_ids": [
+    "A",
+    "B",
+    "coordinator"
+  ],
+  "fixture": {
+    "SKU-01": {
+      "A": 12,
+      "B": 5
+    }
+  }
+}

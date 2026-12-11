@@ -1,0 +1,11 @@
+{"lsn":1,"kind":"BEGIN","tx":"seed","prev":0,"iso":"SI","snapshot":0}
+{"lsn":2,"kind":"UPDATE","tx":"seed","prev":1,"key":"SKU-01","value":12}
+{"lsn":3,"kind":"COMMIT","tx":"seed","prev":2}
+{"lsn":4,"kind":"BEGIN","tx":"rc","prev":0,"iso":"RC","snapshot":3}
+{"lsn":5,"kind":"BEGIN","tx":"si","prev":0,"iso":"SI","snapshot":3}
+{"lsn":6,"kind":"BEGIN","tx":"91866e42c5214aed86ca5a27c22f8aca","prev":0,"iso":"SI","snapshot":3}
+{"lsn":7,"kind":"UPDATE","tx":"91866e42c5214aed86ca5a27c22f8aca","prev":6,"key":"SKU-01","value":18}
+{"lsn":8,"kind":"COMMIT","tx":"91866e42c5214aed86ca5a27c22f8aca","prev":7}
+{"lsn":9,"kind":"UPDATE","tx":"si","prev":5,"key":"SKU-01","value":22}
+{"lsn":10,"kind":"CLR","tx":"si","prev":9,"undo":9,"undoNextLSN":5}
+{"lsn":11,"kind":"ABORT","tx":"si","prev":10}

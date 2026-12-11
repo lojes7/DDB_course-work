@@ -1,0 +1,18 @@
+# Local node data, browser test profiles and Python caches.
+/var/
+__pycache__/
+*.pyc
+.DS_Store
+report/main.aux
+report/main.fls
+report/main.toc
+report/main.synctex.gz
+/report/build/
+main.log
+main.xdv
+main.fdb_latexmk
+
+report/qa/
+report/scripts/
+分布式数据库大作业报告模板（2026版）.docx
+分布式数据库开发课程大作业说明（2026修订）.pdf

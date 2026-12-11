@@ -1,0 +1,9 @@
+% E09 carries exact key/version evidence for rw, ww, and wr edges.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[box,minimum width=3cm] (a) at (0,0) {事务A\\读x@0，写y@1};
+\node[box,minimum width=3cm] (b) at (6.8,0) {事务B\\读y@0，写x@1};
+\draw[arr,bend left=20] (a) to node[flowlabel,above]{rw：x@0的后继由B写入}(b);
+\draw[arr,bend left=20] (b) to node[flowlabel,below]{rw：y@0的后继由A写入}(a);
+\node[box] (p) at (0,-2) {P：写z@1};\node[box] (q) at (3.4,-2) {Q：写z@2};\node[box] (r) at (6.8,-2) {R：读z@2};
+\draw[arr] (p)--node[flowlabel,above]{ww}(q);\draw[arr] (q)--node[flowlabel,above]{wr}(r);
+\end{tikzpicture}

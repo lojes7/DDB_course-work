@@ -1,0 +1,15 @@
+{
+  "case": "E04",
+  "status": "PASS",
+  "checks": {
+    "prepared": true,
+    "preserved": true,
+    "aborted": true,
+    "decision": true,
+    "atomic": true,
+    "retry": true,
+    "rejection": true
+  },
+  "events": 50,
+  "audits": 0
+}

@@ -1,0 +1,16 @@
+{
+  "case": "T00",
+  "status": "PASS",
+  "checks": {
+    "three_processes": true,
+    "distinct_storage": true,
+    "page_served": true,
+    "observed_sigkill": true,
+    "supervisor_survived": true,
+    "same_directory": true,
+    "new_process": true,
+    "read_after_restart": true
+  },
+  "events": 16,
+  "audits": 0
+}

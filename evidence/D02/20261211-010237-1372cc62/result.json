@@ -1,0 +1,13 @@
+{
+  "case": "D02",
+  "status": "PASS",
+  "checks": {
+    "clean_start": true,
+    "crash_replay": true,
+    "counterexample_replay": true,
+    "report": true,
+    "evidence_index": true
+  },
+  "events": 15,
+  "audits": 0
+}

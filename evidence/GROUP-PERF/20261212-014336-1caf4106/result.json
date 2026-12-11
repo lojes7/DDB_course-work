@@ -1,0 +1,14 @@
+{
+  "case": "GROUP-PERF",
+  "status": "PASS",
+  "checks": {
+    "balanced_randomized_trials": true,
+    "fsync_baseline": true,
+    "commit_ack_after_sync": true,
+    "all_values_after_reopen": true,
+    "zero_window_and_single_client_flush_per_commit": true,
+    "shared_batches_observed": true
+  },
+  "events": 85,
+  "audits": 0
+}

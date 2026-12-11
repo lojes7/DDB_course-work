@@ -1,0 +1,12 @@
+{
+  "case": "M02",
+  "status": "PASS",
+  "checks": {
+    "three_systems_six_numeric_dimensions": true,
+    "dated_sources": true,
+    "normalized_weights": true,
+    "sensitivity_recomputed": true
+  },
+  "events": 1,
+  "audits": 0
+}

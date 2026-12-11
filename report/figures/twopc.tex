@@ -1,0 +1,18 @@
+% Message labels are taken directly from Coordinator.two_phase and Store.execute.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9bp}{12bp}\selectfont]
+\foreach \x/\name/\id in {0/监督端/s,4.2/协调者/c,8/A仓/a,11.8/B仓/b}{
+ \node[box,minimum width=1.8cm] at (\x,0) {\name};
+ \draw[dashed,black!45] (\x,-.4)--(\x,-6.4);
+ \coordinate (\id) at (\x,0);}
+\draw[arr] (0,-.8)--node[flowlabel,above]{t0 transfer(id,q)}(4.2,-.8);
+\node[flowlabel,anchor=west] at (4.25,-1.25) {t1 save(intent) + fsync};
+\draw[arr] (4.2,-1.8)--node[flowlabel,above]{t2 prepare\_delta(−q)}(8,-1.8);
+\draw[arr,dashed] (8,-2.3)--node[flowlabel,above]{PREPARE已同步}(4.2,-2.3);
+\draw[arr] (4.2,-2.9)--node[flowlabel,above]{t3 prepare\_delta(+q)}(11.8,-2.9);
+\draw[arr,dashed] (11.8,-3.4)--node[flowlabel,above]{PREPARE已同步}(4.2,-3.4);
+\node[flowlabel,anchor=west] at (4.25,-3.95) {t4 save(commit\_decision) + fsync};
+\draw[arr] (4.2,-4.5)--node[flowlabel,above]{t5 commit + fsync}(8,-4.5);
+\draw[arr] (4.2,-5.05)--node[flowlabel,above]{t6 commit + fsync}(11.8,-5.05);
+\node[flowlabel,anchor=west] at (4.25,-5.55) {t7 save(done)};
+\draw[arr] (4.2,-6)--node[flowlabel,above]{t8 返回成功与双方数量}(0,-6);
+\end{tikzpicture}

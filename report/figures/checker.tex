@@ -1,0 +1,12 @@
+% Three outcomes use separate ports so decision arrows cannot cross.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[box,text width=11cm] (in) at (0,0) {读取完整操作区间与初态\quad 按键分组，构造实时前驱};
+\node[box,text width=11cm] (model) at (0,-1.4) {无重叠：顺序模拟\quad 有重叠：搜索(mask,current)，缓存失败状态\\单键重叠上限24项\quad 总搜索预算50000状态};
+\node[box,text width=3.1cm] (yes) at (-4,-3.4) {valid\\保存合法操作顺序};
+\node[box,text width=3.1cm] (no) at (0,-3.4) {invalid\\保存冲突历史};
+\node[box,text width=3.1cm] (unknown) at (4,-3.4) {unknown\\缺回执或达到资源上限};
+\draw[arr] (in)--(model);
+\draw[arr] (model.south -| yes.north)--node[flowlabel,left]{找到见证}(yes.north);
+\draw[arr] (model.south)--node[flowlabel,right]{穷尽仍冲突}(no.north);
+\draw[arr] (model.south -| unknown.north)--node[flowlabel,right]{证据或预算不足}(unknown.north);
+\end{tikzpicture}

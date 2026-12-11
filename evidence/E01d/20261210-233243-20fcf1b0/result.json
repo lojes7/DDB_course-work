@@ -1,0 +1,12 @@
+{
+  "case": "E01d",
+  "status": "PASS",
+  "checks": {
+    "values": true,
+    "stable": true,
+    "redo_reentered": true,
+    "real_sigkill": true
+  },
+  "events": 47,
+  "audits": 0
+}

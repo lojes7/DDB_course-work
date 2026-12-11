@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>仓间实验台 · 库存与故障审计</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="#overview"
+          ><span class="brand-mark" aria-hidden="true">▦</span> 仓间实验台</a
+        >
+        <nav aria-label="实验导航">
+          <a href="#overview">库存</a><a id="fault-link" href="#native-panel">故障恢复</a
+          ><a href="#audit-section">一致性验证</a><a href="#archives">证据库</a
+          ><a href="#journal">运行日志</a>
+        </nav>
+      </div>
+    </header>
+    <div class="sr-only" id="notice" aria-live="polite"></div>
+    <main class="wrap">
+      <section id="overview">
+        <div class="intro">
+          <div>
+            <h1>库存与故障审计</h1>
+            <p id="run" class="meta"></p>
+          </div>
+          <span id="backend" class="engine">连接中</span>
+        </div>
+        <section class="manifest" aria-label="仓库库存">
+          <div class="manifest-head">
+            <h2>两仓库存</h2>
+            <button id="refresh" class="light">刷新盘点</button>
+          </div>
+          <div class="track-map">
+            <div id="stock" class="bays"></div>
+            <div class="rail" aria-hidden="true"><span class="parcel"></span></div>
+          </div>
+          <div class="manifest-foot">
+            <span id="inventory-note" aria-live="polite"></span><span id="stock-total"></span>
+          </div>
+        </section>
+        <div class="work">
+          <section class="panel">
+            <h2>仓间调拨</h2>
+            <form id="transfer">
+              <div class="pair">
+                <label
+                  >调拨方向<select name="direction">
+                    <option value="A">A 仓 → B 仓</option>
+                    <option value="B">B 仓 → A 仓</option>
+                  </select></label
+                ><label
+                  >数量（件）<input
+                    name="quantity"
+                    type="number"
+                    value="3"
+                    min="1"
+                    max="1000000000"
+                    required
+                /></label>
+              </div>
+              <div class="pair">
+                <label
+                  >商品 SKU<input
+                    name="sku"
+                    value="SKU-01"
+                    pattern="[A-Za-z0-9_-]{1,64}"
+                    required /></label
+                ><label id="protocol-field" hidden
+                  >事务协议<select name="protocol">
+                    <option value="2pc">两阶段提交（2PC）</option>
+                    <option value="saga">Saga 补偿事务</option>
+                  </select></label
+                >
+              </div>
+              <button type="submit">执行参考调拨</button>
+            </form>
+            <div id="receipt" role="status"></div>
+            <button type="button" id="decisions" class="link" hidden>查看调拨状态与决议</button>
+            <div id="decision-result" class="result" hidden></div>
+          </section>
+          <section class="panel">
+            <h2>节点监督</h2>
+            <p class="hint">终止或重启一个进程，观察其他节点和库存的变化。</p>
+            <div id="nodes"></div>
+            <output id="node-note" aria-live="polite"></output>
+          </section>
+        </div>
+      </section>
+      <section class="panel" id="native-panel" hidden>
+        <h2>故障与恢复回放</h2>
+        <p class="hint">运行场景会实际操作本轮节点。结果中的播放键可以反复查看已发生的步骤。</p>
+        <form id="probe" class="inline">
+          <label
+            >选择实验场景<select name="scenario">
+              <option value="checkpoint">检查点中断</option>
+              <option value="before_commit">提交记录前中断</option>
+              <option value="after_commit">提交落盘后中断</option>
+              <option value="redo">重做中再次崩溃</option>
+              <option value="undo_clr">撤销中再次崩溃</option>
+              <option value="skew">写偏差与约束锁对照</option>
+            </select></label
+          ><button>运行场景</button>
+        </form>
+        <div id="probe-result" class="result" hidden></div>
+        <h3 class="subsection">时间旅行</h3>
+        <p class="hint">选择一个仓和它的日志位置（LSN），查看当时已经提交的库存。</p>
+        <form id="travel">
+          <div class="pair">
+            <label
+              >仓库<select name="warehouse">
+                <option>A</option>
+                <option>B</option>
+              </select></label
+            ><label>历史 LSN<input name="lsn" type="number" min="0" value="3" required /></label>
+          </div>
+          <div class="actions">
+            <button>查询历史库存</button
+            ><button type="button" class="light" id="wal">查看 WAL 与恢复轨迹</button>
+          </div>
+        </form>
+        <div id="past" class="result" hidden></div>
+      </section>
+      <section class="panel" id="audit-section">
+        <h2>一致性验证</h2>
+        <p class="hint">想看一个错误怎么被抓到？选择“已标注的反例”，再运行精确检查。</p>
+        <form id="audit">
+          <div class="pair">
+            <label
+              >历史来源<select name="source">
+                <option value="live">本轮库存操作</option>
+                <option value="counter">已标注的反例</option>
+                <option value="file">导入 JSON 文件</option>
+              </select></label
+            ><label
+              >检查方法<select name="mode">
+                <option value="exact">寄存器 · 精确检查</option>
+                <option value="inventory">库存非负与调拨守恒</option>
+                <option value="sample">寄存器 · 抽样检查</option>
+                <option value="graph">事务依赖图（实时取 A 仓）</option>
+                <option value="compression">无损压缩核对</option>
+              </select></label
+            >
+          </div>
+          <label id="file-field" hidden
+            >历史文件<input type="file" name="file" accept=".json,application/json"
+          /></label>
+          <div class="actions"><button>运行检查</button><a id="download">下载本轮压缩历史</a></div>
+        </form>
+        <div id="verdict" class="result" hidden></div>
+      </section>
+      <section class="panel" id="archives">
+        <div class="section-head">
+          <h2>实验证据库</h2>
+          <a id="handout" href="/defense.pdf" hidden>阅读答辩讲义 ↗</a>
+        </div>
+        <p class="hint">按实验问题查找已结束的运行，重算结果，并逐条对照预期与实际观察。</p>
+        <form id="archive">
+          <div class="pair">
+            <label>实验问题<select name="case"></select></label
+            ><label>运行记录<select name="id"></select></label>
+          </div>
+          <button>复算原始记录</button>
+        </form>
+        <div id="replayed" class="result" hidden></div>
+      </section>
+      <section class="panel" id="journal">
+        <h2>运行日志</h2>
+        <div class="pair">
+          <label
+            >节点筛选<select id="node-filter">
+              <option value="">全部节点</option>
+              <option value="A">A 仓</option>
+              <option value="B">B 仓</option>
+              <option value="coordinator">协调者</option>
+            </select></label
+          ><label>事务或操作编号<input id="tx-filter" type="search" placeholder="输入编号片段" /></label>
+        </div>
+        <div class="logscroll">
+          <table>
+            <thead>
+              <tr>
+                <th>序号</th>
+                <th>节点</th>
+                <th>事件</th>
+                <th>观测结果</th>
+              </tr>
+            </thead>
+            <tbody id="events"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

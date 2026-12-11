@@ -1,0 +1,9 @@
+% T03 uses UPDATE 2/5/8 and COMMIT 3/6/9; the first version is visible only at 3.
+\begin{tikzpicture}[node distance=8mm]
+\node[box,text width=3.3cm] (v1) {UPDATE LSN 2\\value=12\\COMMIT LSN 3};
+\node[box,text width=3.3cm,right=of v1] (v2) {UPDATE LSN 5\\value=16\\COMMIT LSN 6};
+\node[box,text width=3.3cm,right=of v2] (v3) {UPDATE LSN 8\\value=null（墓碑）\\COMMIT LSN 9};
+\draw[arr] (v1)--(v2);\draw[arr] (v2)--(v3);
+\node[font=\fontsize{10bp}{15bp}\selectfont,below=7mm of v2,align=center] {AS OF 2→不存在\quad 3→12\quad 5→12\quad 6→16\quad 8→16\quad 9→不存在\\
+UPDATE的LSN标识版本；COMMIT的LSN决定外部可见边界};
+\end{tikzpicture}

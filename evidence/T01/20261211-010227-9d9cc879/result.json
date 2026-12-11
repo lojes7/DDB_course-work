@@ -1,0 +1,14 @@
+{
+  "case": "T01",
+  "status": "PASS",
+  "checks": {
+    "own": true,
+    "hidden": true,
+    "committed": true,
+    "tombstone": true,
+    "reborn": true,
+    "aborted": true
+  },
+  "events": 41,
+  "audits": 0
+}

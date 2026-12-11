@@ -1,0 +1,13 @@
+{
+  "case": "E01b",
+  "status": "PASS",
+  "checks": {
+    "values": true,
+    "stable": true,
+    "durable_commit": true,
+    "known_ack_and_lost_reply": true,
+    "real_sigkill": true
+  },
+  "events": 49,
+  "audits": 0
+}

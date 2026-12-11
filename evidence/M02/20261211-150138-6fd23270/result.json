@@ -1,0 +1,11 @@
+{
+  "case": "M02",
+  "status": "PASS",
+  "checks": {
+    "dimensions": true,
+    "source_links": true,
+    "selection": true
+  },
+  "events": 11,
+  "audits": 0
+}

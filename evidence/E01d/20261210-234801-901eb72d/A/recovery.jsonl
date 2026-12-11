@@ -1,0 +1,20 @@
+{"phase": "analysis", "ns": 920845299614916, "checkpoint": 0, "transactions": {}}
+{"phase": "ready", "ns": 920845299807875, "checkpoint": 0, "page_lsn": 0, "redo_count": 0, "analysis_ns": 708, "redo_ns": 238250, "undo_ns": 500, "total_ns": 239458}
+{"phase": "analysis", "ns": 920845484408291, "checkpoint": 4, "transactions": {"seed": "committed", "fault": "committed"}}
+{"phase": "redo", "ns": 920845484667541, "lsn": 5, "kind": "END_CKPT"}
+{"phase": "redo", "ns": 920845484853916, "lsn": 6, "kind": "BEGIN"}
+{"phase": "redo", "ns": 920845484942625, "lsn": 7, "kind": "UPDATE"}
+{"phase": "analysis", "ns": 920845549099250, "checkpoint": 4, "transactions": {"seed": "committed", "fault": "committed"}}
+{"phase": "redo", "ns": 920845549342583, "lsn": 5, "kind": "END_CKPT"}
+{"phase": "redo", "ns": 920845549486583, "lsn": 6, "kind": "BEGIN"}
+{"phase": "redo", "ns": 920845549555250, "lsn": 7, "kind": "UPDATE"}
+{"phase": "redo", "ns": 920845549637291, "lsn": 8, "kind": "UPDATE"}
+{"phase": "redo", "ns": 920845549711500, "lsn": 9, "kind": "COMMIT"}
+{"phase": "ready", "ns": 920845549778250, "checkpoint": 4, "page_lsn": 4, "redo_count": 5, "analysis_ns": 7250, "redo_ns": 696458, "undo_ns": 1417, "total_ns": 705125}
+{"phase": "analysis", "ns": 920845613368125, "checkpoint": 4, "transactions": {"seed": "committed", "fault": "committed"}}
+{"phase": "redo", "ns": 920845613602500, "lsn": 5, "kind": "END_CKPT"}
+{"phase": "redo", "ns": 920845613791375, "lsn": 6, "kind": "BEGIN"}
+{"phase": "redo", "ns": 920845613872375, "lsn": 7, "kind": "UPDATE"}
+{"phase": "redo", "ns": 920845613960333, "lsn": 8, "kind": "UPDATE"}
+{"phase": "redo", "ns": 920845614036416, "lsn": 9, "kind": "COMMIT"}
+{"phase": "ready", "ns": 920845614098625, "checkpoint": 4, "page_lsn": 4, "redo_count": 5, "analysis_ns": 6666, "redo_ns": 747167, "undo_ns": 1750, "total_ns": 755583}

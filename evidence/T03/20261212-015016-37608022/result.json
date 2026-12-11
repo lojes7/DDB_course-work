@@ -1,0 +1,10 @@
+{
+  "case": "T03",
+  "status": "PASS",
+  "checks": {
+    "manual_before": true,
+    "manual_after": true
+  },
+  "events": 58,
+  "audits": 0
+}

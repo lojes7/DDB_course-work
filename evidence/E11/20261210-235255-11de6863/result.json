@@ -1,0 +1,14 @@
+{
+  "case": "E11",
+  "status": "PASS",
+  "checks": {
+    "sampling_record": true,
+    "roundtrip": true,
+    "compression": true,
+    "exact": true,
+    "detection": true,
+    "recorded": true
+  },
+  "events": 1,
+  "audits": 0
+}

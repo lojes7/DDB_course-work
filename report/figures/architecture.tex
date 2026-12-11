@@ -1,0 +1,22 @@
+% Four independent backend processes; the dashed boxes are actual failure boundaries.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[box,minimum width=3.3cm] (browser) at (0,3.7) {浏览器／CLI\\用户调拨与故障操作};
+\node[box,minimum width=5.2cm] (super) at (0,2.35) {监督端进程\quad Lab／Web／Audit\\统一单调时钟、故障屏障、结果复算};
+\node[box,minimum width=3.4cm] (coord) at (0,.75) {协调者进程\\2PC／Saga／公共盘点};
+\node[box,minimum width=3.1cm] (a) at (-4.7,-.65) {A仓进程\\MVCC／WAL／恢复};
+\node[box,minimum width=3.1cm] (b) at (4.7,-.65) {B仓进程\\MVCC／WAL／恢复};
+\node[box,minimum width=3.1cm] (ad) at (-4.7,-2.15) {A/wal.jsonl\\checkpoint／reads};
+\node[box,minimum width=3.4cm] (cd) at (0,-.85) {coordinator/\\decisions.json};
+\node[box,minimum width=3.1cm] (bd) at (4.7,-2.15) {B/wal.jsonl\\checkpoint／reads};
+\draw[arr] (browser)--node[flowlabel,right]{HTTP／命令}(super);
+\draw[arr] (super)--node[flowlabel,right]{进程命令}(coord);
+\draw[arr] (coord.west)-|node[flowlabel,pos=.25,above]{回环TCP／JSON}(a.north);
+\draw[arr] (coord.east)-|node[flowlabel,pos=.25,above]{回环TCP／JSON}(b.north);
+\foreach \n/\d in {a/ad,coord/cd,b/bd}{\draw[arr] (\n)--node[flowlabel,right]{fsync}(\d);}
+\draw[arr,dashed] (super.west)--node[flowlabel,above]{SIGKILL／监督}(-6.65,2.35)--(-6.65,-.65)--(a.west);
+\draw[arr,dashed] (super.east)--(6.65,2.35)--(6.65,-.65)--(b.east);
+\begin{scope}[on background layer]
+\node[boundary,fit=(a)(ad)]{};\node[boundary,fit=(b)(bd)]{};\node[boundary,fit=(coord)(cd)]{};
+\end{scope}
+\node[font=\fontsize{9bp}{12bp}\selectfont,align=center] at (0,-3.15) {三个被测进程独立目录\quad 监督端归档output.log／result.json\quad 无副本组};
+\end{tikzpicture}

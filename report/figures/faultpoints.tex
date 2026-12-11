@@ -1,0 +1,9 @@
+% Each annotated point is a blocking probe followed by an observed SIGKILL.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9bp}{12bp}\selectfont]
+\draw[arr] (0,0)--(12.6,0);
+\foreach \x/\lab in {0.5/BEGIN,3/UPDATE,5.5/COMMIT同步,8/检查点,10/Redo,12/Undo}{
+ \fill (\x,0) circle (1.5pt);\node[below=3mm,align=center] at (\x,0) {\lab};}
+\foreach \x/\text in {4.2/E01a\ 提交前,6.5/E01b\ 提交后,8/E01c,10/E01d,12/E02\ CLR后}{
+ \draw[arr] (\x,1)--(\x,.12);\node[above,align=center] at (\x,1) {\text};}
+\node[box,text width=11.2cm] at (6.3,-1.4) {外部监督端：probe\_hit（阶段／PID／LSN）→ SIGKILL → 退出码−9 → 原目录重启};
+\end{tikzpicture}

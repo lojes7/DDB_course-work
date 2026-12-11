@@ -1,0 +1,13 @@
+{
+  "case": "E10",
+  "status": "PASS",
+  "checks": {
+    "register": true,
+    "cycle": true,
+    "violation": true,
+    "repaired": true,
+    "transfer": true
+  },
+  "events": 85,
+  "audits": 0
+}

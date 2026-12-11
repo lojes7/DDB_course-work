@@ -1,0 +1,546 @@
+{
+  "captured_at": "2026-12-11T06:38:14.305Z",
+  "url": "http://127.0.0.1:54480",
+  "images": [
+    {
+      "filename": "01-transfer.png",
+      "description": "2PC A to B 4 units; stocks 8 and 9; process identities and run ID visible",
+      "sha256": "1bd8dff584609cb115f0e730059f4bea462a84b49ca168a739b1f0e2ad92cf15"
+    },
+    {
+      "filename": "02-counterexample.png",
+      "description": "Labelled read-new then read-old counterexample rejected by the real checker",
+      "sha256": "4ac887f7bf2017daa3976cdb94e131a55b0542fa1208b01673d4d21cdfb84313"
+    },
+    {
+      "filename": "03-recovery.png",
+      "description": "SIGKILL during undo; two unique CLR records; final values both null",
+      "sha256": "b746c191bdef0e404898fd5e243168c2b4aa0360c459f9ba1f7110e0633ae72d"
+    },
+    {
+      "filename": "04-write-skew.png",
+      "description": "SI write skew and shared constraint lock comparison from actual warehouse transactions",
+      "sha256": "4adf081180f4c45910ad1cd45b8ac978991f41e4a6e038d6be228ba2e5eb278f"
+    },
+    {
+      "filename": "05-dependency-cycle.png",
+      "description": "Version-derived dependency cycle from this same live warehouse",
+      "sha256": "c642d38bc4ab49d58a9735554fbb8143fa4ff2816e88ae2a7b3f9dfa70062cd9"
+    }
+  ],
+  "status": {
+    "run_id": "20261211-143620-879519e8",
+    "backend": "src.native",
+    "nodes": [
+      {
+        "node_id": "A",
+        "online": true,
+        "pid": 39093,
+        "generation": 1,
+        "directory": "/Users/lojes/Code/24030516/ddb/final-hw/var/20261211-143620-879519e8/A"
+      },
+      {
+        "node_id": "B",
+        "online": true,
+        "pid": 39094,
+        "generation": 1,
+        "directory": "/Users/lojes/Code/24030516/ddb/final-hw/var/20261211-143620-879519e8/B"
+      },
+      {
+        "node_id": "coordinator",
+        "online": true,
+        "pid": 39095,
+        "generation": 1,
+        "directory": "/Users/lojes/Code/24030516/ddb/final-hw/var/20261211-143620-879519e8/coordinator"
+      }
+    ],
+    "seed": 20261026,
+    "prefix": "/api/runs/20261211-143620-879519e8",
+    "defense_handout": false
+  },
+  "transfer": {
+    "transfer_id": "ef39e3ed-b109-411d-b8b9-41f219d48b42",
+    "mode": "2pc",
+    "sku": "SKU-01",
+    "source": "A",
+    "target": "B",
+    "quantity": 4,
+    "before": {
+      "A": 12,
+      "B": 5
+    },
+    "after": {
+      "A": 8,
+      "B": 9
+    },
+    "duplicate": false
+  },
+  "after_restart": [
+    "8",
+    "9"
+  ],
+  "counterexample": {
+    "audit_id": "a852245b03fb4c139c2cb72843f75ec7",
+    "verdict": "invalid",
+    "key": "x",
+    "counterexample": [
+      {
+        "id": "w",
+        "key": "x",
+        "action": "write",
+        "value": 1,
+        "start": 0,
+        "end": 10
+      },
+      {
+        "id": "new",
+        "key": "x",
+        "action": "read",
+        "value": 1,
+        "start": 2,
+        "end": 4
+      },
+      {
+        "id": "stale",
+        "key": "x",
+        "action": "read",
+        "value": 0,
+        "start": 5,
+        "end": 8
+      }
+    ],
+    "reason": "所有符合实时偏序的执行均与读值冲突",
+    "states": 3
+  },
+  "recovery": {
+    "phase": "undo_clr",
+    "probe": {
+      "phase": "undo_clr",
+      "pid": 39514,
+      "returncode": -9,
+      "observations": {
+        "lsn": 13,
+        "undoNextLSN": 11
+      }
+    },
+    "restored": {
+      "pid": 39515,
+      "generation": 4
+    },
+    "tx_id": "uifd4ebb8bab",
+    "final": [
+      null,
+      null
+    ],
+    "recovery": {
+      "checkpoint": 8,
+      "page_lsn": 12,
+      "redo_count": 1,
+      "analysis_ns": 7958,
+      "redo_ns": 449125,
+      "undo_ns": 270834,
+      "total_ns": 727917
+    },
+    "wal": [
+      {
+        "lsn": 10,
+        "kind": "BEGIN",
+        "tx": "uifd4ebb8bab",
+        "prev": 0,
+        "iso": "SI",
+        "snapshot": 7
+      },
+      {
+        "lsn": 11,
+        "kind": "UPDATE",
+        "tx": "uifd4ebb8bab",
+        "prev": 10,
+        "key": "uifd4ebb8bab",
+        "value": 2
+      },
+      {
+        "lsn": 12,
+        "kind": "UPDATE",
+        "tx": "uifd4ebb8bab",
+        "prev": 11,
+        "key": "uifd4ebb8babb",
+        "value": 3
+      },
+      {
+        "lsn": 13,
+        "kind": "CLR",
+        "tx": "uifd4ebb8bab",
+        "prev": 12,
+        "undo": 12,
+        "undoNextLSN": 11
+      },
+      {
+        "lsn": 14,
+        "kind": "CLR",
+        "tx": "uifd4ebb8bab",
+        "prev": 13,
+        "undo": 11,
+        "undoNextLSN": 10
+      },
+      {
+        "lsn": 15,
+        "kind": "ABORT",
+        "tx": "uifd4ebb8bab",
+        "prev": 14
+      }
+    ]
+  },
+  "skew": {
+    "broken": [
+      0,
+      0
+    ],
+    "fixed": [
+      0,
+      1
+    ],
+    "graph": {
+      "versions": {
+        "demoe780f3-x": [
+          {
+            "id": "0",
+            "tx": "@initial"
+          },
+          {
+            "id": "17",
+            "tx": "f1e34175e02b4feda96fe8c6c605b7a0"
+          },
+          {
+            "id": "23",
+            "tx": "demoe780f30"
+          }
+        ],
+        "demoe780f3-y": [
+          {
+            "id": "0",
+            "tx": "@initial"
+          },
+          {
+            "id": "20",
+            "tx": "8467631c60b0466db1f3c017617ae776"
+          },
+          {
+            "id": "25",
+            "tx": "demoe780f31"
+          }
+        ]
+      },
+      "reads": [
+        {
+          "key": "demoe780f3-x",
+          "version": "17",
+          "tx": "demoe780f30"
+        },
+        {
+          "key": "demoe780f3-y",
+          "version": "20",
+          "tx": "demoe780f30"
+        },
+        {
+          "key": "demoe780f3-x",
+          "version": "17",
+          "tx": "demoe780f31"
+        },
+        {
+          "key": "demoe780f3-y",
+          "version": "20",
+          "tx": "demoe780f31"
+        }
+      ]
+    },
+    "witness": {
+      "verdict": "cycle",
+      "cycle": [
+        {
+          "from": "demoe780f30",
+          "to": "demoe780f31",
+          "type": "rw",
+          "key": "demoe780f3-y",
+          "version": "20"
+        },
+        {
+          "from": "demoe780f31",
+          "to": "demoe780f30",
+          "type": "rw",
+          "key": "demoe780f3-x",
+          "version": "17"
+        }
+      ],
+      "edges": [
+        {
+          "from": "f1e34175e02b4feda96fe8c6c605b7a0",
+          "to": "demoe780f30",
+          "type": "ww",
+          "key": "demoe780f3-x",
+          "version": "23"
+        },
+        {
+          "from": "8467631c60b0466db1f3c017617ae776",
+          "to": "demoe780f31",
+          "type": "ww",
+          "key": "demoe780f3-y",
+          "version": "25"
+        },
+        {
+          "from": "f1e34175e02b4feda96fe8c6c605b7a0",
+          "to": "demoe780f30",
+          "type": "wr",
+          "key": "demoe780f3-x",
+          "version": "17"
+        },
+        {
+          "from": "8467631c60b0466db1f3c017617ae776",
+          "to": "demoe780f30",
+          "type": "wr",
+          "key": "demoe780f3-y",
+          "version": "20"
+        },
+        {
+          "from": "demoe780f30",
+          "to": "demoe780f31",
+          "type": "rw",
+          "key": "demoe780f3-y",
+          "version": "20"
+        },
+        {
+          "from": "f1e34175e02b4feda96fe8c6c605b7a0",
+          "to": "demoe780f31",
+          "type": "wr",
+          "key": "demoe780f3-x",
+          "version": "17"
+        },
+        {
+          "from": "demoe780f31",
+          "to": "demoe780f30",
+          "type": "rw",
+          "key": "demoe780f3-x",
+          "version": "17"
+        },
+        {
+          "from": "8467631c60b0466db1f3c017617ae776",
+          "to": "demoe780f31",
+          "type": "wr",
+          "key": "demoe780f3-y",
+          "version": "20"
+        }
+      ]
+    },
+    "repaired_graph": {
+      "versions": {
+        "demoe780f3-guard-x": [
+          {
+            "id": "0",
+            "tx": "@initial"
+          },
+          {
+            "id": "29",
+            "tx": "d220e50583af4ab488562917dd717c96"
+          },
+          {
+            "id": "37",
+            "tx": "demoe780f3g"
+          }
+        ],
+        "demoe780f3-guard-y": [
+          {
+            "id": "0",
+            "tx": "@initial"
+          },
+          {
+            "id": "32",
+            "tx": "d53f897ecc72417e94edcfc3bc079ac4"
+          }
+        ]
+      },
+      "reads": [
+        {
+          "key": "demoe780f3-guard-x",
+          "version": "29",
+          "tx": "demoe780f3g"
+        },
+        {
+          "key": "demoe780f3-guard-y",
+          "version": "32",
+          "tx": "demoe780f3g"
+        },
+        {
+          "key": "demoe780f3-guard-x",
+          "version": "37",
+          "tx": "demoe780f3h2"
+        },
+        {
+          "key": "demoe780f3-guard-y",
+          "version": "32",
+          "tx": "demoe780f3h2"
+        }
+      ]
+    },
+    "repaired_witness": {
+      "verdict": "acyclic",
+      "edges": [
+        {
+          "from": "d220e50583af4ab488562917dd717c96",
+          "to": "demoe780f3g",
+          "type": "ww",
+          "key": "demoe780f3-guard-x",
+          "version": "37"
+        },
+        {
+          "from": "d220e50583af4ab488562917dd717c96",
+          "to": "demoe780f3g",
+          "type": "wr",
+          "key": "demoe780f3-guard-x",
+          "version": "29"
+        },
+        {
+          "from": "d53f897ecc72417e94edcfc3bc079ac4",
+          "to": "demoe780f3g",
+          "type": "wr",
+          "key": "demoe780f3-guard-y",
+          "version": "32"
+        },
+        {
+          "from": "demoe780f3g",
+          "to": "demoe780f3h2",
+          "type": "wr",
+          "key": "demoe780f3-guard-x",
+          "version": "37"
+        },
+        {
+          "from": "d53f897ecc72417e94edcfc3bc079ac4",
+          "to": "demoe780f3h2",
+          "type": "wr",
+          "key": "demoe780f3-guard-y",
+          "version": "32"
+        }
+      ]
+    },
+    "conflict": true
+  },
+  "graph": {
+    "audit_id": "518a4fe530374ba2ad40c849d92f077b",
+    "verdict": "cycle",
+    "cycle": [
+      {
+        "from": "demoe780f30",
+        "to": "demoe780f31",
+        "type": "rw",
+        "key": "demoe780f3-y",
+        "version": "20"
+      },
+      {
+        "from": "demoe780f31",
+        "to": "demoe780f30",
+        "type": "rw",
+        "key": "demoe780f3-x",
+        "version": "17"
+      }
+    ],
+    "edges": [
+      {
+        "from": "seed",
+        "to": "x934ffe7faeff9e4f2779c27d5601b223",
+        "type": "ww",
+        "key": "SKU-01",
+        "version": "5"
+      },
+      {
+        "from": "f1e34175e02b4feda96fe8c6c605b7a0",
+        "to": "demoe780f30",
+        "type": "ww",
+        "key": "demoe780f3-x",
+        "version": "23"
+      },
+      {
+        "from": "8467631c60b0466db1f3c017617ae776",
+        "to": "demoe780f31",
+        "type": "ww",
+        "key": "demoe780f3-y",
+        "version": "25"
+      },
+      {
+        "from": "d220e50583af4ab488562917dd717c96",
+        "to": "demoe780f3g",
+        "type": "ww",
+        "key": "demoe780f3-guard-x",
+        "version": "37"
+      },
+      {
+        "from": "f1e34175e02b4feda96fe8c6c605b7a0",
+        "to": "demoe780f30",
+        "type": "wr",
+        "key": "demoe780f3-x",
+        "version": "17"
+      },
+      {
+        "from": "8467631c60b0466db1f3c017617ae776",
+        "to": "demoe780f30",
+        "type": "wr",
+        "key": "demoe780f3-y",
+        "version": "20"
+      },
+      {
+        "from": "demoe780f30",
+        "to": "demoe780f31",
+        "type": "rw",
+        "key": "demoe780f3-y",
+        "version": "20"
+      },
+      {
+        "from": "f1e34175e02b4feda96fe8c6c605b7a0",
+        "to": "demoe780f31",
+        "type": "wr",
+        "key": "demoe780f3-x",
+        "version": "17"
+      },
+      {
+        "from": "demoe780f31",
+        "to": "demoe780f30",
+        "type": "rw",
+        "key": "demoe780f3-x",
+        "version": "17"
+      },
+      {
+        "from": "8467631c60b0466db1f3c017617ae776",
+        "to": "demoe780f31",
+        "type": "wr",
+        "key": "demoe780f3-y",
+        "version": "20"
+      },
+      {
+        "from": "d220e50583af4ab488562917dd717c96",
+        "to": "demoe780f3g",
+        "type": "wr",
+        "key": "demoe780f3-guard-x",
+        "version": "29"
+      },
+      {
+        "from": "d53f897ecc72417e94edcfc3bc079ac4",
+        "to": "demoe780f3g",
+        "type": "wr",
+        "key": "demoe780f3-guard-y",
+        "version": "32"
+      },
+      {
+        "from": "demoe780f3g",
+        "to": "demoe780f3h2",
+        "type": "wr",
+        "key": "demoe780f3-guard-x",
+        "version": "37"
+      },
+      {
+        "from": "d53f897ecc72417e94edcfc3bc079ac4",
+        "to": "demoe780f3h2",
+        "type": "wr",
+        "key": "demoe780f3-guard-y",
+        "version": "32"
+      }
+    ]
+  },
+  "page_errors": []
+}

@@ -1,0 +1,280 @@
+{
+  "verified_at": "2026-12-10T23:56:21.055015+08:00",
+  "scope": "本地原生后端、SQLite基线、浏览器操作及报告归档复核",
+  "final_suite": "evidence/最终验收.log",
+  "selected_runs": {
+    "T00": {
+      "run_id": "20261210-235248-18d7c283",
+      "event_count": 16,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "T01": {
+      "run_id": "20261210-235249-4100ffbe",
+      "event_count": 41,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "T02": {
+      "run_id": "20261210-235250-d48b3c64",
+      "event_count": 31,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "T03": {
+      "run_id": "20261210-235250-bf007725",
+      "event_count": 58,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "T04": {
+      "run_id": "20261210-235250-55573689",
+      "event_count": 30,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "E01a": {
+      "run_id": "20261210-235250-2b64e005",
+      "event_count": 44,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "E01b": {
+      "run_id": "20261210-235251-c340a7f5",
+      "event_count": 49,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "E01c": {
+      "run_id": "20261210-235251-1b79e336",
+      "event_count": 44,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "E01d": {
+      "run_id": "20261210-235252-c6082b62",
+      "event_count": 52,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "E02": {
+      "run_id": "20261210-235252-6c5ea9ed",
+      "event_count": 48,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "E03": {
+      "run_id": "20261210-235253-52228a11",
+      "event_count": 81,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "E04": {
+      "run_id": "20261210-235253-bdcbe77a",
+      "event_count": 53,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "E05": {
+      "run_id": "20261210-235253-f96e0601",
+      "event_count": 42,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "E06": {
+      "run_id": "20261210-235254-a865232b",
+      "event_count": 226,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "E07": {
+      "run_id": "20261210-235254-0dcc8149",
+      "event_count": 1,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "E08": {
+      "run_id": "20261210-235254-81dff01a",
+      "event_count": 1,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "E09": {
+      "run_id": "20261210-235254-451c6d9d",
+      "event_count": 1,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "E10": {
+      "run_id": "20261210-235254-403d508e",
+      "event_count": 99,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "E11": {
+      "run_id": "20261210-235255-11de6863",
+      "event_count": 1,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "M01": {
+      "run_id": "20261210-235255-700079f9",
+      "event_count": 245,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "M02": {
+      "run_id": "20261210-235255-fced92ad",
+      "event_count": 11,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "D01": {
+      "run_id": "20261210-235255-a7f67ede",
+      "event_count": 181,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "D02": {
+      "run_id": "20261210-235259-ce461df8",
+      "event_count": 15,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "BASE": {
+      "run_id": "20261210-235302-671d254b",
+      "event_count": 22,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    },
+    "AUDIT-PERF": {
+      "run_id": "20261210-235302-652e25af",
+      "event_count": 15,
+      "status": "PASS",
+      "matches_saved": true,
+      "archive_matches": true
+    }
+  },
+  "clean_copy": {
+    "command": "python3 -B run.py --suite acceptance --seed 20261026",
+    "demo_backend": "src.native",
+    "http_address_during_check": "http://127.0.0.1:50407",
+    "online_roles": [
+      "A",
+      "B",
+      "coordinator"
+    ],
+    "suite_exit": 0,
+    "outcomes": {
+      "executed": {
+        "T00": 0,
+        "T01": 0,
+        "T02": 0,
+        "T03": 0,
+        "T04": 0,
+        "E01a": 0,
+        "E01b": 0,
+        "E01c": 0,
+        "E01d": 0,
+        "E02": 0,
+        "E03": 0,
+        "E04": 0,
+        "E05": 0,
+        "E06": 0,
+        "E07": 0,
+        "E08": 0,
+        "E09": 0,
+        "E10": 0,
+        "E11": 0,
+        "M01": 0,
+        "M02": 0,
+        "D01": 0,
+        "D02": 0,
+        "BASE": 0,
+        "AUDIT-PERF": 0
+      },
+      "pending_acceptance": []
+    },
+    "unit_output": [
+      "----------------------------------------------------------------------",
+      "Ran 14 tests in 1.541s",
+      "",
+      "OK"
+    ]
+  },
+  "browser_check": {
+    "run_id": "20261210-235255-a7f67ede",
+    "initial": [
+      12,
+      5
+    ],
+    "quantity": 4,
+    "after": [
+      8,
+      9
+    ],
+    "after_restart": [
+      8,
+      9
+    ],
+    "register": "valid",
+    "inventory": "satisfied",
+    "archive_run": "20261210-235255-fced92ad",
+    "archive_matches": true,
+    "mobile_width": 390,
+    "horizontal_overflow": false,
+    "page_errors": [],
+    "as_of": 12,
+    "saga": [
+      "9",
+      "8"
+    ],
+    "counter": "invalid",
+    "undo": [
+      null,
+      null
+    ],
+    "skew": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "graph": "cycle"
+  },
+  "report_pages": 20,
+  "figures": 9,
+  "deliverable_sha256": {
+    "多仓库存与故障审计.docx": "cc556c23ab51b7bb6d5726854111a5e82e4863be4c8c54e31ca48c78085c325b",
+    "多仓库存与故障审计.pdf": "b5f314702d4807b70f8aaf19bb0c03d535ede7a1753ac92ca581b73d7636ef1e",
+    "证据索引.md": "0b7703d1c1541f4f56d67e8504f602fe34f57ff555a8eb62e85972359ed38f55"
+  }
+}

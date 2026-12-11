@@ -1,0 +1,13 @@
+{
+  "case": "E06",
+  "status": "PASS",
+  "checks": {
+    "shared_flush": true,
+    "ack_order": true,
+    "durability": true,
+    "equal_work": true,
+    "single_durability": true
+  },
+  "events": 226,
+  "audits": 0
+}

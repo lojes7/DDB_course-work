@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/lojes/Code/24030516/ddb/final-hw/src/worker.py", line 37, in <module>
+    main()
+  File "/Users/lojes/Code/24030516/ddb/final-hw/src/worker.py", line 23, in main
+    for line in sys.stdin:
+                ^^^^^^^^^
+KeyboardInterrupt

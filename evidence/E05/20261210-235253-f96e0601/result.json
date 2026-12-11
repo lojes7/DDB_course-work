@@ -1,0 +1,13 @@
+{
+  "case": "E05",
+  "status": "PASS",
+  "checks": {
+    "success": true,
+    "compensation": true,
+    "once": true,
+    "retry_rejected": true,
+    "in_transit": true
+  },
+  "events": 42,
+  "audits": 0
+}

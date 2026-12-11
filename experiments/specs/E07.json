@@ -1,0 +1,48 @@
+{
+  "initial": {
+    "x": 0,
+    "y": 0
+  },
+  "ops": [
+    {
+      "id": "w1",
+      "key": "x",
+      "action": "write",
+      "value": 1,
+      "start": 1,
+      "end": 6
+    },
+    {
+      "id": "r0",
+      "key": "x",
+      "action": "read",
+      "value": 0,
+      "start": 2,
+      "end": 4
+    },
+    {
+      "id": "r1",
+      "key": "x",
+      "action": "read",
+      "value": 1,
+      "start": 7,
+      "end": 8
+    },
+    {
+      "id": "s-write",
+      "key": "y",
+      "action": "write",
+      "value": 8,
+      "start": 1,
+      "end": 2
+    },
+    {
+      "id": "s-read",
+      "key": "y",
+      "action": "read",
+      "value": 8,
+      "start": 3,
+      "end": 4
+    }
+  ]
+}

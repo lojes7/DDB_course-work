@@ -1,0 +1,18 @@
+{
+  "case": "NET-2PC",
+  "status": "PASS",
+  "checks": {
+    "two_phases": true,
+    "prepare_delta_wire_timeout": true,
+    "prepare_delta_participant_applied": true,
+    "prepare_delta_decision_reloaded": true,
+    "prepare_delta_once_after_recovery": true,
+    "commit_wire_timeout": true,
+    "commit_participant_applied": true,
+    "commit_decision_reloaded": true,
+    "commit_once_after_recovery": true,
+    "audit_cannot_assume_lost_ack": true
+  },
+  "events": 72,
+  "audits": 0
+}

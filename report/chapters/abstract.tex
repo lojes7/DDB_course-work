@@ -1,0 +1,22 @@
+% Four paragraphs match the template's problem, mechanism, measurement, and boundary slots.
+\fronttitle{摘\quad 要}
+本项目以同机多进程搭建两个仓库、一个协调者和Web实验台，研究跨仓调拨在进程崩溃、回执超时和并发冲突时的库存变化与故障审计。
+
+仓储端实现多版本并发控制、读已提交、快照隔离、预写日志及可重入的三阶段恢复。调拨使用两阶段提交和Saga补偿，仓储提交可批量刷盘。监督端采集调用区间，再用寄存器线性一致性、版本依赖图和库存不变量检查定位异常。
+
+\SelectedArchives{}项归档通过复算。回环TCP指定回执延迟100毫秒后，协调者超时报告unknown，从原目录重启后依据持久记录完成撤销或提交。组提交矩阵含\GroupNativeCommits{}笔真实fsync条件下的提交，并通过附加同步等待观察吞吐交叉区间。随机差分的\AuditRandom{}份历史与穷举判据一致。
+
+恢复证据包括两条补偿记录的续接和8个历史位置的重启对照。实验结论适用于同机多进程、可重新打开的目录及给定寄存器历史。
+
+\noindent\textbf{关键词：}多版本并发控制；预写日志；崩溃恢复；一致性验证
+\vspace{6bp}
+\fronttitle{Abstract}
+This single-host, multi-process lab uses two warehouse processes and a coordinator to study interrupted transfers, RPC timeouts, and concurrent inventory updates.
+
+The stores implement multiversion concurrency control, read committed, snapshot isolation, write-ahead logging, and restartable recovery. Transfers use two-phase commit and Saga compensation. The observer collects register histories, version dependencies, and inventory invariants.
+
+All \SelectedArchives{} archived cases passed replay. A 100 ms loopback reply delay triggered an unknown outcome. The restarted coordinator used the same durable directory to resolve each transaction. The native group-commit matrix measured \GroupNativeCommits{} commits, and controlled sync delays bracketed a throughput crossover. The checker agreed with exhaustive enumeration on \AuditRandom{} generated histories.
+
+The recovery results include two compensation records for two interrupted updates and eight historical positions checked across restart. The evidence applies to same-host processes, recoverable files, and the tested register model.
+
+\noindent\textbf{Key words:} multiversion concurrency control; write-ahead logging; crash recovery; consistency checking

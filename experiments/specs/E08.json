@@ -1,0 +1,31 @@
+{
+  "initial": {
+    "x": 0
+  },
+  "ops": [
+    {
+      "id": "w",
+      "key": "x",
+      "action": "write",
+      "value": 1,
+      "start": 0,
+      "end": 10
+    },
+    {
+      "id": "new",
+      "key": "x",
+      "action": "read",
+      "value": 1,
+      "start": 2,
+      "end": 4
+    },
+    {
+      "id": "stale",
+      "key": "x",
+      "action": "read",
+      "value": 0,
+      "start": 5,
+      "end": 8
+    }
+  ]
+}

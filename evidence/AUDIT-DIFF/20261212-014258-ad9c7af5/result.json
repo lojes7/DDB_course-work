@@ -1,0 +1,13 @@
+{
+  "case": "AUDIT-DIFF",
+  "status": "PASS",
+  "checks": {
+    "adversarial_inputs": true,
+    "adversarial_verdicts": true,
+    "reproducible_random_inputs": true,
+    "independent_oracle_and_witnesses": true,
+    "both_classes_and_no_disagreements": true
+  },
+  "events": 11,
+  "audits": 0
+}

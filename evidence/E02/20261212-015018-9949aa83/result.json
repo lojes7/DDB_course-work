@@ -1,0 +1,13 @@
+{
+  "case": "E02",
+  "status": "PASS",
+  "checks": {
+    "values": true,
+    "stable": true,
+    "unique_clr": true,
+    "resumed": true,
+    "real_sigkill": true
+  },
+  "events": 48,
+  "audits": 0
+}

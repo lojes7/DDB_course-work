@@ -1,0 +1,9 @@
+{
+  "case": "E09",
+  "status": "PASS",
+  "checks": {
+    "independent_fixture": true
+  },
+  "events": 1,
+  "audits": 0
+}

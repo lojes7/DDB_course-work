@@ -1,0 +1,169 @@
+% Reproduce the supplied 2026 Word template using its OOXML measurements (bp = Word pt).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ddb2026}[2026/12/11 Changzhou Institute of Technology DDB report]
+\RequirePackage[a4paper,top=24.9943mm,bottom=21.0079mm,left=21.0079mm,right=21.0079mm,
+  headheight=12bp,headsep=6bp,footskip=17bp]{geometry}
+\RequirePackage{fontspec,xeCJK}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+% Use Word's installed Consolas face without redistributing its font file.
+\IfFileExists{fonts/Consola.ttf}{\setmonofont{Consola.ttf}[Path=fonts/,BoldFont=Consolab.ttf,ItalicFont=Consolai.ttf,Scale=MatchLowercase]}{\setmonofont{Consolas}[Scale=MatchLowercase]}
+% Read the installed faces by file on this Mac; font-name lookup misses its user font cache.
+\IfFileExists{fonts/SimSun.ttc}{%
+  \setCJKmainfont{SimSun.ttc}[Path=fonts/,FontIndex=0,AutoFakeBold=2]
+  \setCJKsansfont{SimHei.ttf}[Path=fonts/,AutoFakeBold=2]
+  \setCJKmonofont{SimSun.ttc}[Path=fonts/,FontIndex=0]
+  \setCJKfamilyfont{zhsong}{SimSun.ttc}[Path=fonts/,FontIndex=0,AutoFakeBold=2]
+  \setCJKfamilyfont{zhhei}{SimHei.ttf}[Path=fonts/,AutoFakeBold=2]
+  \setCJKfamilyfont{zhkai}{KaiTi.ttf}[Path=fonts/,AutoFakeBold=2]
+}{%
+  \setCJKmainfont{SimSun}[AutoFakeBold=2]\setCJKsansfont{SimHei}[AutoFakeBold=2]\setCJKmonofont{SimSun}
+  \setCJKfamilyfont{zhsong}{SimSun}[AutoFakeBold=2]\setCJKfamilyfont{zhhei}{SimHei}[AutoFakeBold=2]\setCJKfamilyfont{zhkai}{KaiTi}[AutoFakeBold=2]
+}
+\providecommand\songti{\CJKfamily{zhsong}}
+\providecommand\heiti{\CJKfamily{zhhei}}
+\providecommand\kaishu{\CJKfamily{zhkai}}
+% Circled list numbers belong to the Chinese font in the source Word document.
+\xeCJKDeclareCharClass{CJK}{"2460 -> "2473}
+\RequirePackage[table]{xcolor}
+\definecolor{headergray}{HTML}{595959}
+\definecolor{rulegray}{HTML}{BFBFBF}
+\definecolor{tablegray}{HTML}{F2F2F2}
+\definecolor{bordergray}{HTML}{808080}
+\RequirePackage{fancyhdr,graphicx,array,tabularx,longtable,booktabs,multirow,makecell}
+\RequirePackage{amsmath,amssymb,tikz,pgfplots,caption,float,placeins,needspace,enumitem}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric,patterns}
+\pgfplotsset{compat=1.18}
+\RequirePackage{listings,tocloft,pdfpages,hyperref,bookmark}
+\hypersetup{hidelinks,unicode,hypertexnames=false,pdftitle={多仓库库存管理与故障审计（同机多进程）},pdfauthor={刘浩文}}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }}
+% The template uses fixed 20-point baselines and a two-Chinese-character first-line indent.
+\AtBeginDocument{\fontsize{12bp}{20bp}\selectfont}
+\renewcommand\normalsize{\fontsize{12bp}{20bp}\selectfont}
+\setlength\parindent{24bp}
+\setlength\parskip{0pt}
+\linespread{1}
+\setlength\emergencystretch{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\ctexset{
+  chapter={format=\heiti\bfseries\fontsize{22bp}{26.4bp}\selectfont,
+    name={第\space,\space 章},number=\arabic{chapter},aftername=\quad,
+    beforeskip=0bp,afterskip=16bp,fixskip=true,pagestyle=fancy},
+  section={format=\heiti\bfseries\fontsize{16bp}{19.2bp}\selectfont,
+    beforeskip=14bp,afterskip=8bp,aftername=\quad},
+  subsection={format=\heiti\bfseries\fontsize{14bp}{16.8bp}\selectfont,
+    beforeskip=10bp,afterskip=6bp,aftername=\quad}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+% Match the original gray right-aligned header and centered page number.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\fontsize{9bp}{11bp}\selectfont\color{headergray}常州工学院 ·《分布式数据库开发》大作业报告}
+\fancyfoot[C]{\fontsize{10.5bp}{12bp}\selectfont\thepage}
+\renewcommand\headrulewidth{0.75bp}
+\renewcommand\headrule{\color{rulegray}\hrule height\headrulewidth width\headwidth}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\fontsize{9bp}{11bp}\selectfont\color{headergray}常州工学院 ·《分布式数据库开发》大作业报告}\fancyfoot[C]{\fontsize{10.5bp}{12bp}\selectfont\thepage}}
+% Tables retain the reference's full grid, pale header, and 10.5-point text.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand\tabularxcolumn[1]{m{#1}}
+\newcommand\tablefont{\fontsize{10.5bp}{14bp}\selectfont}
+\newcommand\theadrow{\rowcolor{tablegray}\bfseries}
+\setlength\tabcolsep{5bp}
+\setlength\arrayrulewidth{0.4bp}
+\arrayrulecolor{bordergray}
+\renewcommand\arraystretch{1.16}
+\DeclareCaptionFont{templatecaption}{\fontsize{10.5bp}{12.6bp}\selectfont}
+\captionsetup{font=templatecaption,labelfont=normalfont,labelsep=quad,skip=4bp}
+\captionsetup[figure]{position=bottom,aboveskip=5bp,belowskip=4bp}
+\captionsetup[table]{position=top,aboveskip=4bp,belowskip=4bp}
+\renewcommand\thefigure{\thechapter-\arabic{figure}}
+\renewcommand\thetable{\thechapter-\arabic{table}}
+\newcommand\source[1]{\par\nobreak\vspace{2bp}{\fontsize{9bp}{12bp}\selectfont\noindent 来源：#1\par}}
+\newcommand\pathcode[1]{{\fontsize{10bp}{14bp}\selectfont\nolinkurl{#1}}}
+\newcommand\code[1]{\texttt{\detokenize{#1}}}
+% Shell commands preserve spaces; URL formatting intentionally treats spaces differently.
+\newcommand\cmd[1]{{\fontsize{9bp}{12bp}\selectfont\texttt{\detokenize{#1}}}}
+\newcommand\fronttitle[1]{\par\noindent{\centering\heiti\bfseries\fontsize{18bp}{22bp}\selectfont #1\par}\vspace{12bp}}
+\newcommand\backchapter[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+% Keep short tables in place and let taller results move to the next available page slot.
+\renewcommand\topfraction{.88}
+\renewcommand\bottomfraction{.72}
+\renewcommand\textfraction{.1}
+\renewcommand\floatpagefraction{.7}
+\newenvironment{reporttable}[3][H]{\begin{table}[#1]\centering\caption{#2}\label{#3}\tablefont}{\end{table}}
+\newenvironment{tablebody}{\begingroup\tablefont\setlength\parindent{0pt}}{\endgroup}
+\setlist[itemize]{label=·,leftmargin=30bp,labelsep=6bp,itemsep=0bp,topsep=2bp,parsep=0bp}
+\setlist[enumerate]{leftmargin=24bp,itemsep=0bp,topsep=2bp,parsep=0bp}
+\lstset{basicstyle=\ttfamily\fontsize{9bp}{12bp}\selectfont,backgroundcolor=\color{black!4},
+  frame=none,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,
+  xleftmargin=6bp,xrightmargin=6bp,aboveskip=6bp,belowskip=6bp,commentstyle=\color{headergray}}
+% Compact automatic contents follow the 10.5-point, 14-point Word TOC styles.
+\renewcommand\contentsname{目\quad 录}
+\renewcommand\cfttoctitlefont{\hfill\heiti\bfseries\fontsize{18bp}{22bp}\selectfont}
+\renewcommand\cftaftertoctitle{\hfill}
+\setlength\cftbeforetoctitleskip{0bp}
+\setlength\cftaftertoctitleskip{12bp}
+\renewcommand\cftchapfont{\bfseries\fontsize{10.5bp}{14bp}\selectfont}
+\renewcommand\cftchappagefont{\fontsize{10.5bp}{14bp}\selectfont}
+\renewcommand\cftsecfont{\fontsize{10.5bp}{14bp}\selectfont}
+\renewcommand\cftsecpagefont{\fontsize{10.5bp}{14bp}\selectfont}
+\setlength\cftbeforechapskip{4bp}
+\setlength\cftbeforesecskip{0bp}
+\setlength\cftsecindent{21bp}
+\setlength\cftsecnumwidth{30bp}
+\renewcommand\cftchapleader{\cftdotfill{\cftdotsep}}
+\newcommand\reportcontents{\clearpage\begingroup\fontsize{10.5bp}{14bp}\selectfont\tableofcontents\endgroup\clearpage}
+% Cover is typeset at the source coordinates; the table grid is 1531/2268/1191/2381/1417 twips.
+\newcommand\reportchecked{\tikz[baseline=-.25ex,x=1ex,y=1ex]{%
+  \draw[line width=.38bp] (0,0) rectangle (1.05,1.05);
+  \draw[line width=.49bp] (.17,.52)--(.44,.24)--(1,1.12);}}
+\newcommand\reportcover[2]{%
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\node[anchor=north,inner sep=0pt,text=headergray,font=\fontsize{11bp}{14bp}\selectfont]
+  at ([yshift=-27.3mm]current page.north) {常州工学院 · 计算机信息工程学院};
+\node[anchor=north,align=center,inner sep=0pt,font=\heiti\bfseries\fontsize{34bp}{54bp}\selectfont]
+  at ([yshift=-55.6mm]current page.north) {分布式数据库开发\\大作业报告};
+\node[anchor=north,inner sep=0pt,text=headergray,font=\kaishu\fontsize{10.5bp}{14bp}\selectfont]
+  at ([yshift=-95.5mm]current page.north) {2026 版 · 课程专用模板};
+\begin{scope}[shift={([xshift=27.4mm,yshift=-110.3mm]current page.north west)}]
+\fill[tablegray] (0,0) rectangle (27,82.4);
+\fill[tablegray] (87.99,59.2) rectangle (155.01,70.8);
+\draw[black,line width=.5bp] (0,0) rectangle (155.01,82.4);
+\foreach \y in {11.6,24.4,36,47.6,59.2,70.8}{\draw[black,line width=.5bp] (0,\y)--(155.01,\y);}
+\draw[black,line width=.5bp] (27,0)--(27,82.4);
+\draw[black,line width=.5bp] (67.01,36)--(67.01,47.6);
+\draw[black,line width=.5bp] (88.02,36)--(88.02,47.6);
+\draw[black,line width=.5bp] (130.02,36)--(130.02,47.6);
+\draw[black,line width=.5bp] (88.02,59.2)--(88.02,70.8);
+\foreach \lab/\yy in {报告题目/5.8,选题方向/18,专业班级/30.2,组长/41.8,代码仓库/53.4,指导教师/65,提交日期/76.6}
+  {\node[font=\bfseries\fontsize{11bp}{13bp}\selectfont] at (13.5,\yy) {\lab};}
+\node[font=\fontsize{12bp}{15bp}\selectfont,align=center] at (91.0,5.8) {#1};
+\node[anchor=west,font=\fontsize{11bp}{14bp}\selectfont,align=left] at (29,18)
+  {\(\square\) 方向一 复制与共识\quad\(\square\) 方向二 分片与查询\\
+   #2};
+\node[font=\fontsize{12bp}{14bp}\selectfont] at (91,30.2) {24软三};
+\node[font=\fontsize{12bp}{14bp}\selectfont] at (47,41.8) {刘浩文};
+\node[font=\fontsize{11bp}{14bp}\selectfont] at (77.5,41.8) {学号};
+\node[font=\fontsize{12bp}{14bp}\selectfont] at (109,41.8) {24030516};
+\node[font=\fontsize{11bp}{14bp}\selectfont] at (142.5,41.8) {成绩};
+\node[font=\fontsize{10.5bp}{14bp}\selectfont] at (91,53.4) {\coverrepository};
+\node[font=\fontsize{12bp}{14bp}\selectfont] at (57.5,65) {刘文杰};
+\node[font=\bfseries\fontsize{11bp}{14bp}\selectfont] at (121.5,65) {实验地点\quad 玉衡B408};
+\node[font=\fontsize{11bp}{14bp}\selectfont] at (91,76.6) {2026年12月11日};
+\end{scope}
+\end{tikzpicture}\null\clearpage}
+\providecommand\coverrepository{\pathcode{24030516/ddb/final-hw}（本地项目）}
+% The template specifies superscript numeric reference marks in the body.
+\let\reportcite\cite
+\renewcommand\cite[1]{\textsuperscript{\reportcite{#1}}}
+% Shared TikZ styles keep all conceptual figures in the template's black/gray visual language.
+\tikzset{box/.style={draw=black!65,fill=black!2,rounded corners=1pt,align=center,inner sep=5bp,
+ font=\fontsize{10bp}{13bp}\selectfont},arr/.style={-{Latex[length=2mm]},line width=.55bp},
+ flowlabel/.style={fill=white,inner sep=2bp,font=\fontsize{9bp}{11bp}\selectfont},
+ boundary/.style={draw=black!45,dashed,rounded corners=2pt,inner sep=5mm},
+ every picture/.style={line cap=round,line join=round}}

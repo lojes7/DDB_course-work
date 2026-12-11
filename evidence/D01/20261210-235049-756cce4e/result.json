@@ -1,0 +1,17 @@
+{
+  "case": "D01",
+  "status": "PASS",
+  "checks": {
+    "page": true,
+    "transfer": true,
+    "clock": true,
+    "fault": true,
+    "restored": true,
+    "audit": true,
+    "counterexample": true,
+    "browser_controls": true,
+    "audit_replay": true
+  },
+  "events": 179,
+  "audits": 6
+}

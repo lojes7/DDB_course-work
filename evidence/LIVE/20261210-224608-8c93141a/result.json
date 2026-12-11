@@ -1,0 +1,9 @@
+{
+  "case": "LIVE",
+  "status": "OBSERVED",
+  "checks": {
+    "audit_replay": true
+  },
+  "events": 26,
+  "audits": 2
+}
